@@ -1,7 +1,7 @@
 import asyncio, json
 from playwright.async_api import async_playwright
 B='http://localhost:8765/'
-CASES=['dist-a','dist-b','tri-a','tri-b','tri-c','prin-a','ladder-meeting','ladder-bus','ladder-ocd','unsafe-drive','unsafe-street','unsafe-ocd']
+CASES=['dist-a','dist-b','tri-a','tri-b','tri-c','prin-a','ladder-meeting','ladder-bus','ladder-ocd','unsafe-drive','unsafe-street','unsafe-ocd','worry-ctrl','fear-two','ocd-cycle','ptsd-match','anger-map','sleep-plan']
 async def main():
     async with async_playwright() as p:
         br=await p.chromium.launch()
@@ -12,7 +12,7 @@ async def main():
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None)
             await pg.goto(B); await pg.wait_for_timeout(300)
-            routes=['#/','#/pages','#/worksheets','#/guide','#/about','#/whats-new','#/search/takot']+['#/pages/%d'%i for i in range(1,28)]+['#/present/%d'%i for i in (2,5,14,20,26)]+['#/worksheets/'+x for x in ['model','goals','thoughts','distortion','core','ba','exposure','mindful','anger','gains']]+['#/practice','#/practice/teach','#/practice/quiz','#/practice/quiz/review','#/practice/cases','#/practice/sort','#/practice/sort/all','#/practice/compare','#/practice/teach/5','#/practice/teach/14','#/practice/quiz/5','#/practice/quiz/23','#/practice/sort/16','#/practice/sort/20','#/practice/sort/27','#/tools','#/tools/breathe','#/tools/timer','#/tools/sleep','#/tools/planner']+['#/practice/cases/'+x for x in CASES]
+            routes=['#/','#/pages','#/worksheets','#/guide','#/about','#/whats-new','#/search/takot']+['#/pages/%d'%i for i in range(1,28)]+['#/present/%d'%i for i in (2,5,14,20,26)]+['#/worksheets/'+x for x in ['model','goals','thoughts','distortion','core','ba','exposure','mindful','anger','gains']]+['#/practice','#/practice/teach','#/practice/quiz','#/practice/quiz/review','#/practice/cases','#/practice/sort','#/practice/sort/all','#/practice/compare','#/practice/teach/5','#/practice/teach/14','#/practice/quiz/5','#/practice/quiz/23','#/practice/sort/16','#/practice/sort/20','#/practice/sort/27','#/tools','#/tools/breathe','#/tools/timer','#/tools/sleep','#/tools/planner','#/glossary','#/glossary/observer','#/practice/cards','#/practice/cards/review','#/practice/cards/think','#/practice/cards/s2']+['#/practice/cases/'+x for x in CASES]
             for view in (['patient','therapist'] if name=='phone' else ['therapist']):
                 for cl in (['both','tl','en'] if name=='phone' else ['both']):
                     await pg.evaluate("([v,c])=>{localStorage.setItem('csg:v1:pview',JSON.stringify(v));localStorage.setItem('csg:v1:clang',JSON.stringify(c))}",[view,cl])
@@ -109,7 +109,7 @@ async def main():
             await pg.goto(B+'#/tools/timer'); await pg.wait_for_timeout(80)
             await pg.evaluate("(()=>{window.__off=0;const D=Date.now.bind(Date);Date.now=()=>D()+window.__off})()")
             await pg.locator('[data-act="md-toggle"]').click(); await pg.wait_for_timeout(1300); c1=await pg.locator('#md-clock').inner_text()
-            await pg.locator('[data-act="md-toggle"]').click(); await pg.wait_for_timeout(700); c2=await pg.locator('#md-clock').inner_text(); st=await pg.locator('#md-status').inner_text()
+            await pg.locator('[data-act="md-toggle"]').click(); await pg.wait_for_timeout(1800); c2=await pg.locator('#md-clock').inner_text(); st=await pg.locator('#md-status').inner_text()
             await pg.locator('[data-act="md-toggle"]').click(); await pg.evaluate("window.__off=181000"); await pg.wait_for_timeout(500)
             print(name,'timer:',c1,'| paused',c2,st,'| end',await pg.locator('#md-clock').inner_text(),'| log',await pg.evaluate("localStorage.getItem('csg:v1:med')"))
             await shot('timer-done', True)
@@ -138,6 +138,85 @@ async def main():
             await pg.goto(B+'#/search/paghinga'); await pg.wait_for_timeout(60); print(name,'search paghinga results:', await pg.locator('.result').count())
             o=await pg.evaluate("document.documentElement.scrollWidth-window.innerWidth"); print(name,'overflow after tools:',o)
             await pg.evaluate("['med','sleep','plan','brmin','mdmin','bell'].forEach(k=>localStorage.removeItem('csg:v1:'+k))")
+            # ----- Glossary, tap-to-define, flashcards, section list, new sets (1.3.0) -----
+            await pg.evaluate("['fc','pr','secNav'].forEach(k=>localStorage.removeItem('csg:v1:'+k));localStorage.setItem('csg:v1:pview',JSON.stringify('therapist'))")
+            await pg.goto(B+'#/glossary'); await pg.wait_for_timeout(120)
+            total=await pg.locator('.gls__list > details').count()
+            await pg.fill('#gl-q','sakuna'); await pg.wait_for_timeout(60)
+            vis=await pg.evaluate("[...document.querySelectorAll('.gls__list > details')].filter(d=>!d.hidden).length")
+            await pg.fill('#gl-q','zzzz'); await pg.wait_for_timeout(60); none=await pg.evaluate("!document.getElementById('gl-none').hidden")
+            await pg.fill('#gl-q',''); await pg.locator('[data-glsec="think"]').click(); await pg.wait_for_timeout(80)
+            think=await pg.locator('.gls__list > details').count()
+            print(name,'glossary: terms',total,'| sakuna',vis,'| none msg',none,'| think filter',think,'| count text',await pg.locator('#gl-n').inner_text())
+            await shot('glossary')
+            await pg.goto(B+'#/glossary/observer'); await pg.wait_for_timeout(200)
+            print(name,'glossary deep link: open',await pg.evaluate("document.getElementById('gl-observer').open"),'| in view',await pg.evaluate("(()=>{const r=document.getElementById('gl-observer').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()"),'| filter reset',await pg.locator('[data-glsec=\"\"]').get_attribute('aria-pressed'))
+            await pg.goto(B+'#/search/catastrophizing'); await pg.wait_for_timeout(80)
+            print(name,'search glossary hit:',await pg.locator('.result a[href=\"#/glossary/cat\"]').count())
+            # tap-to-define: page 21 names three distortions taught on page 5; page 5 itself links none of its own terms
+            await pg.goto(B+'#/pages/21'); await pg.wait_for_timeout(120)
+            ids=await pg.evaluate("[...new Set([...document.querySelectorAll('.gl')].map(b=>b.dataset.gl))]")
+            await pg.evaluate("document.querySelectorAll('.pg__body details').forEach(d=>d.open=true)")
+            b=pg.locator('.gl[data-gl=\"mind\"]').first; await b.scroll_into_view_if_needed(); await b.click(); await pg.wait_for_timeout(80)
+            popt=await pg.locator('#glpop .glpop__t').inner_text(); shown=await pg.evaluate("!document.getElementById('glpop').hidden")
+            box=await pg.evaluate("(()=>{const r=document.getElementById('glpop').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()")
+            await shot('define')
+            await pg.keyboard.press('Escape'); await pg.wait_for_timeout(50)
+            closed=await pg.evaluate("document.getElementById('glpop').hidden"); back=await pg.evaluate("document.activeElement.className")
+            print(name,'define p21 ids:',sorted(ids),'| pop',shown,popt.replace('\n',' / ')[:40],'| on screen',box,'| esc closes',closed,'| focus back',back)
+            await pg.goto(B+'#/pages/5'); await pg.wait_for_timeout(80); own=await pg.evaluate("[...document.querySelectorAll('.gl')].map(b=>b.dataset.gl)")
+            await pg.goto(B+'#/present/21'); await pg.wait_for_timeout(80); pres=await pg.locator('.gl').count()
+            await pg.goto(B+'#/practice/teach/21'); await pg.wait_for_timeout(80); teach=await pg.locator('.gl').count()
+            print(name,'define: on p5',own,'| in present',pres,'| in teach-back',teach)
+            # section list: beside the text on wide landscape, drop-down bar elsewhere
+            await pg.goto(B+'#/pages/20'); await pg.wait_for_timeout(200)
+            side=await pg.evaluate("getComputedStyle(document.querySelector('.jumpnav--side')).display"); bar=await pg.evaluate("getComputedStyle(document.querySelector('.jump')).display")
+            nsec=await pg.locator('.readgrid .sec').count(); nlink=await pg.locator('.jumpnav--side a').count()
+            if bar!='none':
+                await pg.locator('.jump summary').click(); await pg.wait_for_timeout(60); await shot('jump-open')
+                await pg.locator('.jump .jumpnav a[data-sec=\"notes\"]').click(); await pg.wait_for_timeout(1800)
+            else:
+                await pg.locator('.jumpnav--side a[data-sec=\"notes\"]').click(); await pg.wait_for_timeout(1800)
+            top=await pg.evaluate("Math.round(document.getElementById('sec-notes').getBoundingClientRect().top)"); hh=await pg.evaluate("document.querySelector('.topbar').offsetHeight")
+            cur=await pg.evaluate("(document.querySelector('.jumpnav a.is-current')||{}).dataset?document.querySelector('.jumpnav a.is-current').dataset.sec:''")
+            col=await pg.evaluate("Math.round(document.querySelector('.readcol').getBoundingClientRect().width)")
+            print(name,'section list: side',side,'| bar',bar,'| sections',nsec,'links',nlink,'| notes top',top,'header',hh,'| current',cur,'| text column',col,'| jump closed',await pg.evaluate("!document.querySelector('.jump details').open"))
+            await shot('sections')
+            if bar!='none':
+                await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(150)
+                for y in (200,420,640,860): await pg.mouse.wheel(0,220); await pg.wait_for_timeout(120)
+                hid=await pg.evaluate("document.body.classList.contains('tabbar-hidden') && document.querySelector('.jump').getBoundingClientRect().bottom<=document.querySelector('.topbar').getBoundingClientRect().bottom+1")
+                await pg.mouse.wheel(0,-120); await pg.wait_for_timeout(350)
+                print(name,'jump bar hides on scroll down:',hid,'| back on scroll up:',await pg.evaluate("document.querySelector('.jump').getBoundingClientRect().top>=document.querySelector('.topbar').getBoundingClientRect().bottom-1"))
+            await pg.evaluate("localStorage.setItem('csg:v1:pview',JSON.stringify('patient'))"); await pg.reload(); await pg.wait_for_timeout(150)
+            print(name,'patient view has no section list:',await pg.locator('.jump').count()==0 and await pg.locator('.jumpnav').count()==0)
+            await pg.evaluate("localStorage.setItem('csg:v1:pview',JSON.stringify('therapist'))")
+            # flashcards: Think deck to the end; one card rated Again returns once
+            await pg.goto(B+'#/practice/cards/think'); await pg.wait_for_timeout(100); n=0; first=True
+            while await pg.locator('.endcard').count()==0 and n<40:
+                await pg.locator('[data-act="f-flip"]').click(); await pg.wait_for_timeout(25)
+                if n==0: await shot('card-back')
+                await pg.locator('[data-act="f-rate"][data-g="%s"]'%('1' if first else '3')).click(); await pg.wait_for_timeout(25); first=False; n+=1
+            fc=json.loads(await pg.evaluate("localStorage.getItem('csg:v1:fc')"))
+            print(name,'flashcards: turns',n,'| end',(await pg.locator('.endcard__n').inner_text()),'| stored',len(fc),'| due today',sum(1 for v in fc.values() if v['i']==0))
+            await pg.goto(B+'#/practice/cards'); await pg.wait_for_timeout(80); print(name,'cards home:',(await pg.locator('.qz__meta').inner_text()),'|',(await pg.locator('.prow .chip').nth(1).inner_text()))
+            await shot('cards')
+            await pg.goto(B+'#/practice/cards/review'); await pg.wait_for_timeout(80); print(name,'cards review deck:',(await pg.locator('.q-card__k').inner_text())[:12])
+            # new sets: sleep plan (flag, 8 items, 4 do not belong) and worry (classify)
+            await pg.goto(B+'#/practice/cases'); await pg.wait_for_timeout(80); print(name,'case sets listed:',await pg.locator('.prow').count())
+            await pg.goto(B+'#/practice/cases/sleep-plan'); await pg.wait_for_timeout(80)
+            bad=await pg.evaluate("window.CBT_VIGNETTES.filter(c=>c.id==='sleep-plan')[0].items.map((x,i)=>x.bad?i:-1).filter(i=>i>=0)")
+            for i in bad: await pg.locator('input[name="flag"][data-i="%d"]'%i).check()
+            await pg.locator('[data-act="x-check"]').click(); await pg.wait_for_timeout(60)
+            print(name,'sleep plan:',(await pg.locator('.verdict').inner_text()),'| wording',(await pg.locator('.flag__why strong').first.inner_text()))
+            await shot('sleep-plan', True)
+            await pg.goto(B+'#/practice/cases/worry-ctrl'); await pg.wait_for_timeout(80); n=0
+            while await pg.locator('.endcard').count()==0 and n<12:
+                await pg.locator('[data-act="c-pick"]').first.click(); await pg.wait_for_timeout(25)
+                await pg.locator('[data-act="c-next"]').click(); await pg.wait_for_timeout(25); n+=1
+            print(name,'worry set cards:',n,'|',await pg.locator('.endcard__n').inner_text())
+            o=await pg.evaluate("document.documentElement.scrollWidth-window.innerWidth"); print(name,'overflow after 1.3.0:',o)
+            await pg.evaluate("['fc','pr'].forEach(k=>localStorage.removeItem('csg:v1:'+k))")
             if name=='phone':
                 # worksheet save + sort + reveal
                 await pg.goto(B+'#/worksheets/exposure')
