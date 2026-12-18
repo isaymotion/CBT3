@@ -11,6 +11,12 @@ Teach CBT skills page by page, with patients or on your own. It runs entirely in
 - **English, Tagalog or both** on every page, worksheet and in Present mode. Think, Act, Be are rendered as Isip, Kilos, Malay. All Tagalog is a draft awaiting review.
 - **Present mode** (`#/present/<page>`): the patient side alone, full screen, large type, Tagalog first when both languages are on.
 - **Ten worksheets** (`#/worksheets`): CBT model, goals, examining a thought, spot the pattern, leaves and roots, behavioral activation plan, exposure ladder (with sorting), mindful activities, anger map, plan for maintaining gains. Print or save as PDF. Entries stay on the device; no patient identifiers should be typed.
+- **Practice** (`#/practice`, added in 1.1.0):
+  - **Teach-back** for every page: explain the patient side aloud, show the talking points, rate yourself.
+  - **Review quiz**: three questions per page (81 in all) with spaced review (SM-2), so missed questions return sooner.
+  - **Practice cases**: name the thinking pattern (10 types), fill the thoughts-feelings-actions triangle, check the four exposure principles, order an exposure ladder, and spot ladder items that are not safe.
+  - **Think, Act, Be sorter** for pages 16 to 27 and **Compare conditions**, which sets the tools for each problem side by side.
+- **Worked examples on all 27 pages** (Therapist view), in English and Tagalog.
 - Shared isaymotion shell: menu, search (`/`), back and forward, light/dark theme, text size, colour themes, What's new, backup, offline copy.
 - The wording, examples, diagrams, worksheets and Tagalog are original to this app. It does not reproduce the chart's pages or artwork and is meant to be used alongside a copy of the chart.
 
@@ -32,6 +38,9 @@ data/strings.js         UI strings in English and Tagalog (window.STRINGS)
 data/pages-1.js         Pages 1 to 15 (window.CBT_PAGES, window.CBT_SECTIONS)
 data/pages-2.js         Pages 16 to 27
 data/worksheets.js      Worksheet definitions (window.CBT_WORKSHEETS)
+data/examples.js        Worked examples for pages 1, 5, 7 to 9, 11, 12, 14 to 24, 26, 27 (window.CBT_EXAMPLES)
+data/quiz.js            Review questions, three per page (window.CBT_QUIZ); first choice is the correct one
+data/vignettes.js       Practice cases and their answer buttons (window.CBT_VIGNETTES, window.CBT_CATS)
 js/skins.js             Shared colour themes
 js/offline.js           Shared Offline copy panel
 offline-files.json      File list for the Offline copy panel

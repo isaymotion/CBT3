@@ -3,6 +3,19 @@
    Add an entry for every release, then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.1.0',
+    date: '2026-12-18',
+    title: 'Practice: teach-back, quiz, cases and sorter',
+    items: [
+      { type: 'feature', text: 'Teach-back on every page: explain the patient side aloud, show the talking points, then rate yourself. Ratings are kept on this device.', href: '#/practice/teach' },
+      { type: 'feature', text: 'Review quiz: three questions for each of the 27 pages, with spaced review so missed questions come back sooner.', href: '#/practice/quiz' },
+      { type: 'feature', text: 'Practice cases: name the thinking pattern, fill the thoughts-feelings-actions triangle, order an exposure ladder, check the four principles and spot items that are not safe.', href: '#/practice/cases' },
+      { type: 'feature', text: 'Think, Act, Be sorter for pages 16 to 27, and a side-by-side comparison of the tools for each condition.', href: '#/practice/compare' },
+      { type: 'content', text: 'Worked examples added to the 20 pages that had none, in English and Tagalog. Every page now has one in Therapist view.' },
+      { type: 'update', text: 'New app icon, and a Practice tab in the bottom bar.' }
+    ]
+  },
+  {
     version: '1.0.0',
     date: '2026-12-18',
     title: 'First release',

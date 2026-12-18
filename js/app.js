@@ -104,6 +104,7 @@
     screen: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
     print: '<path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
     loop: '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/>'
   };
   function icon(name, cls) {
@@ -117,6 +118,7 @@
     { label: 'Home', tkey: 'nav.home', href: '#/', icon: 'home', group: 'Start', tile: false },
     { label: 'Pages', tkey: 'nav.pages', href: '#/pages', icon: 'book', group: 'Screens', meta: function () { return tf('home.pagesMeta', { total: (window.CBT_PAGES || []).length, seen: (store.get('seen', []) || []).length }); } },
     { label: 'Worksheets', tkey: 'nav.worksheets', href: '#/worksheets', icon: 'edit', group: 'Screens', meta: function () { return tf('home.wsMeta', { n: (window.CBT_WORKSHEETS || []).length }); } },
+    { label: 'Practice', tkey: 'nav.practice', href: '#/practice', icon: 'target', group: 'Screens', meta: function () { return tf('home.practiceMeta', { due: quizDue().length, tb: tbRated(), total: (window.CBT_PAGES || []).length }); } },
     { label: 'Present to a patient', tkey: 'nav.present', href: '#/present', icon: 'screen', group: 'Screens', meta: function () { return t('home.presentMeta'); } },
     { label: 'How to use', tkey: 'nav.guide', href: '#/guide', icon: 'info', group: 'Screens', meta: function () { return t('home.guideMeta'); } },
     /* ===== add your screens' NAV entries here, e.g. { label: 'Birthdays', href: '#/birthdays', icon: 'calendar', group: 'Screens' }, ===== */
@@ -603,6 +605,11 @@
   var SECTIONS = window.CBT_SECTIONS || [];
   var SHEETS = window.CBT_WORKSHEETS || [];
   var TAGS = { think: ['Think', 'Isip'], act: ['Act', 'Kilos'], be: ['Be', 'Malay'] };
+  var QUIZ = window.CBT_QUIZ || [], CASES = window.CBT_VIGNETTES || [], CATS = window.CBT_CATS || {};
+  (function addExamples() {   // data/examples.js: worked examples for pages that carry none of their own
+    var ex = window.CBT_EXAMPLES || {};
+    PAGES.forEach(function (p) { if (!p.ex && ex[p.n]) p.ex = ex[p.n]; });
+  })();
 
   /* Content language is separate from the menu language: en | tl | both (default both). */
   function clang() { var v = store.get('clang', 'both'); return v === 'en' || v === 'tl' ? v : 'both'; }
@@ -733,7 +740,7 @@
         '</div></fieldset>' + langSeg() +
         '<a class="btn" href="#/present/' + p.n + '">' + icon('screen', 'btn__ico') + esc(t('pg.present')) + '</a>' +
       '</div>' +
-      '<article class="pg__body">' + body + '</article>' + sheetLinks(p) +
+      '<article class="pg__body">' + body + '</article>' + sheetLinks(p) + practiceLinks(p) +
       (clang() !== 'en' ? '<p class="draft">' + esc(t('pg.draft')) + '</p>' : '') +
       '<p class="pg__src">' + esc(tf('pg.book', { n: p.n })) + '</p>' +
       pageNav(p, '#/pages/') + '</div>';
@@ -823,7 +830,7 @@
   VIEWS.guide = function () {
     function sec(k, n) { var out = '<h2>' + esc(t('guide.' + k + '.h')) + '</h2><ul class="prose guide__ul">'; for (var i = 1; i <= n; i++) out += '<li>' + rich(t('guide.' + k + '.' + i)) + '</li>'; return out + '</ul>'; }
     return '<div class="wrap page"><header class="page__head"><h1>' + esc(t('nav.guide')) + '</h1><p>' + esc(t('guide.intro')) + '</p></header>' +
-      sec('session', 5) + sec('study', 4) + sec('tl', 3) +
+      sec('session', 5) + sec('study', 4) + sec('practice', 4) + sec('tl', 3) +
       '<div class="callout callout--caution"><p class="callout__title">' + esc(t('guide.safe.h')) + '</p>' + esc(t('guide.safe.1')) + '</div>' +
       '<div class="callout"><p class="callout__title">' + esc(t('guide.src.h')) + '</p>' + esc(t('guide.src.1')) + '</div></div>';
   };
@@ -839,7 +846,7 @@
       if (!x) return out;
       if (typeof x === 'string') { out.push(x); return out; }
       if (Array.isArray(x)) { x.forEach(function (y) { flat(y, out); }); return out; }
-      if (typeof x === 'object') Object.keys(x).forEach(function (k) { if (k !== 't' && k !== 'm' && k !== 'n' && k !== 'sec' && k !== 'ws') flat(x[k], out); });
+      if (typeof x === 'object') Object.keys(x).forEach(function (k) { if (k !== 't' && k !== 'm' && k !== 'n' && k !== 'sec' && k !== 'ws' && k !== 'ok') flat(x[k], out); });
       return out;
     }
     PAGES.forEach(function (p) {
@@ -848,6 +855,13 @@
     SHEETS.forEach(function (w) {
       SEARCH_INDEX.push({ title: w.title[0] + ' · ' + w.title[1], text: flat([w.intro, w.fields], []).join(' '), href: '#/worksheets/' + w.id, kind: 'Worksheet' });
     });
+    CASES.forEach(function (c) {
+      SEARCH_INDEX.push({ title: c.title[0] + ' · ' + c.title[1], text: flat([c.intro, c.scene, c.cards, c.steps, c.items], []).join(' '), href: '#/practice/cases/' + c.id, kind: 'Practice' });
+    });
+    SEARCH_INDEX.push({ title: 'Teach-back', text: 'teach-back explain aloud talking points rate yourself ipaliwanag', href: '#/practice/teach', kind: 'Practice' });
+    SEARCH_INDEX.push({ title: 'Review quiz', text: 'quiz questions spaced review tanong', href: '#/practice/quiz', kind: 'Practice' });
+    SEARCH_INDEX.push({ title: 'Think, Act, Be sorter · Uriin: Isip, Kilos, Malay', text: 'sorter sort tools think act be uriin isip kilos malay', href: '#/practice/sort', kind: 'Practice' });
+    SEARCH_INDEX.push({ title: 'Compare conditions · Ihambing ang mga kondisyon', text: 'compare comparison conditions stress depression worry procrastination social anxiety panic PTSD OCD anger insomnia ihambing', href: '#/practice/compare', kind: 'Practice' });
   })();
 
   /* Events for these screens (delegated on <main>, so they survive re-rendering). */
@@ -897,8 +911,373 @@
     }
   });
 
-  /* ===== Study-app features (flashcards, quiz, spaced repetition) are intentionally NOT included.
-     Copy them from the Stahl / DSMVapp repos or /tmp/isaymotion-extract/js-patterns.md section 8 when needed. ===== */
+  /* ===== Practice (1.1.0): teach-back, review quiz with spaced repetition (SM-2, as in the other study apps),
+     practice cases, Think/Act/Be sorter and the comparison across conditions.
+     Routes: #/practice, #/practice/teach[/n], #/practice/quiz[/n|review], #/practice/cases[/id], #/practice/sort[/n|all], #/practice/compare.
+     Store keys: srs (question id -> card), tb (page -> {r, d, x}), pr (set id -> {b, n, d}). ===== */
+  var MODES = ['think', 'act', 'be'];
+  function today() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+  function mapOf(key) { var v = store.get(key, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+  function srsNext(s, g) {
+    s = s || { i: 0, e: 2.5, r: 0, l: 0 };
+    var e = s.e, i, r = s.r, l = s.l || 0;
+    if (g === 1) { e = Math.max(1.3, e - 0.2); i = 0; r = 0; l++; }
+    else if (g === 2) { e = Math.max(1.3, e - 0.15); i = r === 0 ? 1 : Math.max(s.i + 1, Math.round(s.i * 1.2)); r++; }
+    else if (g === 3) { i = r === 0 ? 2 : r === 1 ? 5 : Math.max(s.i + 1, Math.round(s.i * e)); r++; }
+    else { e = e + 0.15; i = r === 0 ? 4 : Math.max(s.i + 2, Math.round(s.i * e * 1.3)); r++; }
+    return { i: i, e: Math.round(e * 100) / 100, r: r, l: l, d: today() + i };
+  }
+  function quizFor(n) { return QUIZ.filter(function (q) { return q.p === n; }); }
+  function quizDue() { var s = mapOf('srs'), d = today(); return QUIZ.filter(function (q) { return s[q.id] && s[q.id].d <= d; }); }
+  function quizNew() { var s = mapOf('srs'); return QUIZ.filter(function (q) { return !s[q.id]; }); }
+  function quizLearned(n) { var s = mapOf('srs'); return quizFor(n).filter(function (q) { return s[q.id] && s[q.id].r > 0; }).length; }
+  function tbRated() { var m = mapOf('tb'); return Object.keys(m).filter(function (k) { return m[k] && m[k].r; }).length; }
+  function bestOf(id) { var m = mapOf('pr'); return m[id] || null; }
+  function saveBest(id, a, n) { var m = mapOf('pr'), old = m[id]; if (!old || a >= old.b) { m[id] = { b: a, n: n, d: today() }; store.set('pr', m); } }
+  function bestChip(id) { var b = bestOf(id); return b ? '<span class="chip chip--on">' + esc(tf('pr.best', { a: b.b, b: b.n })) + '</span>' : ''; }
+  function draftNote() { return clang() !== 'en' ? '<p class="draft">' + esc(t('pg.draft')) + '</p>' : ''; }
+  function nums(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+
+  /* One running exercise at a time, kept in memory and tied to its route. */
+  var SESS = null;
+  function sess(make) { var key = location.hash; if (!SESS || SESS.key !== key) { SESS = make(); SESS.key = key; } return SESS; }
+  function progress(i, n) { return '<div class="meter__bar prog" aria-hidden="true"><span style="width:' + Math.round(100 * i / Math.max(1, n)) + '%"></span></div>'; }
+  function resultCard(a, n, backHref, backLabel) {
+    return '<div class="card endcard" id="fb" tabindex="-1"><p class="endcard__k">' + esc(t('pr.done')) + '</p><p class="endcard__n">' + esc(tf('pr.score', { a: a, b: n })) + '</p>' +
+      '<p class="pg__ws"><button type="button" class="btn btn--solid" data-act="p-restart">' + esc(t('pr.again')) + '</button> <a class="btn" href="' + backHref + '">' + esc(backLabel) + '</a></p></div>';
+  }
+
+  /* ----- Practice hub ----- */
+  function practiceHub() {
+    var tried = CASES.filter(function (c) { return bestOf(c.id); }).length;
+    var tiles = [
+      ['#/practice/teach', 'users', t('pr.teach'), tf('pr.teachMeta', { n: tbRated(), total: PAGES.length })],
+      ['#/practice/quiz', 'check', t('pr.quiz'), tf('pr.quizMeta', { due: quizDue().length, fresh: quizNew().length })],
+      ['#/practice/cases', 'list', t('pr.cases'), tf('pr.casesMeta', { done: tried, n: CASES.length })],
+      ['#/practice/sort', 'target', t('pr.sort'), t('pr.sortMeta')],
+      ['#/practice/compare', 'calendar', t('pr.compare'), t('pr.compareMeta')]
+    ];
+    return '<div class="wrap page"><header class="page__head"><h1>' + esc(t('nav.practice')) + '</h1><p>' + esc(t('pr.intro')) + '</p></header>' +
+      '<div class="hubs">' + tiles.map(function (x) {
+        return '<a class="hub" href="' + x[0] + '">' + icon(x[1], 'hub__ico') + '<span class="hub__t">' + esc(x[2]) + '</span><span class="hub__m">' + esc(x[3]) + '</span></a>';
+      }).join('') + '</div><p class="pg__src">' + esc(t('pr.invented')) + '</p></div>';
+  }
+  function pageRows(href, chip) {   // the 27 pages grouped by section, each row with a status chip
+    return SECTIONS.map(function (s) {
+      var list = PAGES.filter(function (p) { return p.sec === s.id; });
+      if (!list.length) return '';
+      return '<section class="plist"><h2 class="plist__h plist__h--' + esc(s.id) + '">' + bi(s.h) + '</h2><ol>' + list.map(function (p) {
+        return '<li><a class="prow" href="' + href + p.n + '"><span class="prow__n">' + p.n + '</span><span class="prow__t">' + bi(p.title) + '</span>' + chip(p) + '</a></li>';
+      }).join('') + '</ol></section>';
+    }).join('');
+  }
+
+  /* ----- Teach-back ----- */
+  var tbOpen = null;   // page number whose talking points are showing
+  function teachHome() {
+    var m = mapOf('tb');
+    return '<div class="wrap page">' + crumb('#/practice', t('nav.practice')) + '<header class="page__head"><h1>' + esc(t('pr.teach')) + '</h1><p>' + esc(t('tb.intro')) + '</p></header>' +
+      '<div class="pg__bar no-print">' + langSeg() + '</div>' +
+      pageRows('#/practice/teach/', function (p) {
+        var r = m[p.n] && m[p.n].r;
+        return '<span class="chip' + (r === 3 ? ' chip--on' : '') + (r ? ' chip--keep' : '') + '">' + esc(t(r ? 'tb.r' + r : 'tb.none')) + '</span>';
+      }) + '</div>';
+  }
+  function teachRun(n) {
+    var p = pageByN(n);
+    if (!p) return missingView();
+    var rec = mapOf('tb')[p.n] || {}, open = tbOpen === p.n, next = pageByN(p.n + 1);
+    var html = '<div class="wrap page pg tb">' + crumb('#/practice/teach', t('pr.teach')) +
+      '<header class="page__head"><p class="pg__eyebrow">' + esc(t('pr.teach')) + ' · ' + esc(tf('pg.of', { n: p.n, total: PAGES.length })) + '</p><h1>' + bi(p.title) + '</h1><p>' + esc(t('tb.how')) + '</p></header>' +
+      '<div class="pg__bar no-print">' + langSeg() + '<a class="btn" href="#/pages/' + p.n + '">' + icon('book', 'btn__ico') + esc(tf('pr.openPage', { n: p.n })) + '</a></div>' +
+      '<h2 class="blk__h">' + esc(t('tb.patientSide')) + '</h2>' +
+      '<article class="pg__body"><p class="pg__lead">' + bi(p.lead) + '</p>' + p.blocks.map(function (b) { return renderBlock(b, open); }).join('') + '</article>' +
+      '<div class="wsf tb__mine"><h2 class="wsf__l"><label for="tb-text">' + esc(t('tb.yours')) + '</label></h2><textarea id="tb-text" rows="4" data-tb="' + p.n + '">' + esc(rec.x || '') + '</textarea><p class="ws__note">' + esc(t('tb.note')) + '</p></div>' +
+      '<p class="pg__ws"><button type="button" class="btn btn--solid" data-act="tb-reveal" data-n="' + p.n + '" aria-expanded="' + open + '">' + esc(t(open ? 'tb.hide' : 'tb.reveal')) + '</button></p>';
+    if (open) {
+      html += '<div id="fb" tabindex="-1"><section class="notes"><h2 class="blk__h">' + esc(t('pg.points')) + '</h2><ul>' + p.notes.map(function (x) { return '<li>' + bi(x) + '</li>'; }).join('') + '</ul></section>' +
+        '<article class="pg__body">' + exampleHTML(p) + (p.script ? '<section class="ex"><h2 class="blk__h">' + bi(p.script.h) + '</h2><p class="script">' + bi(p.script.x) + '</p></section>' : '') + '</article>' +
+        '<fieldset class="setting tb__rate"><legend>' + esc(t('tb.rate')) + '</legend><div class="seg">' + [1, 2, 3].map(function (r) {
+          return '<label><input type="radio" name="tbrate" value="' + r + '" data-n="' + p.n + '"' + (rec.r === r ? ' checked' : '') + '><span>' + esc(t('tb.r' + r)) + '</span></label>';
+        }).join('') + '</div></fieldset><p class="ws__status" id="tb-status" role="status" aria-live="polite"></p></div>';
+    }
+    return html + draftNote() + (next ? '<p class="pg__ws"><a class="btn" href="#/practice/teach/' + next.n + '"><span>' + esc(tf('tb.nextPage', { n: next.n })) + '</span>' + icon('chevron', 'btn__ico') + '</a></p>' : '') + '</div>';
+  }
+
+  /* ----- Review quiz ----- */
+  function mkQuiz(list) {
+    return { kind: 'quiz', deck: list.map(function (q) { return { q: q, order: shuffle(nums(q.c.length)) }; }), i: 0, picked: null, right: 0, total: list.length };
+  }
+  function quizHome() {
+    var due = quizDue().length, fresh = quizNew().length;
+    return '<div class="wrap page">' + crumb('#/practice', t('nav.practice')) + '<header class="page__head"><h1>' + esc(t('pr.quiz')) + '</h1><p>' + esc(t('qz.intro')) + '</p></header>' +
+      '<div class="pg__bar no-print">' + langSeg() + '</div>' +
+      '<div class="card qz__start"><p class="qz__meta">' + esc(due || fresh ? tf('pr.quizMeta', { due: due, fresh: fresh }) : t('qz.nothing')) + '</p>' +
+        (due || fresh ? '<p><a class="btn btn--solid" href="#/practice/quiz/review">' + esc(t('qz.review')) + '</a></p>' : '') + '</div>' +
+      '<h2 class="blk__h">' + esc(t('qz.byPage')) + '</h2>' +
+      pageRows('#/practice/quiz/', function (p) {
+        var n = quizFor(p.n).length, a = quizLearned(p.n);
+        return '<span class="chip chip--keep' + (n && a === n ? ' chip--on' : '') + '">' + esc(tf('qz.learned', { a: a, b: n })) + '</span>';
+      }) + '</div>';
+  }
+  function quizRun(arg) {
+    var review = arg === 'review', p = review ? null : pageByN(arg);
+    if (!review && !p) return missingView();
+    var s = sess(function () {
+      if (!review) return mkQuiz(quizFor(p.n));
+      var fresh = quizNew().slice(0, 10);
+      return mkQuiz(shuffle(quizDue()).concat(fresh).slice(0, 15));
+    });
+    var head = '<div class="wrap page qz">' + crumb('#/practice/quiz', t('pr.quiz')) +
+      '<header class="page__head"><h1>' + (review ? esc(t('qz.review')) : esc(t('pr.quiz')) + ': ' + bi(p.title)) + '</h1></header><div class="pg__bar no-print">' + langSeg() + '</div>';
+    if (!s.deck.length) return head + '<div class="empty"><p>' + esc(t(review ? 'qz.nothing' : 'qz.empty')) + '</p><p><a class="btn btn--solid" href="#/practice/quiz">' + esc(t('pr.quiz')) + '</a></p></div></div>';
+    if (s.i >= s.deck.length) return head + resultCard(s.right, s.total, '#/practice/quiz', t('pr.quiz')) + '</div>';
+    var it = s.deck[s.i], q = it.q, done = s.picked != null, ok = s.picked === 0;
+    return head + progress(s.i, s.deck.length) +
+      '<div class="card q-card"><p class="q-card__k">' + esc(tf('qz.question', { n: s.i + 1, total: s.deck.length })) + ' · <a href="#/pages/' + q.p + '">' + esc(tf('qz.fromPage', { n: q.p })) + '</a></p>' +
+      '<h2 class="q-card__q">' + bi(q.q) + '</h2><ul class="choices">' + it.order.map(function (ci, k) {
+        var cls = 'choice' + (done && ci === 0 ? ' is-correct' : '') + (done && ci === s.picked && ci !== 0 ? ' is-wrong' : '');
+        return '<li><button type="button" class="' + cls + '" data-act="q-pick" data-i="' + k + '"' + (done ? ' disabled' : '') + '><span class="choice__key">' + 'ABCDE'.charAt(k) + '</span><span>' + bi(q.c[ci]) + '</span></button></li>';
+      }).join('') + '</ul>' +
+      (done ? '<div class="fb" id="fb" tabindex="-1"><p class="verdict ' + (ok ? 'is-right' : 'is-wrong') + '">' + esc(t(ok ? 'pr.correct' : 'pr.wrong')) + '</p><p class="fb__why">' + bi(q.why) + '</p>' +
+        (ok
+          ? '<p class="fb__how">' + esc(t('qz.how')) + '</p><div class="rate">' + [2, 3, 4].map(function (g) { return '<button type="button" class="btn' + (g === 3 ? ' btn--solid' : '') + '" data-act="q-rate" data-g="' + g + '">' + esc(t('qz.g' + g)) + '</button>'; }).join('') + '</div>'
+          : (it.again ? '' : '<p class="fb__how">' + esc(t('qz.redo')) + '</p>') + '<div class="rate"><button type="button" class="btn btn--solid" data-act="q-rate" data-g="1">' + esc(t('pr.next')) + '</button></div>') +
+        '</div>' : '') +
+      '</div>' + draftNote() + '</div>';
+  }
+
+  /* ----- Classify exercises: practice cases with answer buttons, and the Think/Act/Be sorter ----- */
+  function tabCats() { return MODES.map(function (m) { return { id: m, m: m, h: TAGS[m] }; }); }
+  function sortSet(n) {   // build a sorter set from a page's own tagged items (pages 16 to 27)
+    var p = pageByN(n), cards = [], cats = null;
+    if (!p || p.n < 16) return null;
+    p.blocks.forEach(function (b) {
+      (b.items || []).forEach(function (it) { if (it.m) cards.push({ x: it.h, ok: [it.m], why: it.d || null, p: p.n }); });
+      (b.groups || []).forEach(function (g) {
+        if (!g.m) return;
+        cats = cats || [];
+        cats.push({ id: g.m, m: g.m, h: g.h });
+        g.items.forEach(function (x) { cards.push({ x: x, ok: [g.m], why: null, p: p.n }); });
+      });
+    });
+    if (cards.length < 3) return null;
+    return { id: 'sort-' + p.n, kind: 'classify', catList: cats || tabCats(), cards: cards, title: p.title, ask: cats ? 'so.q16' : 'so.q', page: p.n };
+  }
+  function sortPages() { return PAGES.filter(function (p) { return !!sortSet(p.n); }); }
+  function sortMixed() {
+    var all = [];
+    sortPages().forEach(function (p) { var s = sortSet(p.n); if (s.ask === 'so.q') all = all.concat(s.cards); });
+    return { id: 'sort-all', kind: 'classify', catList: tabCats(), cards: shuffle(all).slice(0, 12), title: null, ask: 'so.q', mixed: true };
+  }
+  function catsOf(set) { return set.catList || CATS[set.cats] || []; }
+  function catName(set, id) { var c = catsOf(set).filter(function (x) { return x.id === id; })[0]; return c ? one(c.h) : id; }
+  function classifyPlay(set, head, backHref, backLabel) {
+    var s = sess(function () { return { kind: 'cls', set: set, cards: set.mixed ? set.cards : shuffle(set.cards), i: 0, picked: null, right: 0 }; });
+    var cats = catsOf(s.set);
+    if (s.i >= s.cards.length) return head + resultCard(s.right, s.cards.length, backHref, backLabel) + '</div>';
+    var c = s.cards[s.i], done = s.picked != null, ok = done && c.ok.indexOf(s.picked) >= 0;
+    var others = c.ok.filter(function (id) { return id !== s.picked; }).map(function (id) { return catName(s.set, id); });
+    return head + progress(s.i, s.cards.length) +
+      (s.set.scene ? '<div class="callout"><p class="callout__title">' + esc(t('pr.scene')) + '</p>' + bi(s.set.scene) + '</div>' : '') +
+      '<div class="card q-card"><p class="q-card__k">' + esc(tf('pr.cardOf', { n: s.i + 1, total: s.cards.length })) + (c.p && s.set.mixed ? ' · <a href="#/pages/' + c.p + '">' + esc(one(pageByN(c.p).title)) + '</a>' : '') + '</p>' +
+      (s.set.ask ? '<p class="q-card__ask">' + esc(t(s.set.ask)) + '</p>' : '') +
+      '<h2 class="q-card__q">' + bi(c.x) + '</h2><div class="cats cats--' + (cats.length > 4 ? 'many' : 'few') + '">' + cats.map(function (k) {
+        var cls = 'choice cat' + (k.m ? ' cat--' + k.m : '') + (done && c.ok.indexOf(k.id) >= 0 ? ' is-correct' : '') + (done && k.id === s.picked && !ok ? ' is-wrong' : '');
+        return '<button type="button" class="' + cls + '" data-act="c-pick" data-cat="' + esc(k.id) + '"' + (done ? ' disabled' : '') + '>' + bi(k.h) + '</button>';
+      }).join('') + '</div>' +
+      (done ? '<div class="fb" id="fb" tabindex="-1"><p class="verdict ' + (ok ? 'is-right' : 'is-wrong') + '">' + esc(t(ok ? 'pr.correct' : 'pr.wrong')) + '</p>' +
+        (!ok ? '<p class="fb__how">' + esc(tf('pr.answer', { list: c.ok.map(function (id) { return catName(s.set, id); }).join(', ') })) + '</p>' : (others.length ? '<p class="fb__how">' + esc(tf('pr.alsoOk', { list: others.join(', ') })) + '</p>' : '')) +
+        (c.why ? '<p class="fb__why">' + bi(c.why) + '</p>' : '') +
+        '<div class="rate"><button type="button" class="btn btn--solid" data-act="c-next">' + esc(t('pr.next')) + '</button></div></div>' : '') +
+      '</div>' + draftNote() + '</div>';
+  }
+  function sortHome() {
+    return '<div class="wrap page">' + crumb('#/practice', t('nav.practice')) + '<header class="page__head"><h1>' + esc(t('pr.sort')) + '</h1><p>' + esc(t('so.intro')) + '</p></header>' +
+      '<div class="pg__bar no-print">' + langSeg() + '</div>' +
+      '<p class="pg__ws" style="margin:0 0 18px"><a class="btn btn--solid" href="#/practice/sort/all">' + esc(t('so.mixed')) + '</a></p>' +
+      '<ol class="plist plist--ws">' + sortPages().map(function (p) {
+        var s = sortSet(p.n);
+        return '<li><a class="prow" href="#/practice/sort/' + p.n + '"><span class="prow__n">' + p.n + '</span><span class="prow__t">' + bi(p.title) + '</span><span class="chip">' + esc(tf('so.tools', { n: s.cards.length })) + '</span>' + bestChip(s.id) + '</a></li>';
+      }).join('') + '</ol></div>';
+  }
+  function sortRun(arg) {
+    var set = arg === 'all' ? (SESS && SESS.key === location.hash ? SESS.set : sortMixed()) : sortSet(arg);
+    if (!set) return missingView();
+    var head = '<div class="wrap page qz">' + crumb('#/practice/sort', t('pr.sort')) + '<header class="page__head"><h1>' + (set.title ? bi(set.title) : esc(t('so.mixed'))) + '</h1></header>' +
+      '<div class="pg__bar no-print">' + langSeg() + (set.page ? '<a class="btn" href="#/pages/' + set.page + '">' + icon('book', 'btn__ico') + esc(tf('pr.openPage', { n: set.page })) + '</a>' : '') + '</div>';
+    return classifyPlay(set, head, '#/practice/sort', t('pr.sort'));
+  }
+
+  /* ----- Practice cases ----- */
+  var CASE_GROUPS = [['dist', 'cs.dist'], ['tfa', 'cs.tfa'], ['prin', 'cs.prin'], ['order', 'cs.order'], ['flag', 'cs.flag']];
+  function caseGroup(c) { return c.kind === 'classify' ? c.cats : c.kind; }
+  function caseById(id) { for (var i = 0; i < CASES.length; i++) if (CASES[i].id === id) return CASES[i]; return null; }
+  function casesHome() {
+    return '<div class="wrap page">' + crumb('#/practice', t('nav.practice')) + '<header class="page__head"><h1>' + esc(t('pr.cases')) + '</h1><p>' + esc(t('cs.intro')) + '</p></header>' +
+      '<div class="pg__bar no-print">' + langSeg() + '</div>' +
+      CASE_GROUPS.map(function (g) {
+        var list = CASES.filter(function (c) { return caseGroup(c) === g[0]; });
+        if (!list.length) return '';
+        return '<section class="plist"><h2 class="plist__h">' + esc(t(g[1])) + '</h2><ol>' + list.map(function (c) {
+          return '<li><a class="prow" href="#/practice/cases/' + esc(c.id) + '"><span class="prow__n">' + icon('edit', 'prow__ico') + '</span><span class="prow__t">' + bi(c.title) + '</span>' +
+            '<span class="chip">' + esc(tf(c.pages.length > 1 ? 'ws.pagesN' : 'ws.page1', { n: c.pages.join(', ') })) + '</span>' + bestChip(c.id) + '</a></li>';
+        }).join('') + '</ol></section>';
+      }).join('') + '<p class="pg__src">' + esc(t('pr.invented')) + ' ' + esc(t('cs.planNote')) + '</p></div>';
+  }
+  function caseRun(id) {
+    var c = caseById(id);
+    if (!c) return missingView();
+    var head = '<div class="wrap page qz">' + crumb('#/practice/cases', t('pr.cases')) + '<header class="page__head"><h1>' + bi(c.title) + '</h1><p>' + bi(c.intro) + '</p></header>' +
+      '<div class="pg__bar no-print">' + langSeg() + '<a class="btn" href="#/pages/' + c.pages[0] + '">' + icon('book', 'btn__ico') + esc(tf('pr.openPage', { n: c.pages[0] })) + '</a></div>';
+    if (c.kind === 'classify') return classifyPlay(c, head, '#/practice/cases', t('pr.cases'));
+    var scene = '<div class="callout"><p class="callout__title">' + esc(t('pr.scene')) + '</p>' + bi(c.scene) + '</div>', s, body, right;
+    if (c.kind === 'order') {
+      s = sess(function () {
+        var o = shuffle(nums(c.steps.length));
+        if (o.every(function (v, i) { return v === i; })) o.reverse();
+        return { kind: 'ord', set: c, order: o, checked: false };
+      });
+      right = s.order.filter(function (v, i) { return v === i; }).length;
+      body = '<ol class="ord">' + s.order.map(function (si, pos) {
+        var st = c.steps[si], ok = si === pos;
+        return '<li class="ord__row' + (s.checked ? (ok ? ' is-correct' : ' is-wrong') : '') + '"><span class="ord__n">' + (pos + 1) + '</span><span class="ord__t">' + bi(st.x) +
+          (s.checked ? '<small class="ord__d">' + esc(tf('cs.typical', { d: st.d })) + '</small>' : '') + '</span>' +
+          (s.checked ? '' : '<span class="ord__btns"><button type="button" class="ord__b" data-act="o-move" data-i="' + pos + '" data-d="-1" aria-label="' + esc(t('cs.up')) + '"' + (pos === 0 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>' +
+            '<button type="button" class="ord__b" data-act="o-move" data-i="' + pos + '" data-d="1" aria-label="' + esc(t('cs.down')) + '"' + (pos === s.order.length - 1 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></span>') + '</li>';
+      }).join('') + '</ol>';
+    } else {
+      s = sess(function () { return { kind: 'flag', set: c, sel: {}, checked: false }; });
+      right = c.items.filter(function (it, i) { return !!s.sel[i] === !!it.bad; }).length;
+      body = '<fieldset class="flags"><legend class="wsf__l">' + esc(t('cs.tick')) + '</legend>' + c.items.map(function (it, i) {
+        var ok = !!s.sel[i] === !!it.bad;
+        return '<div class="flag' + (s.checked ? (ok ? ' is-correct' : ' is-wrong') : '') + '"><label class="flag__l"><input type="checkbox" name="flag" data-i="' + i + '"' + (s.sel[i] ? ' checked' : '') + (s.checked ? ' disabled' : '') + '><span>' + bi(it.x) + '</span></label>' +
+          (s.checked ? '<p class="flag__why"><strong>' + esc(t(it.bad ? 'cs.remove' : 'cs.keep')) + '.</strong> ' + bi(it.why) + '</p>' : '') + '</div>';
+      }).join('') + '</fieldset>';
+    }
+    return head + scene + body +
+      (s.checked
+        ? '<div class="fb fb--block" id="fb" tabindex="-1"><p class="verdict ' + (right === (c.steps || c.items).length ? 'is-right' : 'is-wrong') + '">' + esc(tf('pr.score', { a: right, b: (c.steps || c.items).length })) + '</p>' +
+          '<p class="fb__how">' + esc(t(c.kind === 'order' ? 'cs.orderNote' : 'cs.planNote')) + '</p>' +
+          '<p class="pg__ws"><button type="button" class="btn btn--solid" data-act="p-restart">' + esc(t('pr.again')) + '</button> <a class="btn" href="#/practice/cases">' + esc(t('pr.cases')) + '</a></p></div>'
+        : '<p class="pg__ws no-print"><button type="button" class="btn btn--solid" data-act="x-check">' + esc(t('cs.check')) + '</button></p>') +
+      draftNote() + '</div>';
+  }
+
+  /* ----- Compare conditions (pages 17 to 26) ----- */
+  var cmpMode = 'all';
+  function compareView() {
+    var list = PAGES.filter(function (p) { return p.n >= 17 && p.n <= 26; });
+    var modes = cmpMode === 'all' ? MODES : [cmpMode];
+    return '<div class="wrap page cmp">' + crumb('#/practice', t('nav.practice')) + '<header class="page__head"><h1>' + esc(t('pr.compare')) + '</h1><p>' + esc(t('cm.intro')) + '</p></header>' +
+      '<div class="pg__bar no-print">' + langSeg() +
+        '<fieldset class="setting setting--inline"><legend class="sr-only">' + esc(t('cm.filter')) + '</legend><div class="seg seg--sm">' +
+        [['all', t('cm.all')]].concat(MODES.map(function (m) { return [m, one(TAGS[m])]; })).map(function (o) {
+          return '<label><input type="radio" name="cmpmode" value="' + o[0] + '"' + (cmpMode === o[0] ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>';
+        }).join('') + '</div></fieldset></div>' +
+      list.map(function (p) {
+        var by = { think: [], act: [], be: [] };
+        p.blocks.forEach(function (b) { (b.items || []).forEach(function (it) { if (it.m && by[it.m]) by[it.m].push(it.h); }); });
+        return '<section class="cmp__row"><h2 class="cmp__h"><a href="#/pages/' + p.n + '"><span class="prow__n">' + p.n + '</span>' + bi(p.title) + '</a></h2><div class="grps cmp__cols">' + modes.map(function (m) {
+          return '<div class="grp grp--' + m + '"><h3>' + bi(TAGS[m]) + '</h3>' + (by[m].length ? '<ul>' + by[m].map(function (h) { return '<li>' + bi(h) + '</li>'; }).join('') + '</ul>' : '<p class="cmp__none">' + esc(t('cm.none')) + '</p>') + '</div>';
+        }).join('') + '</div></section>';
+      }).join('') + draftNote() + '</div>';
+  }
+
+  VIEWS.practice = function (sub, arg) {
+    if (sub == null) return practiceHub();
+    if (sub === 'teach') return arg == null ? teachHome() : teachRun(arg);
+    if (sub === 'quiz') return arg == null ? quizHome() : quizRun(arg);
+    if (sub === 'cases') return arg == null ? casesHome() : caseRun(arg);
+    if (sub === 'sort') return arg == null ? sortHome() : sortRun(arg);
+    if (sub === 'compare') return compareView();
+    return missingView();
+  };
+  TITLES.practice = '';
+  function practiceLinks(p) {   // shown at the foot of every page
+    var n = quizFor(p.n).length, cases = CASES.filter(function (c) { return c.pages.indexOf(p.n) >= 0; }).length;
+    return '<section class="pg__practice no-print"><h2 class="blk__h">' + esc(t('pr.thisPage')) + '</h2><p class="pg__ws" style="margin-top:0">' +
+      '<a class="btn" href="#/practice/teach/' + p.n + '">' + icon('users', 'btn__ico') + esc(t('pr.teach')) + '</a> ' +
+      (n ? '<a class="btn" href="#/practice/quiz/' + p.n + '">' + icon('check', 'btn__ico') + esc(tf('pr.quiz3', { n: n })) + '</a> ' : '') +
+      (sortSet(p.n) ? '<a class="btn" href="#/practice/sort/' + p.n + '">' + icon('target', 'btn__ico') + esc(t('pr.sortThis')) + '</a> ' : '') +
+      (cases ? '<a class="btn" href="#/practice/cases">' + icon('list', 'btn__ico') + esc(tf('pr.casesN', { n: cases })) + '</a>' : '') + '</p></section>';
+  }
+
+  /* Events for the practice screens. After an answer the screen is redrawn in place and focus moves to the feedback. */
+  function redraw(focusFb) {
+    route({ keepScroll: true });
+    var fb = document.getElementById('fb');
+    if (focusFb && fb) { fb.focus({ preventScroll: true }); if (fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest' }); }
+  }
+  function toTop() { var c = main.querySelector('.q-card, .endcard'); if (c && c.getBoundingClientRect().top < headerH()) window.scrollTo(0, Math.max(0, window.scrollY + c.getBoundingClientRect().top - headerH() - 60)); }
+  var tbTimer = null;
+  main.addEventListener('input', function (e) {
+    var el = e.target, n = el && el.getAttribute && el.getAttribute('data-tb');
+    if (!n) return;
+    var m = mapOf('tb'), rec = m[n] || {};
+    if (el.value) rec.x = el.value; else delete rec.x;
+    if (Object.keys(rec).length) m[n] = rec; else delete m[n];
+    store.set('tb', m);
+  });
+  main.addEventListener('change', function (e) {
+    var el = e.target, name = el && el.name;
+    if (name === 'tbrate') {
+      var n = el.getAttribute('data-n'), m = mapOf('tb'), rec = m[n] || {};
+      rec.r = parseInt(el.value, 10); rec.d = today(); m[n] = rec; store.set('tb', m);
+      var st = document.getElementById('tb-status');
+      if (st) { st.textContent = t('tb.saved'); clearTimeout(tbTimer); tbTimer = setTimeout(function () { st.textContent = ''; }, 1800); }
+    } else if (name === 'cmpmode') {
+      cmpMode = el.value; route({ keepScroll: true });
+      var again = main.querySelector('input[name="cmpmode"]:checked'); if (again) again.focus();
+    } else if (name === 'flag' && SESS && SESS.kind === 'flag') {
+      SESS.sel[el.getAttribute('data-i')] = el.checked;
+    }
+  });
+  main.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!b) return;
+    var act = b.getAttribute('data-act'), s = SESS;
+    if (act === 'tb-reveal') {
+      var n = parseInt(b.getAttribute('data-n'), 10);
+      tbOpen = tbOpen === n ? null : n; redraw(tbOpen === n);
+    } else if (act === 'p-restart') {
+      SESS = null; route({ keepScroll: true }); toTop();
+    } else if (!s || s.key !== location.hash) {
+      return;
+    } else if (act === 'q-pick' && s.kind === 'quiz' && s.picked == null) {
+      var it = s.deck[s.i];
+      s.picked = it.order[parseInt(b.getAttribute('data-i'), 10)];
+      if (s.picked === 0 && !it.again) s.right++;
+      redraw(true);
+    } else if (act === 'q-rate' && s.kind === 'quiz' && s.picked != null) {
+      var cur = s.deck[s.i], g = parseInt(b.getAttribute('data-g'), 10), srs = mapOf('srs');
+      if (!cur.again) { srs[cur.q.id] = srsNext(srs[cur.q.id], s.picked === 0 ? g : 1); store.set('srs', srs); }
+      if (s.picked !== 0 && !cur.again) s.deck.push({ q: cur.q, order: shuffle(nums(cur.q.c.length)), again: true });
+      s.i++; s.picked = null; redraw(false); toTop();
+    } else if (act === 'c-pick' && s.kind === 'cls' && s.picked == null) {
+      s.picked = b.getAttribute('data-cat');
+      if (s.cards[s.i].ok.indexOf(s.picked) >= 0) s.right++;
+      redraw(true);
+    } else if (act === 'c-next' && s.kind === 'cls') {
+      s.i++; s.picked = null;
+      if (s.i >= s.cards.length && !s.set.mixed) saveBest(s.set.id, s.right, s.cards.length);
+      redraw(false); toTop();
+    } else if (act === 'o-move' && s.kind === 'ord' && !s.checked) {
+      var i = parseInt(b.getAttribute('data-i'), 10), j = i + parseInt(b.getAttribute('data-d'), 10);
+      if (j < 0 || j >= s.order.length) return;
+      var tmp = s.order[i]; s.order[i] = s.order[j]; s.order[j] = tmp;
+      route({ keepScroll: true });
+      var sel = '[data-act="o-move"][data-i="' + j + '"][data-d="' + b.getAttribute('data-d') + '"]', nb = main.querySelector(sel);
+      if (nb && nb.disabled) nb = main.querySelector('[data-act="o-move"][data-i="' + j + '"]:not([disabled])');
+      if (nb) nb.focus({ preventScroll: true });
+    } else if (act === 'x-check' && (s.kind === 'ord' || s.kind === 'flag') && !s.checked) {
+      s.checked = true;
+      var total = (s.set.steps || s.set.items).length;
+      var good = s.kind === 'ord' ? s.order.filter(function (v, k) { return v === k; }).length : s.set.items.filter(function (x, k) { return !!s.sel[k] === !!x.bad; }).length;
+      saveBest(s.set.id, good, total);
+      redraw(true);
+    }
+  });
 
   /* ===== Router ===== */
   function parts() {
