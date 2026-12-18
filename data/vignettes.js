@@ -227,3 +227,120 @@ window.CBT_VIGNETTES = [
     ]
   }
 ];
+
+/* ----- Added in 1.3.0: six sets that apply the skills to the conditions on pages 19 to 26.
+   grp: "apply" puts them in their own group on the Practice cases screen.
+   A flag set may carry tick / keep / remove / note (strings keys) when the ladder wording does not fit. ----- */
+window.CBT_CATS.ctrl = [
+  { id: "mine", m: "act", h: ["In her hands", "Nasa kamay niya"] },
+  { id: "notmine", m: "be", h: ["Not in her hands", "Wala sa kamay niya"] }
+];
+window.CBT_CATS.fear = [
+  { id: "f1", h: ["Fear 1: it will be unpleasant", "Takot 1: hindi ito magiging kaaya-aya"] },
+  { id: "f2", h: ["Fear 2: I will do a bad job", "Takot 2: papangit ang gawa ko"] }
+];
+window.CBT_CATS.ocd = [
+  { id: "obs", h: ["Obsession", "Obsession"] },
+  { id: "comp", h: ["Compulsion", "Compulsion"] }
+];
+window.CBT_CATS.ptsd = [
+  { id: "mem", m: "act", h: ["Revisit the trauma memory", "Balikan ang alaala ng trauma"] },
+  { id: "appr", m: "act", h: ["Approach safe situations", "Lapitan ang mga ligtas na sitwasyon"] },
+  { id: "bel", m: "think", h: ["Examine beliefs", "Suriin ang mga paniniwala"] },
+  { id: "breath", m: "be", h: ["Slow, relaxed breathing", "Mabagal at maluwag na paghinga"] }
+];
+window.CBT_CATS.anger = [
+  { id: "event", h: ["Activating event", "Nangyari"] },
+  { id: "exp", h: ["Experience of anger", "Pagdanas ng galit"] },
+  { id: "expr", h: ["Expression of anger", "Paglabas ng galit"] }
+];
+window.CBT_VIGNETTES.push(
+  {
+    id: "worry-ctrl", kind: "classify", cats: "ctrl", grp: "apply", pages: [19],
+    title: ["Worry: what is in her hands?", "Pag-aalala: alin ang nasa kamay niya?"],
+    intro: ["For each part of the worry, decide whether the patient can act on it or has to let it be.", "Sa bawat bahagi ng pag-aalala, pagpasyahan kung may magagawa ang pasyente o kailangan niya itong hayaan."],
+    scene: ["A mother cannot stop worrying. Her son takes a licensure exam next month, and she is waiting for her own check-up.", "May inang hindi matigil sa pag-aalala. Kukuha ng licensure exam ang anak niya sa susunod na buwan, at naghihintay rin siya ng sarili niyang check-up."],
+    cards: [
+      { x: ["Whether her son passes the exam.", "Kung papasa ang anak niya sa exam."], ok: ["notmine"], why: ["The result is not hers to decide. Worrying about it feels like doing something, but it changes nothing.", "Hindi siya ang magpapasya ng resulta. Parang may ginagawa siya kapag nag-aalala, pero wala itong nababago."] },
+      { x: ["Keeping the house quiet in the evenings while he reviews.", "Panatilihing tahimik ang bahay tuwing gabi habang nagre-review siya."], ok: ["mine"], why: ["This is a part she can take care of. Effort goes here.", "Bahagi itong kaya niyang asikasuhin. Dito ibinubuhos ang pagsisikap."] },
+      { x: ["Which questions will come out in the exam.", "Kung aling mga tanong ang lalabas sa exam."], ok: ["notmine"], why: ["No amount of thinking will tell her. This is uncertainty to make room for.", "Hindi ito malalaman kahit gaano pa niya isipin. Kawalang-katiyakan itong binibigyan ng puwang."] },
+      { x: ["Booking her own check-up this week instead of putting it off.", "Magpa-schedule ng sarili niyang check-up ngayong linggo sa halip na ipagpaliban."], ok: ["mine"], why: ["A concrete step that is fully in her hands.", "Tiyak na hakbang na buong nasa kamay niya."] },
+      { x: ["Whether the check-up will find something wrong.", "Kung may makikitang problema sa check-up."], ok: ["notmine"], why: ["She can go to the appointment. She cannot control what it shows.", "Kaya niyang pumunta sa appointment. Hindi niya kontrolado ang lalabas dito."] },
+      { x: ["Going for her morning walk with her neighbor while she waits for news.", "Ituloy ang lakad tuwing umaga kasama ang kapitbahay habang naghihintay ng balita."], ok: ["mine"], why: ["Doing what she values keeps life moving while the uncertainty is still there.", "Ang paggawa ng pinahahalagahan niya ang nagpapatuloy ng buhay kahit naroon pa ang kawalang-katiyakan."] },
+      { x: ["What her relatives will say if he does not pass.", "Kung ano ang sasabihin ng mga kamag-anak kapag hindi siya pumasa."], ok: ["notmine"], why: ["Other people’s opinions are outside her control.", "Wala sa kontrol niya ang opinyon ng ibang tao."] }
+    ]
+  },
+  {
+    id: "fear-two", kind: "classify", cats: "fear", grp: "apply", pages: [20],
+    title: ["Procrastination: which fear is talking?", "Pagpapaliban: aling takot ang nagsasalita?"],
+    intro: ["Each thought comes just before a task is put off. Decide which of the two fears is behind it.", "Bawat iniisip ay dumarating bago ipagpaliban ang gawain. Pagpasyahan kung alin sa dalawang takot ang nasa likod nito."],
+    cards: [
+      { x: ["“Reviewing for the exam will be so boring.”", "“Nakakabagot mag-review para sa exam.”"], ok: ["f1"], why: ["The task is expected to feel bad. Just getting started and short work sessions answer this fear.", "Inaasahang hindi maganda sa pakiramdam ang gawain. Ang basta pagsisimula at maiikling yugto ng trabaho ang panlaban dito."] },
+      { x: ["“If this draft is not excellent, my adviser will think I am stupid.”", "“Kapag hindi napakahusay ang draft na ito, iisipin ng adviser ko na bobo ako.”"], ok: ["f2"], why: ["The fear is about the result. Aiming for imperfection and breaking the task down answer it.", "Tungkol sa kalalabasan ang takot. Ang pagtanggap na hindi kailangang perpekto at ang paghahati ng gawain ang panlaban dito."] },
+      { x: ["“Cleaning the storeroom will take forever and I will hate every minute.”", "“Aabutin ng siyam-siyam ang paglilinis ng bodega at maiinis lang ako.”"], ok: ["f1"], why: ["Dread of an unpleasant task. A small reward afterwards and accepting discomfort help here.", "Pangamba sa gawaing hindi kaaya-aya. Nakatutulong ang maliit na gantimpala pagkatapos at ang pagtanggap sa hindi komportable."] },
+      { x: ["“What if I fill in the form wrong? Better to wait.”", "“Paano kung mali ang pagkakasagot ko sa form? Mamaya na lang.”"], ok: ["f2"], why: ["Fear of doing it badly. Being willing not to know how it will turn out is part of the answer.", "Takot na magkamali. Bahagi ng panlaban ang kahandaang hindi malaman kung paano ito lalabas."] },
+      { x: ["“I cannot face that pile of laundry today. It is too tiring.”", "“Hindi ko kayang harapin ngayon ang tambak na labada. Nakakapagod.”"], ok: ["f1"], why: ["The task is seen as unpleasant, not as a test of ability.", "Tinitingnang hindi kaaya-aya ang gawain, hindi bilang sukatan ng kakayahan."] },
+      { x: ["“My slides have to be perfect, so I am not ready to start.”", "“Kailangang perpekto ang slides ko, kaya hindi pa ako handang magsimula.”"], ok: ["f2"], why: ["“It has to be perfect” is the thought to watch for with this fear.", "“Kailangang perpekto” ang iniisip na binabantayan sa takot na ito."] }
+    ]
+  },
+  {
+    id: "ocd-cycle", kind: "classify", cats: "ocd", grp: "apply", pages: [24],
+    title: ["OCD: obsession or compulsion?", "OCD: obsession o compulsion?"],
+    intro: ["Sort each item. An obsession pushes in uninvited; a compulsion is something done, in action or in the mind, to neutralize it.", "Uriin ang bawat isa. Kusang pumapasok ang obsession; ang compulsion ay ginagawa, sa kilos man o sa isip, para pawiin ito."],
+    cards: [
+      { x: ["“What if I left the stove on and the house burns down?”", "“Paano kung naiwan kong bukas ang kalan at masunog ang bahay?”"], ok: ["obs"], why: ["A distressing fear that arrives uninvited.", "Nakababagabag na takot na kusang dumarating."] },
+      { x: ["Going back five times to check that the stove is off.", "Limang beses na bumabalik para tingnan kung patay na ang kalan."], ok: ["comp"], why: ["An action done to quiet the fear. The relief is brief, and the cycle continues.", "Ginagawa para patahimikin ang takot. Saglit lang ang ginhawa, at tuloy ang ikot."] },
+      { x: ["“My hands are covered in germs that will make the baby ill.”", "“Puno ng mikrobyo ang kamay ko at magkakasakit ang baby dahil dito.”"], ok: ["obs"], why: ["The intrusive fear, not the response to it.", "Ito ang takot na pumapasok, hindi ang tugon dito."] },
+      { x: ["Washing the hands again and again until the skin is sore.", "Paulit-ulit na paghuhugas ng kamay hanggang mahapdi na ang balat."], ok: ["comp"], why: ["Washing done to neutralize the fear of germs.", "Paghuhugas na ginagawa para pawiin ang takot sa mikrobyo."] },
+      { x: ["Silently counting to seven, over and over, until it feels “just right”.", "Tahimik na pagbibilang hanggang pito, paulit-ulit, hanggang “tama na” ang pakiramdam."], ok: ["comp"], why: ["A compulsion can be a thought. It is done on purpose to cancel the fear.", "Puwedeng iniisip ang compulsion. Sinasadya itong gawin para kanselahin ang takot."] },
+      { x: ["A sudden, unwanted picture of dropping the baby, which horrifies her.", "Biglang larawan sa isip na nabitawan niya ang baby, na labis niyang ikinatatakot kahit ayaw niya itong isipin."], ok: ["obs"], why: ["Unwanted and distressing. The work is to see such thoughts as not meaningful.", "Hindi ginusto at nakababagabag. Ang gawain ay makitang walang kahulugan ang ganitong iniisip."] },
+      { x: ["Asking her husband again and again, “Are you sure the door is locked?”", "Paulit-ulit na pagtatanong sa asawa, “Sigurado ka bang naka-lock ang pinto?”"], ok: ["comp"], why: ["Asking for reassurance is done to bring the fear down, so it works as a compulsion.", "Ginagawa ang paghingi ng katiyakan para bumaba ang takot, kaya compulsion ang papel nito."] }
+    ]
+  },
+  {
+    id: "ptsd-match", kind: "classify", cats: "ptsd", grp: "apply", pages: [23],
+    title: ["PTSD: match the approach", "PTSD: itugma ang paraan"],
+    intro: ["Each of the four approaches is aimed at a different symptom. Choose the approach that targets what is described.", "May kani-kaniyang sintomas na pinupuntirya ang apat na paraan. Piliin ang paraang para sa inilalarawan."],
+    scene: ["A man was in a bus accident eight months ago. Plan trauma-focused work with your supervising consultant.", "May lalaking naaksidente sa bus walong buwan na ang nakaraan. Planuhin ang gawaing nakatuon sa trauma kasama ang supervising consultant."],
+    cards: [
+      { x: ["Pictures of the accident push into his mind during the day.", "Kusang pumapasok sa isip niya ang mga larawan ng aksidente sa maghapon."], ok: ["mem"], why: ["This is intrusive re-experiencing. Revisiting the memory on purpose, by telling or writing it, makes it less frightening.", "Ito ang kusang pagbabalik ng alaala. Nababawasan ang takot kapag sadyang binalikan ang alaala, sa pagkukuwento o pagsusulat."] },
+      { x: ["He no longer rides any bus or jeepney, even with his family.", "Hindi na siya sumasakay ng bus o jeep, kahit kasama ang pamilya."], ok: ["appr"], why: ["This is avoidance. Approaching safe situations step by step reduces the fear.", "Pag-iwas ito. Binabawasan ang takot ng unti-unting paglapit sa mga ligtas na sitwasyon."] },
+      { x: ["“It was my fault. I should have chosen another bus.”", "“Kasalanan ko. Dapat ibang bus ang sinakyan ko.”"], ok: ["bel"], why: ["A negative thought about himself. Examining beliefs is the approach for this.", "Negatibong iniisip tungkol sa sarili. Pagsusuri ng mga paniniwala ang paraan dito."] },
+      { x: ["His heart pounds and he jumps at every loud horn.", "Kumakabog ang dibdib niya at nagugulat sa bawat malakas na busina."], ok: ["breath"], why: ["This is physical over-arousal. Slow, relaxed breathing is aimed at it.", "Sobrang alerto ang katawan. Mabagal at maluwag na paghinga ang para dito."] },
+      { x: ["He has stopped seeing friends and feels flat most days.", "Hindi na siya nakikipagkita sa mga kaibigan at walang sigla sa halos lahat ng araw."], ok: ["appr", "bel"], why: ["Approaching what he has been avoiding lifts mood through activity. Examining beliefs also targets low mood.", "Pinaaangat ang damdamin ng pagkilos kapag nilapitan ang iniiwasan. Para rin sa mabigat na damdamin ang pagsusuri ng mga paniniwala."] },
+      { x: ["“Nowhere is safe anymore.”", "“Wala nang ligtas na lugar.”"], ok: ["bel"], why: ["A belief about the world that trauma often leaves behind.", "Paniniwala tungkol sa mundo na madalas iwan ng trauma."] }
+    ]
+  },
+  {
+    id: "anger-map", kind: "classify", cats: "anger", grp: "apply", pages: [25],
+    title: ["Anger: map the episode", "Galit: imapa ang pangyayari"],
+    intro: ["Place each piece of the story in the part of the anger sequence where it belongs.", "Ilagay ang bawat piraso ng kuwento sa bahagi ng takbo ng galit na kinabibilangan nito."],
+    scene: ["A father comes home from a long shift. His teenage son has again left the dishes unwashed.", "Umuwi ang isang ama galing sa mahabang duty. Hindi na naman hinugasan ng anak niyang binatilyo ang mga pinggan."],
+    cards: [
+      { x: ["The dishes are still piled in the sink.", "Nakatambak pa rin ang mga pinggan sa lababo."], ok: ["event"], why: ["This is what set it off.", "Ito ang nag-udyok."] },
+      { x: ["“He has no respect for me.”", "“Wala siyang respeto sa akin.”"], ok: ["exp"], why: ["A thought, and part of the experience of anger. It is also the place to examine angry assumptions.", "Iniisip ito, at bahagi ng pagdanas ng galit. Dito rin sinusuri ang mga hinuha ng galit."] },
+      { x: ["His jaw tightens and his face feels hot.", "Nagtitiim ang panga niya at umiinit ang mukha."], ok: ["exp"], why: ["Physical sensations belong to the experience. They are early signs worth learning to notice.", "Bahagi ng pagdanas ang pakiramdam ng katawan. Mga unang palatandaan ito na sulit matutuhang pansinin."] },
+      { x: ["He slams the cupboard door.", "Ibinagsak niya ang pinto ng aparador."], ok: ["expr"], why: ["What he does. Expression is the part the tools aim to turn into a choice.", "Ito ang ginawa niya. Ang paglabas ang bahaging gustong gawing pagpili ng mga panlaban."] },
+      { x: ["His son answers back without looking up from his phone.", "Sumagot ang anak nang hindi man lang tumitingin mula sa cellphone."], ok: ["event"], why: ["A second activating event inside the same episode.", "Ikalawang nag-udyok sa loob ng iisang pangyayari."] },
+      { x: ["He shouts, “You are useless!”", "Sumigaw siya, “Wala kang silbi!”"], ok: ["expr"], why: ["What he says. He is likely to regret it afterwards.", "Ito ang sinabi niya. Malamang pagsisihan niya ito pagkatapos."] },
+      { x: ["A surge of irritation rises in his chest.", "May biglang inis na umaakyat sa dibdib niya."], ok: ["exp"], why: ["The feeling itself, before anything is said or done.", "Ang mismong nararamdaman, bago pa may masabi o magawa."] }
+    ]
+  },
+  {
+    id: "sleep-plan", kind: "flag", grp: "apply", pages: [26],
+    tick: "cs.tickPlan", keep: "cs.keepPlan", remove: "cs.removePlan", note: "cs.sleepNote",
+    title: ["Insomnia: check the sleep plan", "Insomnia: suriin ang plano sa pagtulog"],
+    intro: ["Tick every item that does NOT belong in a good sleep plan.", "I-tsek ang bawat item na HINDI dapat kasama sa mabuting plano sa pagtulog."],
+    scene: ["A call-center agent on a day shift has slept badly for three months and has written her own plan. She sleeps about six hours on an average night.", "May call center agent na pang-araw ang shift at tatlong buwan nang hirap matulog. Sumulat siya ng sarili niyang plano. Mga anim na oras ang karaniwang tulog niya."],
+    items: [
+      { x: ["Get up at 5:30 every morning, weekends included.", "Bumangon nang 5:30 tuwing umaga, kahit Sabado at Linggo."], bad: false, why: ["A steady wake time trains brain and body to expect sleep at the same time.", "Sinasanay ng parehong oras ng gising ang utak at katawan na asahan ang tulog sa parehong oras."] },
+      { x: ["Stay in bed for ten hours to catch up on lost sleep.", "Manatili sa higaan nang sampung oras para mabawi ang kulang na tulog."], bad: true, why: ["Time in bed should match the amount she actually sleeps, about six hours.", "Dapat tapat ang oras sa higaan sa totoong haba ng tulog niya, mga anim na oras."] },
+      { x: ["If she cannot sleep, leave the bedroom and return when sleepy.", "Kung hindi makatulog, lumabas muna ng kuwarto at bumalik kapag inaantok na."], bad: false, why: ["This keeps the bed linked with sleep, not with lying awake and frustrated.", "Napapanatili nitong kaugnay ng tulog ang higaan, hindi ng pagkagising at inis."] },
+      { x: ["Drink two bottles of beer to get drowsy.", "Uminom ng dalawang bote ng beer para antukin."], bad: true, why: ["Alcohol is not used as a sleep aid.", "Hindi ginagawang pampatulog ang alak."] },
+      { x: ["Scroll on her phone in bed until her eyes close.", "Mag-cellphone sa higaan hanggang pumikit ang mata."], bad: true, why: ["Bright screens in the evening work against sleep, and the bed becomes a place for being awake.", "Sagabal sa tulog ang maliwanag na screen sa gabi, at nagiging lugar ng pagkagising ang higaan."] },
+      { x: ["Open the curtains and get some sunlight soon after waking.", "Buksan ang kurtina at magpaaraw agad pagkagising."], bad: false, why: ["Early light lines the body up with the 24-hour day.", "Iniaayon ng maagang liwanag ang katawan sa 24 na oras."] },
+      { x: ["Lie still and try as hard as she can to fall asleep.", "Humiga nang hindi gumagalaw at pilitin nang husto ang sarili na makatulog."], bad: true, why: ["Sleep is not something we do. Effort pushes it away; the skill is to release effort.", "Hindi ginagawa ang tulog. Lalo itong lumalayo kapag pinipilit; ang kasanayan ay bitawan ang pagpupumilit."] },
+      { x: ["Spend the last forty-five minutes before bed on something quiet and relaxing.", "Gugulin ang huling apatnapu’t limang minuto bago matulog sa tahimik at nakapagpapahingang gawain."], bad: false, why: ["Winding down for 30 to 60 minutes helps the body shift toward sleep.", "Tinutulungan ng 30 hanggang 60 minutong pagpapahupa ang katawan na lumipat papunta sa tulog."] }
+    ]
+  }
+);

@@ -26,6 +26,11 @@ Teach CBT skills page by page, with patients or on your own. It runs entirely in
   - **Sleep diary** (page 26): one entry each morning; time in bed, time asleep and sleep efficiency are worked out, with a 7-morning average. Printable.
   - **Session planner**: tick the pages for a session and get the matching worksheets and tools in one list; mark pages done; note the practice between sessions. Printable.
   - The diary, the plan and the sitting count stay on the device and are included in the backup file. No patient names.
+- **Glossary** (`#/glossary`, added in 1.3.0): 85 terms from the 27 pages in English and Tagalog, with a search box, section filters and links to the pages that teach each term (`data/glossary.js`).
+- **Tap-to-define** (1.3.0): on a page, a word with a dotted underline is a glossary term taught on another page; tapping it opens the meaning in a small panel. Present mode stays plain.
+- **Flashcards** (`#/practice/cards`, 1.3.0): one card per glossary term with spaced review (SM-2), by section or as a mixed review.
+- **Section list** (1.3.0) in Therapist view: a `Jump to a section` drop-down on phones and upright tablets, a list beside the text on wide landscape screens, with the choice under Aa.
+- **Six more practice sets** (1.3.0) that apply the skills to a condition: worry, procrastination, OCD, PTSD, anger and insomnia (18 sets in all).
 
 ## Files to upload
 
@@ -50,6 +55,7 @@ data/quiz.js            Review questions, three per page (window.CBT_QUIZ); firs
 data/vignettes.js       Practice cases and their answer buttons (window.CBT_VIGNETTES, window.CBT_CATS)
 data/scripts.js         Read-aloud therapist scripts, one per page (window.CBT_SCRIPTS)
 data/tools.js           Text for the breathing pacer, meditation timer, sleep diary and session planner (window.CBT_TOOLS)
+data/glossary.js        Glossary terms; also the flashcards and tap-to-define (window.CBT_GLOSSARY). Ids must stay stable
 js/skins.js             Shared colour themes
 js/offline.js           Shared Offline copy panel
 offline-files.json      File list for the Offline copy panel

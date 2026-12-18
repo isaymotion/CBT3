@@ -3,6 +3,18 @@
    Add an entry for every release, then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.3.0',
+    date: '2026-12-18',
+    title: 'Glossary, flashcards and a section list',
+    items: [
+      { type: 'feature', text: 'Glossary of 85 terms from the 27 pages, in English and Tagalog, with a search box, section filters and links to the pages that teach each term.', href: '#/glossary' },
+      { type: 'feature', text: 'Tap-to-define: on a page, a word with a dotted underline is a term taught on another page. Tap it to read the meaning without leaving the page.', href: '#/pages/21' },
+      { type: 'feature', text: 'Flashcards: one card for each glossary term, with spaced review. Say the meaning, turn the card, rate yourself.', href: '#/practice/cards' },
+      { type: 'feature', text: 'Section list in Therapist view: Jump to a section on phones and upright tablets, a list beside the text on wide screens. Choose between them under Aa.' },
+      { type: 'content', text: 'Six new practice sets that apply the skills to a condition: worry, procrastination, OCD, PTSD, anger and insomnia.', href: '#/practice/cases' }
+    ]
+  },
+  {
     version: '1.2.0',
     date: '2026-12-18',
     title: 'Read-aloud scripts and in-session tools',

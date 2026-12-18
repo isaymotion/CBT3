@@ -590,3 +590,77 @@ body.presenting{background:var(--surface)}
 .plan li.is-done .plan__t{color:var(--ink-3);text-decoration:line-through}
 .plan__links{display:flex;flex-wrap:wrap;gap:8px}
 @media print{.pacer,.clock,.tool__meta{display:none}.plan li{break-inside:avoid}}
+
+/* ---------- Glossary, tap-to-define, flashcards, section list (1.3.0) ---------- */
+/* Tap-to-define: a glossary term inside page text. Dotted underline, same type as the sentence around it. */
+.gl{font:inherit;color:inherit;background:none;border:0;border-radius:4px;padding:0;margin:0;cursor:pointer;text-align:inherit;text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
+.gl:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.glpop{position:fixed;z-index:60;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));width:min(440px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-top:5px solid var(--accent);border-radius:var(--r-lg);padding:14px 18px 16px;box-shadow:0 18px 44px -14px rgba(0,0,0,.45)}
+.glpop[hidden]{display:none}
+.glpop:focus{outline:none}
+.glpop__head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.glpop__k{font:700 .74rem/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin:0}
+.glpop__x{width:44px;height:44px;margin:-8px -10px -6px 0;border:0;background:none;color:var(--ink-2);border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.glpop__x:hover{background:var(--tint)}
+.glpop__x svg{width:22px;height:22px}
+.glpop__t{font:800 1.12rem/1.3 var(--sans);margin:2px 0 8px}
+.glpop__t--think{color:var(--think)}.glpop__t--act{color:var(--act)}.glpop__t--be{color:var(--be)}
+.glpop__t .bi__b{color:var(--ink-2)}
+.glpop__d{font:400 1rem/1.55 var(--serif);margin:0 0 12px}
+.glpop__links{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+@media (max-width:720px){
+  .glpop{left:10px;right:10px;width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 74px)}
+  body.tabbar-hidden .glpop,body.presenting .glpop{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+}
+
+/* Glossary screen */
+.gls__find{margin:0 0 12px;max-width:520px}
+.gls__find input{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font:500 1rem/1.2 var(--sans)}
+.gls__n{font:600 .84rem/1.3 var(--sans);color:var(--ink-3);margin:0 0 10px;min-height:1.3em}
+.gls__list{max-width:860px}
+.gls__list details[hidden]{display:none}
+.gls__pages{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0 16px 14px}
+.chip--link{min-height:32px;padding:0 12px;border-radius:16px;text-decoration:none;white-space:normal;line-height:1.25}
+.chip--link:hover{background:color-mix(in srgb,var(--accent) 16%,var(--tint));color:var(--ink)}
+.gls__none{color:var(--ink-2);margin:6px 0 0}
+.gls__none[hidden]{display:none}
+
+/* Flashcards (reuse the quiz card) */
+.fc--think{border-top-color:var(--think)}.fc--act{border-top-color:var(--act)}.fc--be{border-top-color:var(--be)}
+.fc__t{font:700 clamp(1.3rem,3.4vw,1.7rem)/1.3 var(--sans);margin:6px 0 14px}
+.fc__ask{margin-bottom:14px}
+.fc__d{font-size:1.08rem}
+
+/* Section list: a drop-down bar under the top bar, or a list beside the text on wide landscape screens. */
+.readcol{min-width:0}
+/* html already has scroll-padding-top (top bar + 16px); this adds room for the Jump bar. */
+.sec{scroll-margin-top:58px}
+.sec:focus{outline:none}
+.sec--more{margin-top:4px}
+.jump{position:sticky;top:var(--top);z-index:4;margin:0 calc(-1*clamp(16px,4vw,32px)) 18px;padding:8px clamp(16px,4vw,32px);background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);transition:top .22s ease,transform .22s ease}
+.jump details{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);max-width:860px}
+.jump summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 14px;cursor:pointer;font:700 .92rem/1.2 var(--sans);list-style:none}
+.jump summary::-webkit-details-marker{display:none}
+.jump__l::before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-left-color:currentColor;margin-right:6px;transition:transform .15s}
+.jump details[open] .jump__l::before{transform:rotate(90deg) translate(2px,-2px)}
+.jump__cur{font:600 .8rem/1 var(--sans);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.jump .jumpnav{max-height:55vh;overflow:auto;padding:0 6px 8px;border-top:1px solid var(--rule)}
+.jumpnav ol{list-style:none;margin:0;padding:6px 0 0}
+.jumpnav a{display:grid;grid-template-columns:1.7em minmax(0,1fr);gap:6px;align-items:start;min-height:44px;padding:11px 8px 11px 10px;border-radius:8px;border-left:3px solid transparent;text-decoration:none;color:var(--ink-2);font:500 .9rem/1.3 var(--sans)}
+.jumpnav a:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--ink)}
+.jumpnav a.is-current{border-left-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--ink);font-weight:700}
+.jumpnav__n{color:var(--ink-3);font-variant-numeric:tabular-nums}
+.jumpnav--side{display:none}
+@media (min-width:1000px) and (orientation:landscape),(min-width:1280px){
+  html:not([data-secnav="bar"]) .jump{display:none}
+  html:not([data-secnav="bar"]) .readgrid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start}
+  html:not([data-secnav="bar"]) .jumpnav--side{display:block;position:sticky;top:calc(var(--top) + 16px);max-height:calc(100vh - var(--top) - 36px);overflow:auto;padding-right:4px}
+  html:not([data-secnav="bar"]) .jumpnav--side ol{padding-top:0}
+  html:not([data-secnav="bar"]) .sec{scroll-margin-top:0}
+}
+@media (min-width:1280px){html:not([data-secnav="bar"]) .readgrid{grid-template-columns:232px minmax(0,1fr);gap:36px}}
+/* The bar slides away on scroll down and returns on scroll up (same body class as the phone tab bar),
+   unless its list is open or it holds keyboard focus. */
+body.tabbar-hidden .jump:not(:focus-within):not(:has(details[open])){transform:translateY(-115%);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.jump{transition:none}}
+@media print{.jump,.jumpnav--side,.glpop{display:none !important}.readgrid{display:block}.jump{transform:none}.gl{text-decoration:none}}

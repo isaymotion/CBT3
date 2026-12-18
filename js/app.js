@@ -88,6 +88,8 @@
   /* ===== Icons (inline SVG, 24x24, stroke = currentColor). NAV items refer to these by key. ===== */
   var ICONS = {
     home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+    glossary: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/>',
+    cards: '<rect x="3.5" y="8" width="13" height="11.5" rx="2"/><path d="M7.5 8V6a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 20.5 6v8.5A1.5 1.5 0 0 1 19 16h-2.5"/>',
     news: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h6M9 16h6"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     star: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
@@ -119,6 +121,7 @@
     { label: 'Pages', tkey: 'nav.pages', href: '#/pages', icon: 'book', group: 'Screens', meta: function () { return tf('home.pagesMeta', { total: (window.CBT_PAGES || []).length, seen: (store.get('seen', []) || []).length }); } },
     { label: 'Worksheets', tkey: 'nav.worksheets', href: '#/worksheets', icon: 'edit', group: 'Screens', meta: function () { return tf('home.wsMeta', { n: (window.CBT_WORKSHEETS || []).length }); } },
     { label: 'Practice', tkey: 'nav.practice', href: '#/practice', icon: 'target', group: 'Screens', meta: function () { return tf('home.practiceMeta', { due: quizDue().length, tb: tbRated(), total: (window.CBT_PAGES || []).length }); } },
+    { label: 'Glossary', tkey: 'nav.glossary', href: '#/glossary', icon: 'glossary', group: 'Screens', meta: function () { return tf('home.glossMeta', { n: (window.CBT_GLOSSARY || []).length, due: fcDue().length }); } },
     { label: 'Tools', tkey: 'nav.tools', href: '#/tools', icon: 'clock', group: 'Screens', meta: function () { return t('home.toolsMeta'); } },
     { label: 'Present to a patient', tkey: 'nav.present', href: '#/present', icon: 'screen', group: 'Screens', meta: function () { return t('home.presentMeta'); } },
     { label: 'How to use', tkey: 'nav.guide', href: '#/guide', icon: 'info', group: 'Screens', meta: function () { return t('home.guideMeta'); } },
@@ -195,6 +198,11 @@
   setTopVar();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(setTopVar);
 
+  /* ===== Section list placement (Aa panel): 'side' (default) or 'bar'. Used by the Therapist view of a page. ===== */
+  var SECNAV_MQ = '(min-width:1000px) and (orientation:landscape),(min-width:1280px)';
+  function applySecNav() { if (store.get('secNav', 'side') === 'bar') document.documentElement.setAttribute('data-secnav', 'bar'); else document.documentElement.removeAttribute('data-secnav'); }
+  applySecNav();
+
   /* ===== Text size (Aa panel) ===== */
   var TEXT_SIZES = [['90', 'textsize.smaller'], ['100', 'textsize.default'], ['112.5', 'textsize.larger'], ['125', 'textsize.largest']];   // [value, strings key]
   function syncSizeRadios(v) {   // the text-size segment on the About page
@@ -223,7 +231,14 @@
       }).join('') + '</div>' +
         '<p class="text-size-panel__title">' + esc(t('theme.title')) + '</p><div class="seg">' + ['auto', 'light', 'dark'].map(function (m) {
         return '<label><input type="radio" name="panelTheme" value="' + m + '"' + (th === m ? ' checked' : '') + '><span>' + esc(t('theme.' + m)) + '</span></label>';
-      }).join('') + '</div>' + (window.Skins ? Skins.pickerHTML(t('skin.title')) : '');
+      }).join('') + '</div>' + secNavSeg() + (window.Skins ? Skins.pickerHTML(t('skin.title')) : '');
+    }
+    function secNavSeg() {   // offered only where the choice applies (wide landscape screens)
+      if (!window.matchMedia || !window.matchMedia(SECNAV_MQ).matches) return '';
+      var sn = store.get('secNav', 'side') === 'bar' ? 'bar' : 'side';
+      return '<p class="text-size-panel__title">' + esc(t('secnav.title')) + '</p><div class="seg">' + ['side', 'bar'].map(function (m) {
+        return '<label><input type="radio" name="secNav" value="' + m + '"' + (sn === m ? ' checked' : '') + '><span>' + esc(t('secnav.' + m)) + '</span></label>';
+      }).join('') + '</div>';
     }
     function open() { build(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); var f = panel.querySelector('input:checked'); if (f) f.focus(); }
     function close() { if (panel.hidden) return; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
@@ -233,6 +248,7 @@
     panel.addEventListener('change', function (e) {
       if (e.target.name === 'skin' && window.Skins) Skins.set(e.target.value);
       if (e.target.name === 'panelTheme') setTheme(e.target.value);
+      if (e.target.name === 'secNav') { if (e.target.value === 'bar') store.set('secNav', 'bar'); else store.del('secNav'); applySecNav(); route({ keepScroll: true }); }
       if (e.target.name === 'textSize') { store.set('textSize', e.target.value); applyTextSize(e.target.value); syncSizeRadios(e.target.value); }
     });
     document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)) close(); });
@@ -608,6 +624,8 @@
   var TAGS = { think: ['Think', 'Isip'], act: ['Act', 'Kilos'], be: ['Be', 'Malay'] };
   var QUIZ = window.CBT_QUIZ || [], CASES = window.CBT_VIGNETTES || [], CATS = window.CBT_CATS || {};
   var TOOLS = window.CBT_TOOLS || {}, TOOL_IDS = ['breathe', 'timer', 'sleep', 'planner'].filter(function (id) { return !!(window.CBT_TOOLS || {})[id]; });
+  var GLOSS = window.CBT_GLOSSARY || [];
+  function glById(id) { for (var i = 0; i < GLOSS.length; i++) if (GLOSS[i].id === id) return GLOSS[i]; return null; }
   (function addExamples() {   // data/examples.js: worked examples for pages that carry none of their own
     var ex = window.CBT_EXAMPLES || {};
     PAGES.forEach(function (p) { if (!p.ex && ex[p.n]) p.ex = ex[p.n]; });
@@ -627,6 +645,49 @@
     if (c === 'tl') return '<span lang="fil">' + esc(p[1]) + '</span>';
     var a = tlFirst ? 1 : 0, b = tlFirst ? 0 : 1;
     return '<span class="bi"><span class="bi__a" lang="' + (a ? 'fil' : 'en') + '">' + esc(p[a]) + '</span><span class="bi__b" lang="' + (b ? 'fil' : 'en') + '">' + esc(p[b]) + '</span></span>';
+  }
+  /* Tap-to-define (1.3.0): on a page, the first mention of a glossary term taught on ANOTHER page becomes a button
+     that opens its definition. GL_PAT holds the phrases per language, longest first. glUsed is set only while a
+     page is being drawn, so Present mode, teach-back and every other screen stay plain. */
+  var GL_PAT = [[], []], glUsed = null, glHome = 0, WORDCH = /[\p{L}\p{N}]/u;
+  GLOSS.forEach(function (g) {
+    if (g.k === 0) return;
+    [0, 1].forEach(function (L) {
+      (g.k ? g.k[L] : [g.t[L].replace(/\s*\(.*?\)/g, '')]).forEach(function (x) { if (x) GL_PAT[L].push({ s: x.toLowerCase(), id: g.id }); });
+    });
+  });
+  GL_PAT.forEach(function (a) { a.sort(function (x, y) { return y.s.length - x.s.length; }); });
+  function glLink(text, L) {
+    var low = text.toLowerCase(), hits = [];
+    if (!glUsed || low.length !== text.length) return esc(text);
+    GL_PAT[L].forEach(function (p) {
+      var key = p.id + ':' + L, at = -1, end;
+      if (glUsed[key] || glById(p.id).pages[0] === glHome) return;
+      while ((at = low.indexOf(p.s, at + 1)) >= 0) {
+        end = at + p.s.length;
+        if (at > 0 && WORDCH.test(low.charAt(at - 1))) continue;
+        if (end < low.length && WORDCH.test(low.charAt(end)) && WORDCH.test(p.s.charAt(p.s.length - 1))) continue;
+        if (hits.some(function (h) { return at < h.b && end > h.a; })) continue;
+        hits.push({ a: at, b: end, id: p.id }); glUsed[key] = true; break;
+      }
+    });
+    if (!hits.length) return esc(text);
+    hits.sort(function (x, y) { return x.a - y.a; });
+    var out = '', pos = 0;
+    hits.forEach(function (h) {
+      out += esc(text.slice(pos, h.a)) + '<button type="button" class="gl" data-gl="' + h.id + '">' + esc(text.slice(h.a, h.b)) + '</button>';
+      pos = h.b;
+    });
+    return out + esc(text.slice(pos));
+  }
+  function biG(p, tlFirst) {   // bi() with tap-to-define links
+    if (!p) return '';
+    if (!glUsed) return bi(p, tlFirst);
+    var c = clang();
+    if (c === 'en') return '<span lang="en">' + glLink(p[0], 0) + '</span>';
+    if (c === 'tl') return '<span lang="fil">' + glLink(p[1], 1) + '</span>';
+    var a = tlFirst ? 1 : 0, b = tlFirst ? 0 : 1;
+    return '<span class="bi"><span class="bi__a" lang="' + (a ? 'fil' : 'en') + '">' + glLink(p[a], a) + '</span><span class="bi__b" lang="' + (b ? 'fil' : 'en') + '">' + glLink(p[b], b) + '</span></span>';
   }
   function pageByN(n) { n = parseInt(n, 10); for (var i = 0; i < PAGES.length; i++) if (PAGES[i].n === n) return PAGES[i]; return null; }
   function sheetById(id) { for (var i = 0; i < SHEETS.length; i++) if (SHEETS[i].id === id) return SHEETS[i]; return null; }
@@ -658,28 +719,29 @@
         return '<g class="tri__n tri__n--' + (n.m || 'be') + '"><rect x="' + (pos[i][0] - 60) + '" y="' + (pos[i][1] - 28) + '" width="120" height="56" rx="28"/>' + label(n.h, pos[i][0], pos[i][1]) + '</g>';
       }).join('') + '</svg></figure>';
   }
-  function renderBlock(b, open, tlFirst) {
+  function renderBlock(b, open, tlFirst, g) {
+    var B = g ? biG : bi;
     var head = b.h ? '<h2 class="blk__h">' + bi(b.h, tlFirst) + '</h2>' : '';
     if (b.t === 'tri') return triSVG(b.nodes, tlFirst);
-    if (b.t === 'say') return '<p class="say">' + bi(b.x, tlFirst) + '</p>';
+    if (b.t === 'say') return '<p class="say">' + B(b.x, tlFirst) + '</p>';
     if (b.t === 'items') {
       return head + '<div class="its' + (b.plus ? ' its--plus' : '') + '">' + b.items.map(function (it) {
         var cls = 'it' + (it.m ? ' it--' + it.m : '');
         var top = tag(it.m, tlFirst) + '<span class="it__h">' + bi(it.h, tlFirst) + '</span>';
         return it.d
-          ? '<details class="' + cls + '"' + (open ? ' open' : '') + '><summary>' + top + '</summary><p class="it__d">' + bi(it.d, tlFirst) + '</p></details>'
+          ? '<details class="' + cls + '"' + (open ? ' open' : '') + '><summary>' + top + '</summary><p class="it__d">' + B(it.d, tlFirst) + '</p></details>'
           : '<div class="' + cls + ' it--flat">' + top + '</div>';
       }).join('') + '</div>';
     }
     if (b.t === 'flow') {
       return head + '<ol class="flow' + (b.loop ? ' flow--loop' : '') + '">' + b.steps.map(function (s) {
         var top = '<span class="it__h">' + bi(s.h, tlFirst) + '</span>';
-        return '<li>' + (s.d ? '<details class="it"' + (open ? ' open' : '') + '><summary>' + top + '</summary><p class="it__d">' + bi(s.d, tlFirst) + '</p></details>' : '<div class="it it--flat">' + top + '</div>') + '</li>';
+        return '<li>' + (s.d ? '<details class="it"' + (open ? ' open' : '') + '><summary>' + top + '</summary><p class="it__d">' + B(s.d, tlFirst) + '</p></details>' : '<div class="it it--flat">' + top + '</div>') + '</li>';
       }).join('') + '</ol>' + (b.loop ? '<p class="flow__loop">' + icon('loop', 'flow__ico') + esc(t('pg.loop')) + '</p>' : '');
     }
     if (b.t === 'groups') {
       return head + '<div class="grps">' + b.groups.map(function (g) {
-        return '<div class="grp' + (g.m ? ' grp--' + g.m : '') + '">' + (g.h ? '<h3>' + bi(g.h, tlFirst) + '</h3>' : '') + '<ul>' + g.items.map(function (x) { return '<li>' + bi(x, tlFirst) + '</li>'; }).join('') + '</ul></div>';
+        return '<div class="grp' + (g.m ? ' grp--' + g.m : '') + '">' + (g.h ? '<h3>' + bi(g.h, tlFirst) + '</h3>' : '') + '<ul>' + g.items.map(function (x) { return '<li>' + B(x, tlFirst) + '</li>'; }).join('') + '</ul></div>';
       }).join('') + '</div>';
     }
     return '';
@@ -687,13 +749,14 @@
   function hasReveal(p) {
     return p.blocks.some(function (b) { return (b.items || b.steps || []).some(function (x) { return !!x.d; }); });
   }
-  function exampleHTML(p, tlFirst) {
+  function exampleHTML(p, tlFirst, g) {
+    var B = g ? biG : bi;
     if (!p.ex) return '';
     return '<section class="ex"><h2 class="blk__h">' + esc(t('pg.example')) + '</h2><p class="ex__h">' + bi(p.ex.h, tlFirst) + '</p><dl class="ex__rows">' +
-      p.ex.rows.map(function (r) { return '<div><dt>' + bi(r[0], tlFirst) + '</dt><dd>' + bi(r[1], tlFirst) + '</dd></div>'; }).join('') + '</dl></section>';
+      p.ex.rows.map(function (r) { return '<div><dt>' + bi(r[0], tlFirst) + '</dt><dd>' + B(r[1], tlFirst) + '</dd></div>'; }).join('') + '</dl></section>';
   }
-  function scriptHTML(p) {
-    return p.script ? '<section class="ex"><h2 class="blk__h">' + bi(p.script.h) + '</h2><p class="script">' + bi(p.script.x) + '</p><p class="script__note">' + esc(t('pg.scriptNote')) + '</p></section>' : '';
+  function scriptHTML(p, g) {
+    return p.script ? '<section class="ex"><h2 class="blk__h">' + bi(p.script.h) + '</h2><p class="script">' + (g ? biG : bi)(p.script.x) + '</p><p class="script__note">' + esc(t('pg.scriptNote')) + '</p></section>' : '';
   }
   function toolsFor(n) { return TOOL_IDS.filter(function (id) { return TOOLS[id].pages.indexOf(n) >= 0; }); }
   function toolLinks(p) {
@@ -741,14 +804,24 @@
     var view = store.get('pview', 'patient') === 'therapist' ? 'therapist' : 'patient';
     var th = view === 'therapist', sec = secById(p.sec);
     markSeen(p.n); store.set('last', p.n);
-    var body = '<p class="pg__lead">' + bi(p.lead) + '</p>' + p.blocks.map(function (b) { return renderBlock(b, th); }).join('');
+    glUsed = {}; glHome = p.n;
+    /* The page is cut into sections: the opening, each block with a heading, then (Therapist view) the worked example,
+       the script and the talking points, then worksheets, tools and practice. Therapist view gets a section list. */
+    var groups = [{ id: 'top', h: t('sn.top'), html: '<p class="pg__lead">' + biG(p.lead) + '</p>' }];
+    p.blocks.forEach(function (b, i) {
+      var html = renderBlock(b, th, false, true);
+      if (b.h && b.t !== 'tri' && b.t !== 'say') groups.push({ id: 'b' + i, h: one(b.h), html: html });
+      else groups[groups.length - 1].html += html;
+    });
     if (th) {
-      body += exampleHTML(p) +
-        scriptHTML(p) +
-        '<section class="notes"><h2 class="blk__h">' + esc(t('pg.points')) + '</h2><ul>' + p.notes.map(function (x) { return '<li>' + bi(x) + '</li>'; }).join('') + '</ul></section>';
-    } else if (hasReveal(p)) {
-      body = '<p class="pg__hint no-print">' + esc(t('pg.tap')) + ' <button type="button" class="link-btn" data-act="toggle-all">' + esc(t('pg.showAll')) + '</button></p>' + body;
+      if (p.ex) groups.push({ id: 'ex', h: t('pg.example'), html: exampleHTML(p, false, true) });
+      if (p.script) groups.push({ id: 'script', h: one(p.script.h), html: scriptHTML(p, true) });
+      groups.push({ id: 'notes', h: t('pg.points'), html: '<section class="notes"><h2 class="blk__h">' + esc(t('pg.points')) + '</h2><ul>' + p.notes.map(function (x) { return '<li>' + biG(x) + '</li>'; }).join('') + '</ul></section>' });
     }
+    glUsed = null;
+    var secs = groups.concat([{ id: 'more', h: t('sn.more') }]), nav = th && secs.length >= 4;
+    var body = groups.map(function (g) { return '<section class="sec" id="sec-' + g.id + '">' + g.html + '</section>'; }).join('');
+    if (!th && hasReveal(p)) body = '<p class="pg__hint no-print">' + esc(t('pg.tap')) + ' <button type="button" class="link-btn" data-act="toggle-all">' + esc(t('pg.showAll')) + '</button></p>' + body;
     return '<div class="wrap page pg pg--' + view + '">' + crumb('#/pages', t('nav.pages')) +
       '<header class="page__head"><p class="pg__eyebrow">' + esc(tf('pg.of', { n: p.n, total: PAGES.length })) + (sec ? ' · ' + esc(one(sec.h)) : '') + '</p><h1>' + bi(p.title) + '</h1></header>' +
       '<div class="pg__bar no-print">' +
@@ -757,11 +830,136 @@
         '</div></fieldset>' + langSeg() +
         '<a class="btn" href="#/present/' + p.n + '">' + icon('screen', 'btn__ico') + esc(t('pg.present')) + '</a>' +
       '</div>' +
-      '<article class="pg__body">' + body + '</article>' + sheetLinks(p) + toolLinks(p) + practiceLinks(p) +
+      (nav ? '<div class="jump no-print"><details><summary><span class="jump__l">' + esc(t('sn.jump')) + '</span><span class="jump__cur" data-jump-cur></span></summary>' + jumpNav(p, secs, t('sn.jump')) + '</details></div>' : '') +
+      '<div class="' + (nav ? 'readgrid' : 'readplain') + '">' + (nav ? jumpNav(p, secs, t('sn.list'), 'jumpnav--side no-print') : '') + '<div class="readcol">' +
+      '<article class="pg__body">' + body + '</article>' +
+      '<section class="sec sec--more" id="sec-more">' + sheetLinks(p) + toolLinks(p) + practiceLinks(p) + '</section>' +
       (clang() !== 'en' ? '<p class="draft">' + esc(t('pg.draft')) + '</p>' : '') +
       '<p class="pg__src">' + esc(tf('pg.book', { n: p.n })) + '</p>' +
+      '</div></div>' +
       pageNav(p, '#/pages/') + '</div>';
   }
+  /* Section list (1.3.0, shared pattern of the study apps): a list beside the text on wide landscape screens,
+     a "Jump to a section" drop-down everywhere else; Aa > Section list chooses between them. */
+  function jumpNav(p, secs, label, cls) {
+    return '<nav class="jumpnav' + (cls ? ' ' + cls : '') + '" aria-label="' + esc(label) + '"><ol>' + secs.map(function (x, i) {
+      return '<li><a href="#/pages/' + p.n + '" data-jump="sec-' + x.id + '" data-sec="' + x.id + '"><span class="jumpnav__n">' + (i + 1) + '</span><span class="jumpnav__t">' + esc(x.h) + '</span></a></li>';
+    }).join('') + '</ol></nav>';
+  }
+  var spy = null;
+  function stopSpy() { if (spy) { spy.disconnect(); spy = null; } }
+  function startSpy() {
+    stopSpy();
+    var jb = main.querySelector('.jump'), links = main.querySelectorAll('.jumpnav a[data-sec]'), secs = main.querySelectorAll('.readgrid .sec'), cur = main.querySelector('[data-jump-cur]');
+    if (!links.length || !secs.length) return;
+    function mark(id) {
+      var idx = 0, i;
+      for (i = 0; i < links.length; i++) {
+        var on = links[i].getAttribute('data-sec') === id;
+        links[i].classList.toggle('is-current', on);
+        if (on) { links[i].setAttribute('aria-current', 'true'); idx = i % secs.length; } else links[i].removeAttribute('aria-current');
+      }
+      if (cur) cur.textContent = tf('sn.of', { n: idx + 1, total: secs.length });
+    }
+    if ('IntersectionObserver' in window) {
+      var off = headerH() + (jb && jb.offsetHeight ? jb.offsetHeight : 0) + 12;
+      spy = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id.replace(/^sec-/, '')); }); }, { rootMargin: '-' + off + 'px 0px -60% 0px' });
+      for (var i = 0; i < secs.length; i++) spy.observe(secs[i]);
+    }
+    mark(secs[0].id.replace(/^sec-/, ''));
+  }
+  AFTER.pages = function (n) { if (n != null) startSpy(); };
+  main.addEventListener('click', function (e) {
+    var j = e.target.closest ? e.target.closest('[data-jump]') : null;
+    if (!j) return;
+    e.preventDefault();
+    var d = j.closest('details'), target = document.getElementById(j.getAttribute('data-jump'));
+    if (d) d.open = false;
+    if (!target) return;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true });
+  });
+
+  /* Tap-to-define pop-up: one small panel, reused. */
+  var glPop = null, glFrom = null;
+  function glClose(refocus) {
+    if (!glPop || glPop.hidden) return;
+    glPop.hidden = true;
+    if (refocus && glFrom && document.contains(glFrom)) glFrom.focus({ preventScroll: true });
+    glFrom = null;
+  }
+  function glOpen(id, from) {
+    var g = glById(id);
+    if (!g) return;
+    if (!glPop) {
+      glPop = document.createElement('div');
+      glPop.className = 'glpop no-print'; glPop.id = 'glpop'; glPop.hidden = true; glPop.tabIndex = -1;
+      glPop.setAttribute('role', 'dialog');
+      document.body.appendChild(glPop);
+      glPop.addEventListener('click', function (e) { if (e.target.closest('[data-gl-close]')) glClose(true); else if (e.target.closest('a')) glClose(false); });
+    }
+    var home = pageByN(g.pages[0]);
+    glPop.setAttribute('aria-label', one(g.t));
+    glPop.innerHTML = '<div class="glpop__head"><p class="glpop__k">' + esc(t('gl.term')) + '</p><button type="button" class="glpop__x" data-gl-close aria-label="' + esc(t('gl.close')) + '">' + icon('close') + '</button></div>' +
+      '<h2 class="glpop__t' + (g.m ? ' glpop__t--' + g.m : '') + '">' + bi(g.t) + '</h2><p class="glpop__d">' + bi(g.d) + '</p>' +
+      '<p class="glpop__links">' + (home ? '<a class="btn" href="#/pages/' + home.n + '">' + icon('book', 'btn__ico') + esc(tf('pr.openPage', { n: home.n })) + '</a> ' : '') +
+      '<a class="btn" href="#/glossary/' + g.id + '">' + icon('glossary', 'btn__ico') + esc(t('gl.open')) + '</a></p>';
+    glFrom = from; glPop.hidden = false; glPop.focus({ preventScroll: true });
+  }
+  main.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.gl[data-gl]') : null;
+    if (!b) return;
+    e.stopPropagation();
+    if (glPop && !glPop.hidden && glFrom === b) glClose(true); else glOpen(b.getAttribute('data-gl'), b);
+  });
+  document.addEventListener('click', function (e) { if (glPop && !glPop.hidden && !glPop.contains(e.target)) glClose(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && glPop && !glPop.hidden) glClose(true); });
+
+  /* ----- Glossary (1.3.0): every term in both languages, searchable, filtered by flip chart section ----- */
+  var glSec = '', glQ = '';
+  function glSorted() {
+    var L = clang() === 'tl' ? 1 : 0;
+    return GLOSS.slice().sort(function (a, b) { return a.t[L].localeCompare(b.t[L], L ? 'fil' : 'en', { sensitivity: 'base' }); });
+  }
+  VIEWS.glossary = function (id) {
+    var target = id == null ? null : glById(id);
+    if (id != null && !target) return missingView();
+    if (target) { glQ = ''; if (glSec && target.sec !== glSec) glSec = ''; }
+    var list = glSorted().filter(function (g) { return !glSec || g.sec === glSec; });
+    return '<div class="wrap page gls"><header class="page__head"><h1>' + esc(t('nav.glossary')) + '</h1><p>' + esc(tf('gl.intro', { n: GLOSS.length })) + '</p></header>' +
+      '<div class="pg__bar no-print">' + langSeg() + '<a class="btn" href="#/practice/cards">' + icon('cards', 'btn__ico') + esc(t('pr.cards')) + '</a></div>' +
+      '<div class="gls__find no-print"><label class="sr-only" for="gl-q">' + esc(t('gl.find')) + '</label><input type="search" id="gl-q" autocomplete="off" placeholder="' + esc(t('gl.find')) + '" value="' + esc(glQ) + '"></div>' +
+      '<div class="filters no-print" role="group" aria-label="' + esc(t('gl.bySec')) + '"><button type="button" class="filter" data-glsec="" aria-pressed="' + (!glSec) + '">' + esc(t('search.all')) + '</button>' +
+        SECTIONS.map(function (x) { return '<button type="button" class="filter" data-glsec="' + esc(x.id) + '" aria-pressed="' + (glSec === x.id) + '">' + esc(one(x.h)) + '</button>'; }).join('') + '</div>' +
+      '<p class="gls__n" id="gl-n" role="status" aria-live="polite"></p>' +
+      '<div class="its gls__list">' + list.map(function (g) {
+        return '<details class="it' + (g.m ? ' it--' + g.m : '') + '" id="gl-' + g.id + '" data-text="' + esc((g.t[0] + ' ' + g.t[1] + ' ' + g.d[0] + ' ' + g.d[1]).toLowerCase()) + '"' + (target && target.id === g.id ? ' open' : '') + '>' +
+          '<summary>' + tag(g.m) + '<span class="it__h">' + bi(g.t) + '</span></summary><p class="it__d">' + bi(g.d) + '</p>' +
+          '<p class="gls__pages">' + g.pages.map(function (n) { var pg = pageByN(n); return pg ? '<a class="chip chip--link" href="#/pages/' + n + '">' + esc(tf('ws.page1', { n: n })) + ': ' + esc(one(pg.title)) + '</a>' : ''; }).join(' ') + '</p></details>';
+      }).join('') + '</div>' +
+      '<p class="gls__none" id="gl-none" hidden>' + esc(t('gl.none')) + '</p>' +
+      draftNote() + '<p class="pg__src">' + esc(t('gl.src')) + '</p></div>';
+  };
+  function glFilter() {
+    var q = glQ.trim().toLowerCase(), rows = main.querySelectorAll('.gls__list > details'), n = 0, i;
+    for (i = 0; i < rows.length; i++) { var hide = !!q && rows[i].getAttribute('data-text').indexOf(q) < 0; rows[i].hidden = hide; if (!hide) n++; }
+    var c = document.getElementById('gl-n'), none = document.getElementById('gl-none');
+    if (c) c.textContent = tf('gl.count', { n: n });
+    if (none) none.hidden = n > 0;
+  }
+  AFTER.glossary = function (id) {
+    glFilter();
+    var row = id == null ? null : document.getElementById('gl-' + id);
+    if (row) window.requestAnimationFrame(function () { row.scrollIntoView({ block: 'center' }); });
+  };
+  main.addEventListener('input', function (e) { if (e.target && e.target.id === 'gl-q') { glQ = e.target.value; glFilter(); } });
+  main.addEventListener('click', function (e) {
+    var f = e.target.closest ? e.target.closest('[data-glsec]') : null;
+    if (!f) return;
+    glSec = f.getAttribute('data-glsec');
+    if (location.hash !== '#/glossary') location.hash = '#/glossary'; else route({ keepScroll: true });
+  });
   TITLES.pages = '';
 
   /* ----- Present mode: the patient view alone, large, Tagalog first when both languages are on ----- */
@@ -848,7 +1046,7 @@
   VIEWS.guide = function () {
     function sec(k, n) { var out = '<h2>' + esc(t('guide.' + k + '.h')) + '</h2><ul class="prose guide__ul">'; for (var i = 1; i <= n; i++) out += '<li>' + rich(t('guide.' + k + '.' + i)) + '</li>'; return out + '</ul>'; }
     return '<div class="wrap page"><header class="page__head"><h1>' + esc(t('nav.guide')) + '</h1><p>' + esc(t('guide.intro')) + '</p></header>' +
-      sec('session', 5) + sec('tools', 5) + sec('study', 4) + sec('practice', 4) + sec('tl', 3) +
+      sec('session', 5) + sec('tools', 5) + sec('study', 6) + sec('practice', 6) + sec('tl', 3) +
       '<div class="callout callout--caution"><p class="callout__title">' + esc(t('guide.safe.h')) + '</p>' + esc(t('guide.safe.1')) + '</div>' +
       '<div class="callout"><p class="callout__title">' + esc(t('guide.src.h')) + '</p>' + esc(t('guide.src.1')) + '</div></div>';
   };
@@ -880,6 +1078,10 @@
       var T = TOOLS[id];
       SEARCH_INDEX.push({ title: T.title[0] + ' · ' + T.title[1], text: flat([T.intro, T.how, T.cycle, T.f, T.pick, T.hw], []).join(' ') + ' tool gamit breathing paghinga timer meditation sleep diary tulog planner plano session', href: '#/tools/' + id, kind: 'Tool' });
     });
+    GLOSS.forEach(function (g) {
+      SEARCH_INDEX.push({ title: g.t[0] + (g.t[1] !== g.t[0] ? ' · ' + g.t[1] : ''), text: g.d[0] + ' ' + g.d[1], href: '#/glossary/' + g.id, kind: 'Glossary' });
+    });
+    SEARCH_INDEX.push({ title: 'Flashcards · Mga flashcard', text: 'flashcards cards terms spaced review glossary talahuluganan salita kahulugan', href: '#/practice/cards', kind: 'Practice' });
     SEARCH_INDEX.push({ title: 'Teach-back', text: 'teach-back explain aloud talking points rate yourself ipaliwanag', href: '#/practice/teach', kind: 'Practice' });
     SEARCH_INDEX.push({ title: 'Review quiz', text: 'quiz questions spaced review tanong', href: '#/practice/quiz', kind: 'Practice' });
     SEARCH_INDEX.push({ title: 'Think, Act, Be sorter · Uriin: Isip, Kilos, Malay', text: 'sorter sort tools think act be uriin isip kilos malay', href: '#/practice/sort', kind: 'Practice' });
@@ -953,6 +1155,9 @@
   function quizDue() { var s = mapOf('srs'), d = today(); return QUIZ.filter(function (q) { return s[q.id] && s[q.id].d <= d; }); }
   function quizNew() { var s = mapOf('srs'); return QUIZ.filter(function (q) { return !s[q.id]; }); }
   function quizLearned(n) { var s = mapOf('srs'); return quizFor(n).filter(function (q) { return s[q.id] && s[q.id].r > 0; }).length; }
+  function fcDue() { var c = mapOf('fc'), d = today(); return GLOSS.filter(function (g) { return c[g.id] && c[g.id].d <= d; }); }
+  function fcNew() { var c = mapOf('fc'); return GLOSS.filter(function (g) { return !c[g.id]; }); }
+  function fcKnown(sec) { var c = mapOf('fc'); return GLOSS.filter(function (g) { return g.sec === sec && c[g.id] && c[g.id].r > 0; }).length; }
   function tbRated() { var m = mapOf('tb'); return Object.keys(m).filter(function (k) { return m[k] && m[k].r; }).length; }
   function bestOf(id) { var m = mapOf('pr'); return m[id] || null; }
   function saveBest(id, a, n) { var m = mapOf('pr'), old = m[id]; if (!old || a >= old.b) { m[id] = { b: a, n: n, d: today() }; store.set('pr', m); } }
@@ -975,6 +1180,7 @@
     var tiles = [
       ['#/practice/teach', 'users', t('pr.teach'), tf('pr.teachMeta', { n: tbRated(), total: PAGES.length })],
       ['#/practice/quiz', 'check', t('pr.quiz'), tf('pr.quizMeta', { due: quizDue().length, fresh: quizNew().length })],
+      ['#/practice/cards', 'cards', t('pr.cards'), tf('pr.quizMeta', { due: fcDue().length, fresh: fcNew().length })],
       ['#/practice/cases', 'list', t('pr.cases'), tf('pr.casesMeta', { done: tried, n: CASES.length })],
       ['#/practice/sort', 'target', t('pr.sort'), t('pr.sortMeta')],
       ['#/practice/compare', 'calendar', t('pr.compare'), t('pr.compareMeta')]
@@ -1069,6 +1275,47 @@
       '</div>' + draftNote() + '</div>';
   }
 
+  /* ----- Flashcards (1.3.0): one card per glossary term, with the same spaced review as the quiz (store key "fc") ----- */
+  function cardsHome() {
+    var due = fcDue().length, fresh = fcNew().length;
+    return '<div class="wrap page">' + crumb('#/practice', t('nav.practice')) + '<header class="page__head"><h1>' + esc(t('pr.cards')) + '</h1><p>' + esc(tf('fc.intro', { n: GLOSS.length })) + '</p></header>' +
+      '<div class="pg__bar no-print">' + langSeg() + '<a class="btn" href="#/glossary">' + icon('glossary', 'btn__ico') + esc(t('nav.glossary')) + '</a></div>' +
+      '<div class="card qz__start"><p class="qz__meta">' + esc(due || fresh ? tf('pr.quizMeta', { due: due, fresh: fresh }) : t('fc.nothing')) + '</p>' +
+        (due || fresh ? '<p><a class="btn btn--solid" href="#/practice/cards/review">' + esc(t('fc.review')) + '</a></p>' : '') + '</div>' +
+      '<h2 class="blk__h">' + esc(t('fc.bySec')) + '</h2><ol class="plist plist--ws">' + SECTIONS.map(function (x) {
+        var n = GLOSS.filter(function (g) { return g.sec === x.id; }).length, a = fcKnown(x.id);
+        return n ? '<li><a class="prow" href="#/practice/cards/' + esc(x.id) + '"><span class="prow__n">' + icon('cards', 'prow__ico') + '</span><span class="prow__t">' + bi(x.h) + '</span>' +
+          '<span class="chip chip--keep' + (a === n ? ' chip--on' : '') + '">' + esc(tf('fc.known', { a: a, b: n })) + '</span></a></li>' : '';
+      }).join('') + '</ol></div>';
+  }
+  function cardsRun(arg) {
+    var review = arg === 'review', sec = review ? null : secById(arg);
+    if (!review && !sec) return missingView();
+    var s = sess(function () {
+      var list = review ? shuffle(fcDue()).concat(fcNew()).slice(0, 15) : shuffle(GLOSS.filter(function (g) { return g.sec === sec.id; }));
+      return { kind: 'fc', deck: list.map(function (g) { return { g: g }; }), i: 0, flipped: false, right: 0, total: list.length };
+    });
+    var head = '<div class="wrap page qz">' + crumb('#/practice/cards', t('pr.cards')) +
+      '<header class="page__head"><h1>' + (review ? esc(t('fc.review')) : esc(t('pr.cards')) + ': ' + bi(sec.h)) + '</h1></header><div class="pg__bar no-print">' + langSeg() + '</div>';
+    if (!s.deck.length) return head + '<div class="empty"><p>' + esc(t('fc.nothing')) + '</p><p><a class="btn btn--solid" href="#/practice/cards">' + esc(t('pr.cards')) + '</a></p></div></div>';
+    if (s.i >= s.deck.length) {
+      return head + '<div class="card endcard" id="fb" tabindex="-1"><p class="endcard__k">' + esc(t('pr.done')) + '</p><p class="endcard__n">' + esc(tf('fc.score', { a: s.right, b: s.total })) + '</p>' +
+        '<p class="pg__ws"><button type="button" class="btn btn--solid" data-act="p-restart">' + esc(t('pr.again')) + '</button> <a class="btn" href="#/practice/cards">' + esc(t('pr.cards')) + '</a></p></div></div>';
+    }
+    var g = s.deck[s.i].g, home = pageByN(g.pages[0]), gs = secById(g.sec);
+    return head + progress(s.i, s.deck.length) +
+      '<div class="card q-card fc' + (g.m ? ' fc--' + g.m : '') + '"><p class="q-card__k">' + esc(tf('pr.cardOf', { n: s.i + 1, total: s.deck.length })) + (gs ? ' · ' + esc(one(gs.h)) : '') + '</p>' +
+      '<h2 class="q-card__q fc__t">' + bi(g.t) + '</h2>' +
+      (s.flipped
+        ? '<div class="fb" id="fb" tabindex="-1"><p class="fb__why fc__d">' + bi(g.d) + '</p>' +
+          (home ? '<p class="fb__how"><a href="#/pages/' + home.n + '">' + esc(tf('ws.page1', { n: home.n })) + ': ' + esc(one(home.title)) + '</a></p>' : '') +
+          '<p class="fb__how">' + esc(t('qz.how')) + '</p><div class="rate">' + [1, 2, 3, 4].map(function (k) {
+            return '<button type="button" class="btn' + (k === 3 ? ' btn--solid' : '') + '" data-act="f-rate" data-g="' + k + '">' + esc(t('fc.g' + k)) + '</button>';
+          }).join('') + '</div></div>'
+        : '<p class="fb__how fc__ask">' + esc(t('fc.think')) + '</p><div class="rate"><button type="button" class="btn btn--solid" data-act="f-flip">' + esc(t('fc.show')) + '</button></div>') +
+      '</div>' + draftNote() + '</div>';
+  }
+
   /* ----- Classify exercises: practice cases with answer buttons, and the Think/Act/Be sorter ----- */
   function tabCats() { return MODES.map(function (m) { return { id: m, m: m, h: TAGS[m] }; }); }
   function sortSet(n) {   // build a sorter set from a page's own tagged items (pages 16 to 27)
@@ -1132,8 +1379,8 @@
   }
 
   /* ----- Practice cases ----- */
-  var CASE_GROUPS = [['dist', 'cs.dist'], ['tfa', 'cs.tfa'], ['prin', 'cs.prin'], ['order', 'cs.order'], ['flag', 'cs.flag']];
-  function caseGroup(c) { return c.kind === 'classify' ? c.cats : c.kind; }
+  var CASE_GROUPS = [['dist', 'cs.dist'], ['tfa', 'cs.tfa'], ['prin', 'cs.prin'], ['order', 'cs.order'], ['flag', 'cs.flag'], ['apply', 'cs.apply']];
+  function caseGroup(c) { return c.grp || (c.kind === 'classify' ? c.cats : c.kind); }
   function caseById(id) { for (var i = 0; i < CASES.length; i++) if (CASES[i].id === id) return CASES[i]; return null; }
   function casesHome() {
     return '<div class="wrap page">' + crumb('#/practice', t('nav.practice')) + '<header class="page__head"><h1>' + esc(t('pr.cases')) + '</h1><p>' + esc(t('cs.intro')) + '</p></header>' +
@@ -1171,16 +1418,16 @@
     } else {
       s = sess(function () { return { kind: 'flag', set: c, sel: {}, checked: false }; });
       right = c.items.filter(function (it, i) { return !!s.sel[i] === !!it.bad; }).length;
-      body = '<fieldset class="flags"><legend class="wsf__l">' + esc(t('cs.tick')) + '</legend>' + c.items.map(function (it, i) {
+      body = '<fieldset class="flags"><legend class="wsf__l">' + esc(t(c.tick || 'cs.tick')) + '</legend>' + c.items.map(function (it, i) {
         var ok = !!s.sel[i] === !!it.bad;
         return '<div class="flag' + (s.checked ? (ok ? ' is-correct' : ' is-wrong') : '') + '"><label class="flag__l"><input type="checkbox" name="flag" data-i="' + i + '"' + (s.sel[i] ? ' checked' : '') + (s.checked ? ' disabled' : '') + '><span>' + bi(it.x) + '</span></label>' +
-          (s.checked ? '<p class="flag__why"><strong>' + esc(t(it.bad ? 'cs.remove' : 'cs.keep')) + '.</strong> ' + bi(it.why) + '</p>' : '') + '</div>';
+          (s.checked ? '<p class="flag__why"><strong>' + esc(t(it.bad ? (c.remove || 'cs.remove') : (c.keep || 'cs.keep'))) + '.</strong> ' + bi(it.why) + '</p>' : '') + '</div>';
       }).join('') + '</fieldset>';
     }
     return head + scene + body +
       (s.checked
         ? '<div class="fb fb--block" id="fb" tabindex="-1"><p class="verdict ' + (right === (c.steps || c.items).length ? 'is-right' : 'is-wrong') + '">' + esc(tf('pr.score', { a: right, b: (c.steps || c.items).length })) + '</p>' +
-          '<p class="fb__how">' + esc(t(c.kind === 'order' ? 'cs.orderNote' : 'cs.planNote')) + '</p>' +
+          '<p class="fb__how">' + esc(t(c.kind === 'order' ? 'cs.orderNote' : (c.note || 'cs.planNote'))) + '</p>' +
           '<p class="pg__ws"><button type="button" class="btn btn--solid" data-act="p-restart">' + esc(t('pr.again')) + '</button> <a class="btn" href="#/practice/cases">' + esc(t('pr.cases')) + '</a></p></div>'
         : '<p class="pg__ws no-print"><button type="button" class="btn btn--solid" data-act="x-check">' + esc(t('cs.check')) + '</button></p>') +
       draftNote() + '</div>';
@@ -1210,6 +1457,7 @@
     if (sub == null) return practiceHub();
     if (sub === 'teach') return arg == null ? teachHome() : teachRun(arg);
     if (sub === 'quiz') return arg == null ? quizHome() : quizRun(arg);
+    if (sub === 'cards') return arg == null ? cardsHome() : cardsRun(arg);
     if (sub === 'cases') return arg == null ? casesHome() : caseRun(arg);
     if (sub === 'sort') return arg == null ? sortHome() : sortRun(arg);
     if (sub === 'compare') return compareView();
@@ -1222,7 +1470,8 @@
       '<a class="btn" href="#/practice/teach/' + p.n + '">' + icon('users', 'btn__ico') + esc(t('pr.teach')) + '</a> ' +
       (n ? '<a class="btn" href="#/practice/quiz/' + p.n + '">' + icon('check', 'btn__ico') + esc(tf('pr.quiz3', { n: n })) + '</a> ' : '') +
       (sortSet(p.n) ? '<a class="btn" href="#/practice/sort/' + p.n + '">' + icon('target', 'btn__ico') + esc(t('pr.sortThis')) + '</a> ' : '') +
-      (cases ? '<a class="btn" href="#/practice/cases">' + icon('list', 'btn__ico') + esc(tf('pr.casesN', { n: cases })) + '</a>' : '') + '</p></section>';
+      (cases ? '<a class="btn" href="#/practice/cases">' + icon('list', 'btn__ico') + esc(tf('pr.casesN', { n: cases })) + '</a> ' : '') +
+      (GLOSS.some(function (g) { return g.sec === p.sec; }) ? '<a class="btn" href="#/practice/cards/' + p.sec + '">' + icon('cards', 'btn__ico') + esc(t('pr.cards')) + '</a>' : '') + '</p></section>';
   }
 
   /* Events for the practice screens. After an answer the screen is redrawn in place and focus moves to the feedback. */
@@ -1276,6 +1525,13 @@
       if (!cur.again) { srs[cur.q.id] = srsNext(srs[cur.q.id], s.picked === 0 ? g : 1); store.set('srs', srs); }
       if (s.picked !== 0 && !cur.again) s.deck.push({ q: cur.q, order: shuffle(nums(cur.q.c.length)), again: true });
       s.i++; s.picked = null; redraw(false); toTop();
+    } else if (act === 'f-flip' && s.kind === 'fc' && !s.flipped) {
+      s.flipped = true; redraw(true);
+    } else if (act === 'f-rate' && s.kind === 'fc' && s.flipped) {
+      var card = s.deck[s.i], fg = parseInt(b.getAttribute('data-g'), 10), fc = mapOf('fc');
+      if (!card.again) { fc[card.g.id] = srsNext(fc[card.g.id], fg); store.set('fc', fc); if (fg > 1) s.right++; }
+      if (fg === 1 && !card.again) s.deck.push({ g: card.g, again: true });
+      s.i++; s.flipped = false; redraw(false); toTop();
     } else if (act === 'c-pick' && s.kind === 'cls' && s.picked == null) {
       s.picked = b.getAttribute('data-cat');
       if (s.cards[s.i].ok.indexOf(s.picked) >= 0) s.right++;
@@ -1618,6 +1874,7 @@
   function setView(key, html, title) {
     document.body.classList.toggle('presenting', key === 'present');
     stopRun(); MD = null;   // a redraw ends any running pacer or timer
+    stopSpy(); glClose(false);
     main.innerHTML = html;
     document.title = title ? title + ' — ' + APP_NAME : APP_NAME;
     buildNav();
