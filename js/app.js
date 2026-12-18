@@ -119,6 +119,7 @@
     { label: 'Pages', tkey: 'nav.pages', href: '#/pages', icon: 'book', group: 'Screens', meta: function () { return tf('home.pagesMeta', { total: (window.CBT_PAGES || []).length, seen: (store.get('seen', []) || []).length }); } },
     { label: 'Worksheets', tkey: 'nav.worksheets', href: '#/worksheets', icon: 'edit', group: 'Screens', meta: function () { return tf('home.wsMeta', { n: (window.CBT_WORKSHEETS || []).length }); } },
     { label: 'Practice', tkey: 'nav.practice', href: '#/practice', icon: 'target', group: 'Screens', meta: function () { return tf('home.practiceMeta', { due: quizDue().length, tb: tbRated(), total: (window.CBT_PAGES || []).length }); } },
+    { label: 'Tools', tkey: 'nav.tools', href: '#/tools', icon: 'clock', group: 'Screens', meta: function () { return t('home.toolsMeta'); } },
     { label: 'Present to a patient', tkey: 'nav.present', href: '#/present', icon: 'screen', group: 'Screens', meta: function () { return t('home.presentMeta'); } },
     { label: 'How to use', tkey: 'nav.guide', href: '#/guide', icon: 'info', group: 'Screens', meta: function () { return t('home.guideMeta'); } },
     /* ===== add your screens' NAV entries here, e.g. { label: 'Birthdays', href: '#/birthdays', icon: 'calendar', group: 'Screens' }, ===== */
@@ -606,9 +607,14 @@
   var SHEETS = window.CBT_WORKSHEETS || [];
   var TAGS = { think: ['Think', 'Isip'], act: ['Act', 'Kilos'], be: ['Be', 'Malay'] };
   var QUIZ = window.CBT_QUIZ || [], CASES = window.CBT_VIGNETTES || [], CATS = window.CBT_CATS || {};
+  var TOOLS = window.CBT_TOOLS || {}, TOOL_IDS = ['breathe', 'timer', 'sleep', 'planner'].filter(function (id) { return !!(window.CBT_TOOLS || {})[id]; });
   (function addExamples() {   // data/examples.js: worked examples for pages that carry none of their own
     var ex = window.CBT_EXAMPLES || {};
     PAGES.forEach(function (p) { if (!p.ex && ex[p.n]) p.ex = ex[p.n]; });
+  })();
+  (function addScripts() {    // data/scripts.js: read-aloud scripts (1.2.0); a page's own inline script wins
+    var sc = window.CBT_SCRIPTS || {};
+    PAGES.forEach(function (p) { if (!p.script && sc[p.n]) p.script = sc[p.n]; });
   })();
 
   /* Content language is separate from the menu language: en | tl | both (default both). */
@@ -686,6 +692,17 @@
     return '<section class="ex"><h2 class="blk__h">' + esc(t('pg.example')) + '</h2><p class="ex__h">' + bi(p.ex.h, tlFirst) + '</p><dl class="ex__rows">' +
       p.ex.rows.map(function (r) { return '<div><dt>' + bi(r[0], tlFirst) + '</dt><dd>' + bi(r[1], tlFirst) + '</dd></div>'; }).join('') + '</dl></section>';
   }
+  function scriptHTML(p) {
+    return p.script ? '<section class="ex"><h2 class="blk__h">' + bi(p.script.h) + '</h2><p class="script">' + bi(p.script.x) + '</p><p class="script__note">' + esc(t('pg.scriptNote')) + '</p></section>' : '';
+  }
+  function toolsFor(n) { return TOOL_IDS.filter(function (id) { return TOOLS[id].pages.indexOf(n) >= 0; }); }
+  function toolLinks(p) {
+    var ids = toolsFor(p.n);
+    if (!ids.length) return '';
+    return '<p class="pg__ws pg__tools no-print">' + ids.map(function (id) {
+      return '<a class="btn btn--solid" href="#/tools/' + id + '">' + icon(TOOLS[id].icon, 'btn__ico') + esc(t('to.tool')) + ': ' + esc(one(TOOLS[id].title)) + '</a>';
+    }).join(' ') + '</p>';
+  }
   function sheetLinks(p) {
     var list = SHEETS.filter(function (w) { return w.pages.indexOf(p.n) >= 0; });
     if (!list.length) return '';
@@ -727,7 +744,7 @@
     var body = '<p class="pg__lead">' + bi(p.lead) + '</p>' + p.blocks.map(function (b) { return renderBlock(b, th); }).join('');
     if (th) {
       body += exampleHTML(p) +
-        (p.script ? '<section class="ex"><h2 class="blk__h">' + bi(p.script.h) + '</h2><p class="script">' + bi(p.script.x) + '</p></section>' : '') +
+        scriptHTML(p) +
         '<section class="notes"><h2 class="blk__h">' + esc(t('pg.points')) + '</h2><ul>' + p.notes.map(function (x) { return '<li>' + bi(x) + '</li>'; }).join('') + '</ul></section>';
     } else if (hasReveal(p)) {
       body = '<p class="pg__hint no-print">' + esc(t('pg.tap')) + ' <button type="button" class="link-btn" data-act="toggle-all">' + esc(t('pg.showAll')) + '</button></p>' + body;
@@ -740,7 +757,7 @@
         '</div></fieldset>' + langSeg() +
         '<a class="btn" href="#/present/' + p.n + '">' + icon('screen', 'btn__ico') + esc(t('pg.present')) + '</a>' +
       '</div>' +
-      '<article class="pg__body">' + body + '</article>' + sheetLinks(p) + practiceLinks(p) +
+      '<article class="pg__body">' + body + '</article>' + sheetLinks(p) + toolLinks(p) + practiceLinks(p) +
       (clang() !== 'en' ? '<p class="draft">' + esc(t('pg.draft')) + '</p>' : '') +
       '<p class="pg__src">' + esc(tf('pg.book', { n: p.n })) + '</p>' +
       pageNav(p, '#/pages/') + '</div>';
@@ -755,6 +772,7 @@
     return '<div class="present"><div class="present__bar no-print">' +
         '<a class="btn" href="#/pages/' + p.n + '">' + icon('close', 'btn__ico') + esc(t('pg.exit')) + '</a>' + langSeg() +
         '<button type="button" class="btn" data-act="toggle-all">' + esc(t('pg.showAll')) + '</button>' +
+        toolsFor(p.n).map(function (id) { return '<a class="btn" href="#/tools/' + id + '">' + icon(TOOLS[id].icon, 'btn__ico') + esc(one(TOOLS[id].title)) + '</a>'; }).join('') +
       '</div>' +
       '<article class="present__body pg__body"><h1>' + bi(p.title, true) + '</h1><p class="pg__lead">' + bi(p.lead, true) + '</p>' +
         p.blocks.map(function (b) { return renderBlock(b, false, true); }).join('') + '</article>' +
@@ -830,7 +848,7 @@
   VIEWS.guide = function () {
     function sec(k, n) { var out = '<h2>' + esc(t('guide.' + k + '.h')) + '</h2><ul class="prose guide__ul">'; for (var i = 1; i <= n; i++) out += '<li>' + rich(t('guide.' + k + '.' + i)) + '</li>'; return out + '</ul>'; }
     return '<div class="wrap page"><header class="page__head"><h1>' + esc(t('nav.guide')) + '</h1><p>' + esc(t('guide.intro')) + '</p></header>' +
-      sec('session', 5) + sec('study', 4) + sec('practice', 4) + sec('tl', 3) +
+      sec('session', 5) + sec('tools', 5) + sec('study', 4) + sec('practice', 4) + sec('tl', 3) +
       '<div class="callout callout--caution"><p class="callout__title">' + esc(t('guide.safe.h')) + '</p>' + esc(t('guide.safe.1')) + '</div>' +
       '<div class="callout"><p class="callout__title">' + esc(t('guide.src.h')) + '</p>' + esc(t('guide.src.1')) + '</div></div>';
   };
@@ -857,6 +875,10 @@
     });
     CASES.forEach(function (c) {
       SEARCH_INDEX.push({ title: c.title[0] + ' · ' + c.title[1], text: flat([c.intro, c.scene, c.cards, c.steps, c.items], []).join(' '), href: '#/practice/cases/' + c.id, kind: 'Practice' });
+    });
+    TOOL_IDS.forEach(function (id) {
+      var T = TOOLS[id];
+      SEARCH_INDEX.push({ title: T.title[0] + ' · ' + T.title[1], text: flat([T.intro, T.how, T.cycle, T.f, T.pick, T.hw], []).join(' ') + ' tool gamit breathing paghinga timer meditation sleep diary tulog planner plano session', href: '#/tools/' + id, kind: 'Tool' });
     });
     SEARCH_INDEX.push({ title: 'Teach-back', text: 'teach-back explain aloud talking points rate yourself ipaliwanag', href: '#/practice/teach', kind: 'Practice' });
     SEARCH_INDEX.push({ title: 'Review quiz', text: 'quiz questions spaced review tanong', href: '#/practice/quiz', kind: 'Practice' });
@@ -996,7 +1018,7 @@
       '<p class="pg__ws"><button type="button" class="btn btn--solid" data-act="tb-reveal" data-n="' + p.n + '" aria-expanded="' + open + '">' + esc(t(open ? 'tb.hide' : 'tb.reveal')) + '</button></p>';
     if (open) {
       html += '<div id="fb" tabindex="-1"><section class="notes"><h2 class="blk__h">' + esc(t('pg.points')) + '</h2><ul>' + p.notes.map(function (x) { return '<li>' + bi(x) + '</li>'; }).join('') + '</ul></section>' +
-        '<article class="pg__body">' + exampleHTML(p) + (p.script ? '<section class="ex"><h2 class="blk__h">' + bi(p.script.h) + '</h2><p class="script">' + bi(p.script.x) + '</p></section>' : '') + '</article>' +
+        '<article class="pg__body">' + exampleHTML(p) + scriptHTML(p) + '</article>' +
         '<fieldset class="setting tb__rate"><legend>' + esc(t('tb.rate')) + '</legend><div class="seg">' + [1, 2, 3].map(function (r) {
           return '<label><input type="radio" name="tbrate" value="' + r + '" data-n="' + p.n + '"' + (rec.r === r ? ' checked' : '') + '><span>' + esc(t('tb.r' + r)) + '</span></label>';
         }).join('') + '</div></fieldset><p class="ws__status" id="tb-status" role="status" aria-live="polite"></p></div>';
@@ -1279,6 +1301,309 @@
     }
   });
 
+  /* ===== Tools (1.2.0): breathing pacer, meditation timer, sleep diary, session planner.
+     Text comes from data/tools.js (pairs). Nothing here leaves the device: the diary, the plan and the
+     sitting count are stored under this app's prefix, so the backup panel covers them.
+     A running pacer or timer lives in RUN and is stopped whenever the screen is redrawn. ===== */
+  var RUN = null, MD = null, wake = null, audio = null;
+  function el(id) { return document.getElementById(id); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function mmss(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + pad2(s % 60); }
+  function isoToday() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function wakeOn() { try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(function (w) { wake = w; }, function () {}); } catch (e) {} }
+  function wakeOff() { try { if (wake) wake.release(); } catch (e) {} wake = null; }
+  function stopRun() { if (RUN) { clearInterval(RUN.id); RUN = null; } wakeOff(); }
+  function bell() {
+    if (store.get('bell', true) === false) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audio = audio || new AC();
+      if (audio.state === 'suspended') audio.resume();
+      var o = audio.createOscillator(), g = audio.createGain(), now = audio.currentTime;
+      o.type = 'sine'; o.frequency.value = 528;
+      g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.25, now + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+      o.connect(g); g.connect(audio.destination); o.start(now); o.stop(now + 2.7);
+    } catch (e) {}
+  }
+  function pickNum(key, allowed, dflt) { var v = parseInt(store.get(key, dflt), 10); return allowed.indexOf(v) >= 0 ? v : dflt; }
+  function minOpts(list) { return list.map(function (n) { return [String(n), tf('to.min', { n: n })]; }); }
+  function toolHead(id) {
+    var T = TOOLS[id];
+    return crumb('#/tools', t('nav.tools')) + '<header class="page__head"><h1>' + bi(T.title) + '</h1><p>' + bi(T.intro) + '</p></header>';
+  }
+  function toolFoot(id) {
+    var T = TOOLS[id];
+    return (T.therapist ? '<div class="callout callout--caution no-print">' + bi(T.therapist) + '</div>' : '') +
+      (T.pages.length ? '<p class="pg__ws no-print">' + T.pages.map(function (n) { var p = pageByN(n); return p ? '<a class="btn" href="#/pages/' + n + '">' + icon('book', 'btn__ico') + esc(n + '. ' + one(p.title)) + '</a>' : ''; }).join(' ') + '</p>' : '') +
+      (clang() !== 'en' ? '<p class="draft">' + esc(t('pg.draft')) + '</p>' : '');
+  }
+  function toolsHub() {
+    var metas = {
+      breathe: t('to.meta.breathe'), timer: t('to.meta.timer'),
+      sleep: tf('to.sleepMeta', { n: sleepRows().length }), planner: tf('to.planMeta', { n: planGet().pages.length })
+    };
+    return '<div class="wrap page"><header class="page__head"><h1>' + esc(t('nav.tools')) + '</h1><p>' + esc(t('to.intro')) + '</p></header>' +
+      '<div class="hubs">' + TOOL_IDS.map(function (id) {
+        return '<a class="hub" href="#/tools/' + id + '">' + icon(TOOLS[id].icon, 'hub__ico') + '<span class="hub__t">' + esc(one(TOOLS[id].title)) + '</span><span class="hub__m">' + esc(metas[id]) + '</span></a>';
+      }).join('') + '</div><p class="pg__src">' + esc(t('to.noNames')) + '</p></div>';
+  }
+
+  /* ----- Breathing pacer: in for 4, out for 6 (one breath = 10 seconds) ----- */
+  function breatheView() {
+    var T = TOOLS.breathe, mins = pickNum('brmin', [1, 3, 5], 3);
+    return '<div class="wrap page tool tool--breathe">' + toolHead('breathe') +
+      '<div class="pg__bar no-print">' + langSeg() + '</div>' +
+      '<div class="pacer"><div class="pacer__ring" aria-hidden="true"><div class="pacer__dot" id="pacer-dot"></div></div>' +
+        '<p class="pacer__phase" id="pacer-phase" role="status" aria-live="polite">' + bi(T.ready) + '</p><p class="pacer__n" id="pacer-n" aria-hidden="true">&nbsp;</p></div>' +
+      '<div class="tool__ctl tool__ctl--mid no-print"><p><button type="button" class="btn btn--solid" data-act="br-toggle" id="br-btn">' + esc(t('to.start')) + '</button></p>' +
+        segGroup('brmin', t('to.length'), minOpts([1, 3, 5]), String(mins)) + '</div>' +
+      '<p class="tool__meta no-print" id="pacer-meta">&nbsp;</p>' +
+      '<section><h2 class="blk__h">' + esc(t('to.how')) + '</h2><ol class="tool__how">' + T.how.map(function (x) { return '<li>' + bi(x) + '</li>'; }).join('') + '</ol></section>' +
+      toolFoot('breathe') + '</div>';
+  }
+  function brReset(text) {
+    var T = TOOLS.breathe, dot = el('pacer-dot');
+    stopRun();
+    if (!dot) return;
+    dot.className = 'pacer__dot'; dot.style.transitionDuration = '1s';
+    el('pacer-phase').innerHTML = bi(text || T.ready); el('pacer-n').innerHTML = '&nbsp;';
+    el('br-btn').textContent = t('to.start');
+  }
+  function brStart() {
+    var T = TOOLS.breathe, dur = pickNum('brmin', [1, 3, 5], 3) * 60000, t0 = Date.now(), last = '';
+    var dot = el('pacer-dot'), ph = el('pacer-phase'), num = el('pacer-n'), meta = el('pacer-meta');
+    if (!dot) return;
+    stopRun();
+    function tick() {
+      var e = Date.now() - t0;
+      if (e >= dur) { brReset(T.done); meta.textContent = tf('to.breaths', { n: Math.round(dur / 10000) }); return; }
+      var c = e % 10000, phase = c < 4000 ? 'in' : 'out';
+      if (phase !== last) {
+        last = phase;
+        dot.style.transitionDuration = (phase === 'in' ? 4 : 6) + 's';
+        dot.className = 'pacer__dot is-' + phase;
+        ph.innerHTML = bi(phase === 'in' ? T.inn : T.out);
+      }
+      num.textContent = String(Math.ceil(((phase === 'in' ? 4000 : 10000) - c) / 1000));
+      meta.textContent = tf('to.left', { t: mmss(dur - e) });
+    }
+    RUN = { kind: 'breathe', id: setInterval(tick, 100) };
+    tick(); el('br-btn').textContent = t('to.stop'); wakeOn();
+  }
+
+  /* ----- Meditation timer ----- */
+  function medLog() { var m = mapOf('med'); return { n: parseInt(m.n, 10) || 0, m: parseInt(m.m, 10) || 0 }; }
+  function medLogText() { var g = medLog(); return g.n ? tf('to.medLog', g) : '\u00a0'; }
+  function timerView() {
+    var T = TOOLS.timer, mins = pickNum('mdmin', [3, 5, 10, 15], 3);
+    MD = null;
+    return '<div class="wrap page tool tool--timer">' + toolHead('timer') +
+      '<div class="pg__bar no-print">' + langSeg() + '</div>' +
+      '<div class="clock" id="md-clock" role="timer">' + mmss(mins * 60000) + '</div>' +
+      '<p class="pacer__phase" id="md-status" role="status" aria-live="polite">&nbsp;</p>' +
+      '<div class="tool__ctl no-print">' + segGroup('mdmin', t('to.length'), minOpts([3, 5, 10, 15]), String(mins)) +
+        '<p><button type="button" class="btn btn--solid" data-act="md-toggle" id="md-btn">' + esc(t('to.start')) + '</button>' +
+        '<button type="button" class="btn" data-act="md-reset">' + esc(t('to.reset')) + '</button></p>' +
+        '<label class="tool__check"><input type="checkbox" name="bell"' + (store.get('bell', true) === false ? '' : ' checked') + '><span>' + esc(t('to.bell')) + '</span></label></div>' +
+      '<p class="tool__meta no-print" id="md-log">' + esc(medLogText()) + '</p>' +
+      '<section><h2 class="blk__h">' + bi(T.cycleH) + '</h2><ol class="tool__how">' + T.cycle.map(function (x) { return '<li>' + bi(x) + '</li>'; }).join('') + '</ol>' +
+      '<p class="pg__src">' + esc(t('pg.loop')) + '</p></section>' +
+      toolFoot('timer') + '</div>';
+  }
+  function mdToggle() {
+    var T = TOOLS.timer, clock = el('md-clock'), status = el('md-status'), btn = el('md-btn');
+    if (!clock) return;
+    if (RUN && RUN.kind === 'timer') {                      // pause
+      MD = { left: RUN.end - Date.now(), mins: RUN.mins };
+      stopRun(); btn.textContent = t('to.resume'); status.textContent = t('to.paused');
+      return;
+    }
+    var mins = MD ? MD.mins : pickNum('mdmin', [3, 5, 10, 15], 3), left = MD ? MD.left : mins * 60000;
+    if (!MD) bell();
+    MD = null; status.innerHTML = '&nbsp;';
+    var end = Date.now() + left;
+    function tick() {
+      var rest = end - Date.now();
+      if (rest <= 0) {
+        stopRun(); clock.textContent = '0:00'; bell();
+        status.innerHTML = bi(T.done); btn.textContent = t('to.start');
+        var g = medLog(); store.set('med', { n: g.n + 1, m: g.m + mins, d: today() });
+        el('md-log').textContent = medLogText();
+        return;
+      }
+      clock.textContent = mmss(rest);
+    }
+    RUN = { kind: 'timer', id: setInterval(tick, 200), end: end, mins: mins };
+    tick(); btn.textContent = t('to.pause'); wakeOn();
+  }
+
+  /* ----- Sleep diary: one row per morning. { d: 'YYYY-MM-DD', b: 'HH:MM' into bed, l: minutes to fall asleep,
+     w: minutes awake in the night, k: 'HH:MM' final waking, o: 'HH:MM' out of bed, q: 1..5 } ----- */
+  function sleepRows() { var a = store.get('sleep', []); return Array.isArray(a) ? a : []; }
+  function hm(s) { var m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null; }
+  function sleepCalc(r) {
+    var b = hm(r.b), k = hm(r.k), o = hm(r.o);
+    if (b == null || k == null || o == null) return null;
+    var tib = (o - b + 1440) % 1440, span = (k - b + 1440) % 1440, tst = span - (r.l || 0) - (r.w || 0);
+    if (tib <= 0 || span > tib || tst < 0) return null;
+    return { tib: tib, tst: tst, eff: Math.round(tst / tib * 100) };
+  }
+  function durText(m) { m = Math.round(m); return tf('to.hm', { h: Math.floor(m / 60), m: pad2(m % 60) }); }
+  function sleepView() {
+    var T = TOOLS.sleep, rows = sleepRows(), F = T.f;
+    function fld(k, input) { return '<label><span>' + bi(F[k]) + '</span>' + input + '</label>'; }
+    var form = '<form class="sd__form no-print" id="sd-form" autocomplete="off" onsubmit="return false">' +
+      fld('d', '<input type="date" id="sd-d" value="' + isoToday() + '" max="' + isoToday() + '">') +
+      fld('b', '<input type="time" id="sd-b">') +
+      fld('l', '<input type="number" inputmode="numeric" min="0" max="600" id="sd-l" placeholder="0">') +
+      fld('w', '<input type="number" inputmode="numeric" min="0" max="600" id="sd-w" placeholder="0">') +
+      fld('k', '<input type="time" id="sd-k">') +
+      fld('o', '<input type="time" id="sd-o">') +
+      fld('q', '<select id="sd-q"><option value=""></option>' + [1, 2, 3, 4, 5].map(function (n) { return '<option>' + n + '</option>'; }).join('') + '</select>') +
+      '</form>' +
+      '<p class="no-print"><button type="button" class="btn btn--solid" data-act="sd-add">' + icon('check', 'btn__ico') + esc(t('to.sdAdd')) + '</button></p>' +
+      '<p class="sd__msg no-print" id="sd-msg" role="status" aria-live="polite"></p>';
+    var calc = rows.map(function (r) { return sleepCalc(r); });
+    var last = [], i;
+    for (i = 0; i < rows.length && last.length < 7; i++) if (calc[i]) last.push(calc[i]);
+    var avg = '';
+    if (last.length) {
+      var sb = 0, ss = 0;
+      last.forEach(function (c) { sb += c.tib; ss += c.tst; });
+      avg = '<h2 class="blk__h">' + bi(T.avgH) + '</h2><div class="sd__avg">' +
+        '<div><span class="sd__k">' + bi(T.cols.tib) + '</span><span class="sd__v" id="sd-avg-tib">' + esc(durText(sb / last.length)) + '</span></div>' +
+        '<div><span class="sd__k">' + bi(T.cols.tst) + '</span><span class="sd__v" id="sd-avg-tst">' + esc(durText(ss / last.length)) + '</span></div>' +
+        '<div><span class="sd__k">' + bi(T.cols.eff) + '</span><span class="sd__v" id="sd-avg-eff">' + Math.round(ss / sb * 100) + '%</span></div></div>' +
+        '<p class="pg__src" style="margin-top:0">' + bi(T.effHelp) + '</p>';
+    }
+    var C = T.cols;
+    var table = rows.length
+      ? '<div class="table-wrap"><table class="wst sd__table"><thead><tr><th>' + bi(C.d) + '</th><th>' + bi(C.tib) + '</th><th>' + bi(C.tst) + '</th><th>' + bi(C.eff) + '</th><th>' + bi(C.q) + '</th><th class="no-print"></th></tr></thead><tbody>' +
+        rows.map(function (r, k) {
+          var c = calc[k];
+          return '<tr><td data-label="' + esc(one(C.d)) + '">' + esc(fmtDate(r.d)) + '</td>' +
+            '<td data-label="' + esc(one(C.tib)) + '">' + esc(c ? durText(c.tib) : '') + '</td>' +
+            '<td data-label="' + esc(one(C.tst)) + '">' + esc(c ? durText(c.tst) : '') + '</td>' +
+            '<td data-label="' + esc(one(C.eff)) + '">' + (c ? c.eff + '%' : '') + '</td>' +
+            '<td data-label="' + esc(one(C.q)) + '">' + esc(r.q || '') + '</td>' +
+            '<td class="no-print"><button type="button" class="btn" data-act="sd-del" data-d="' + esc(r.d) + '" aria-label="' + esc(t('to.remove') + ' ' + fmtDate(r.d)) + '">' + esc(t('to.remove')) + '</button></td></tr>';
+        }).join('') + '</tbody></table></div>'
+      : '<p class="cmp__none">' + bi(T.empty) + '</p>';
+    return '<div class="wrap page tool ws tool--sleep">' + toolHead('sleep') +
+      '<div class="pg__bar no-print">' + langSeg() +
+        '<button type="button" class="btn" data-act="ws-print">' + icon('print', 'btn__ico') + esc(t('ws.print')) + '</button>' +
+        (rows.length ? '<button type="button" class="btn" data-act="sd-clear">' + esc(t('to.sdClear')) + '</button>' : '') + '</div>' +
+      '<p class="ws__note no-print">' + esc(t('ws.privacy')) + '</p>' + form + avg + table + toolFoot('sleep') +
+      '<p class="print-only ws__foot">' + esc(APP_NAME) + ' · ' + esc(one(T.title)) + '</p></div>';
+  }
+  function sdAdd() {
+    var msg = el('sd-msg'), v = function (id) { var x = el(id); return x ? x.value : ''; };
+    var r = { d: v('sd-d'), b: v('sd-b'), l: Math.max(0, parseInt(v('sd-l'), 10) || 0), w: Math.max(0, parseInt(v('sd-w'), 10) || 0), k: v('sd-k'), o: v('sd-o') };
+    var q = parseInt(v('sd-q'), 10);
+    if (q >= 1 && q <= 5) r.q = q;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.d) || hm(r.b) == null || hm(r.k) == null || hm(r.o) == null) { msg.textContent = t('to.sdNeed'); return; }
+    if (!sleepCalc(r)) { msg.textContent = t('to.sdErr'); return; }
+    var rows = sleepRows().filter(function (x) { return x.d !== r.d; });
+    rows.push(r);
+    rows.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
+    store.set('sleep', rows.slice(0, 60));
+    route({ keepScroll: true });
+    var m2 = el('sd-msg'); if (m2) m2.textContent = t('ws.saved');
+  }
+
+  /* ----- Session planner: one current plan. { n: session number, pages: [..], done: [..], hw: text } ----- */
+  function planGet() {
+    var p = mapOf('plan');
+    return { n: p.n || '', pages: Array.isArray(p.pages) ? p.pages : [], done: Array.isArray(p.done) ? p.done : [], hw: p.hw || '' };
+  }
+  function planSet(p) { if (p.n || p.pages.length || p.hw) store.set('plan', p); else store.del('plan'); }
+  function plannerView() {
+    var T = TOOLS.planner, P = planGet();
+    var picks = SECTIONS.map(function (s) {
+      var list = PAGES.filter(function (p) { return p.sec === s.id; });
+      if (!list.length) return '';
+      return '<div class="pl__sec"><h3>' + esc(one(s.h)) + '</h3><div class="picks">' + list.map(function (p) {
+        return '<label class="pick"><input type="checkbox" name="pl-page" value="' + p.n + '"' + (P.pages.indexOf(p.n) >= 0 ? ' checked' : '') + '><span>' + esc(p.n + '. ' + one(p.title)) + '</span></label>';
+      }).join('') + '</div></div>';
+    }).join('');
+    var todo = P.pages.filter(function (n) { return P.done.indexOf(n) < 0; });
+    var plan = P.pages.length
+      ? '<ol class="plan">' + P.pages.map(function (n) {
+          var p = pageByN(n);
+          if (!p) return '';
+          var done = P.done.indexOf(n) >= 0;
+          var links = '<a class="btn" href="#/present/' + n + '">' + icon('screen', 'btn__ico') + esc(t('pg.present')) + '</a>' +
+            SHEETS.filter(function (w) { return w.pages.indexOf(n) >= 0; }).map(function (w) { return '<a class="btn" href="#/worksheets/' + esc(w.id) + '">' + icon('edit', 'btn__ico') + esc(one(w.title)) + '</a>'; }).join('') +
+            toolsFor(n).map(function (id) { return '<a class="btn" href="#/tools/' + id + '">' + icon(TOOLS[id].icon, 'btn__ico') + esc(one(TOOLS[id].title)) + '</a>'; }).join('');
+          return '<li' + (done ? ' class="is-done"' : '') + '><div class="plan__top"><label class="plan__chk"><input type="checkbox" name="pl-done" value="' + n + '"' + (done ? ' checked' : '') + '><span class="sr-only">' + esc(t('to.done') + ': ' + one(p.title)) + '</span></label>' +
+            '<span class="plan__t"><a href="#/pages/' + n + '">' + esc(n + '. ') + bi(p.title) + '</a></span></div><div class="plan__links no-print">' + links + '</div></li>';
+        }).join('') + '</ol>' +
+        '<p class="pg__ws no-print">' + (todo.length
+          ? '<a class="btn btn--solid" id="pl-start" href="#/present/' + todo[0] + '">' + icon('screen', 'btn__ico') + esc(tf('to.startAt', { n: todo[0] })) + '</a>'
+          : '<span class="chip chip--on chip--keep">' + esc(t('to.allDone')) + '</span>') + '</p>'
+      : '<p class="cmp__none">' + bi(T.none) + '</p>';
+    return '<div class="wrap page tool ws tool--planner">' + toolHead('planner') +
+      '<div class="pg__bar no-print">' + langSeg() +
+        '<button type="button" class="btn" data-act="ws-print">' + icon('print', 'btn__ico') + esc(t('ws.print')) + '</button>' +
+        '<button type="button" class="btn" data-act="pl-clear">' + esc(t('to.planClear')) + '</button></div>' +
+      '<p class="ws__note no-print">' + esc(t('ws.privacy')) + '</p>' +
+      '<div class="pl__no"><label for="pl-n">' + esc(t('to.sessNo')) + '</label><input type="number" inputmode="numeric" min="1" max="99" id="pl-n" name="pl-n" value="' + esc(P.n) + '"></div>' +
+      '<section class="no-print"><h2 class="blk__h">' + bi(T.pick) + '</h2>' + picks + '</section>' +
+      '<section><h2 class="blk__h">' + bi(T.plan) + '</h2>' + plan + '</section>' +
+      '<section><h2 class="blk__h"><label for="pl-hw">' + bi(T.hw) + '</label></h2><textarea rows="3" id="pl-hw" name="pl-hw">' + esc(P.hw) + '</textarea></section>' +
+      (clang() !== 'en' ? '<p class="draft">' + esc(t('pg.draft')) + '</p>' : '') +
+      '<p class="print-only ws__foot">' + esc(APP_NAME) + ' · ' + esc(one(T.title)) + '</p></div>';
+  }
+
+  VIEWS.tools = function (id) {
+    if (id == null) return toolsHub();
+    if (id === 'breathe') return breatheView();
+    if (id === 'timer') return timerView();
+    if (id === 'sleep') return sleepView();
+    if (id === 'planner') return plannerView();
+    return missingView();
+  };
+  TITLES.tools = '';
+
+  main.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!b) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'br-toggle') { if (RUN && RUN.kind === 'breathe') { brReset(); el('pacer-meta').innerHTML = '&nbsp;'; } else brStart(); }
+    else if (act === 'md-toggle') mdToggle();
+    else if (act === 'md-reset') route({ keepScroll: true });
+    else if (act === 'sd-add') sdAdd();
+    else if (act === 'sd-del') { store.set('sleep', sleepRows().filter(function (x) { return x.d !== b.getAttribute('data-d'); })); route({ keepScroll: true }); }
+    else if (act === 'sd-clear') { if (window.confirm(t('to.sdClearConfirm'))) { store.del('sleep'); route({ keepScroll: true }); } }
+    else if (act === 'pl-clear') { if (window.confirm(t('to.planClearConfirm'))) { store.del('plan'); route({ keepScroll: true }); } }
+  });
+  main.addEventListener('change', function (e) {
+    var x = e.target, name = x && x.name;
+    if (name === 'brmin' || name === 'mdmin') {
+      store.set(name, parseInt(x.value, 10)); route({ keepScroll: true });
+      var a = main.querySelector('input[name="' + name + '"]:checked'); if (a) a.focus();
+    } else if (name === 'bell') {
+      store.set('bell', !!x.checked);
+    } else if (name === 'pl-page' || name === 'pl-done') {
+      var P = planGet(), n = parseInt(x.value, 10), key = name === 'pl-page' ? 'pages' : 'done', at = P[key].indexOf(n);
+      if (x.checked && at < 0) P[key].push(n);
+      if (!x.checked && at >= 0) P[key].splice(at, 1);
+      P.pages.sort(function (p, q) { return p - q; });
+      P.done = P.done.filter(function (d) { return P.pages.indexOf(d) >= 0; });
+      planSet(P); route({ keepScroll: true });
+      var again = main.querySelector('input[name="' + name + '"][value="' + n + '"]'); if (again) again.focus({ preventScroll: true });
+    }
+  });
+  main.addEventListener('input', function (e) {
+    var x = e.target, name = x && x.name;
+    if (name !== 'pl-hw' && name !== 'pl-n') return;
+    var P = planGet();
+    if (name === 'pl-hw') P.hw = x.value; else P.n = x.value.replace(/[^0-9]/g, '').slice(0, 2);
+    planSet(P);
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && RUN && RUN.kind === 'breathe') { brReset(); } });
+
   /* ===== Router ===== */
   function parts() {
     var h = location.hash.replace(/^#\/?/, '');
@@ -1292,6 +1617,7 @@
   }
   function setView(key, html, title) {
     document.body.classList.toggle('presenting', key === 'present');
+    stopRun(); MD = null;   // a redraw ends any running pacer or timer
     main.innerHTML = html;
     document.title = title ? title + ' — ' + APP_NAME : APP_NAME;
     buildNav();

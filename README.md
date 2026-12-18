@@ -19,6 +19,13 @@ Teach CBT skills page by page, with patients or on your own. It runs entirely in
 - **Worked examples on all 27 pages** (Therapist view), in English and Tagalog.
 - Shared isaymotion shell: menu, search (`/`), back and forward, light/dark theme, text size, colour themes, What's new, backup, offline copy.
 - The wording, examples, diagrams, worksheets and Tagalog are original to this app. It does not reproduce the chart's pages or artwork and is meant to be used alongside a copy of the chart.
+- **Read-aloud scripts** (added in 1.2.0): every page has a one-minute script in Therapist view, in English and in respectful Tagalog (`data/scripts.js`; page 14 keeps its own guided practice).
+- **Tools** (`#/tools`, added in 1.2.0), linked from the pages they belong to and from Present mode:
+  - **Breathing pacer** (pages 19, 22, 23): in for 4, out for 6, for 1, 3 or 5 minutes.
+  - **Meditation timer** (page 14): 3, 5, 10 or 15 minutes, pause and resume, optional soft bell.
+  - **Sleep diary** (page 26): one entry each morning; time in bed, time asleep and sleep efficiency are worked out, with a 7-morning average. Printable.
+  - **Session planner**: tick the pages for a session and get the matching worksheets and tools in one list; mark pages done; note the practice between sessions. Printable.
+  - The diary, the plan and the sitting count stay on the device and are included in the backup file. No patient names.
 
 ## Files to upload
 
@@ -41,6 +48,8 @@ data/worksheets.js      Worksheet definitions (window.CBT_WORKSHEETS)
 data/examples.js        Worked examples for pages 1, 5, 7 to 9, 11, 12, 14 to 24, 26, 27 (window.CBT_EXAMPLES)
 data/quiz.js            Review questions, three per page (window.CBT_QUIZ); first choice is the correct one
 data/vignettes.js       Practice cases and their answer buttons (window.CBT_VIGNETTES, window.CBT_CATS)
+data/scripts.js         Read-aloud therapist scripts, one per page (window.CBT_SCRIPTS)
+data/tools.js           Text for the breathing pacer, meditation timer, sleep diary and session planner (window.CBT_TOOLS)
 js/skins.js             Shared colour themes
 js/offline.js           Shared Offline copy panel
 offline-files.json      File list for the Offline copy panel

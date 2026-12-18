@@ -3,6 +3,19 @@
    Add an entry for every release, then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.2.0',
+    date: '2026-12-18',
+    title: 'Read-aloud scripts and in-session tools',
+    items: [
+      { type: 'content', text: 'Read-aloud script on every page in Therapist view: about one minute each, in English and in respectful Tagalog. Use it as a start, then say it your own way.', href: '#/pages/1' },
+      { type: 'feature', text: 'Breathing pacer for pages 19, 22 and 23: in for 4, out for 6, for one, three or five minutes.', href: '#/tools/breathe' },
+      { type: 'feature', text: 'Meditation timer for page 14: 3 to 15 minutes with a soft bell at the start and the end.', href: '#/tools/timer' },
+      { type: 'feature', text: 'Sleep diary for page 26: one entry each morning, with time in bed, time asleep and sleep efficiency worked out for you. Kept on this device only.', href: '#/tools/sleep' },
+      { type: 'feature', text: 'Session planner: tick the pages for a session and see the matching worksheets and tools in one list, ready to present.', href: '#/tools/planner' },
+      { type: 'update', text: 'New Tools screen on the home page and in the menu. Pages and Present mode link straight to the tool that goes with them.' }
+    ]
+  },
+  {
     version: '1.1.0',
     date: '2026-12-18',
     title: 'Practice: teach-back, quiz, cases and sorter',
