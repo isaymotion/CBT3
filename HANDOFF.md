@@ -72,7 +72,7 @@ python3 ../qa.py                                     # expect: errors [] and ove
 |---|---|
 | Shell, icons, offline list, README | Done (1.0.0) |
 | 27 pages, EN + TL, patient/therapist views | Done; Tagalog draft |
-| Worked examples | 8 of 27 pages (2, 3, 4, 6, 10, 13, 25 + script on 14) |
+| Worked examples | 7 of 27 pages (2, 3, 4, 6, 10, 13, 25); read-aloud script on page 14 |
 | Present mode | Done |
 | Worksheets | 10 done |
 | Teach-back, vignettes, Think/Act/Be sorter, quizzes | Not started (Pass 2) |
