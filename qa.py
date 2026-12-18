@@ -12,7 +12,7 @@ async def main():
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None)
             await pg.goto(B); await pg.wait_for_timeout(300)
-            routes=['#/','#/pages','#/worksheets','#/guide','#/about','#/whats-new','#/search/takot']+['#/pages/%d'%i for i in range(1,28)]+['#/present/%d'%i for i in (2,5,14,20,26)]+['#/worksheets/'+x for x in ['model','goals','thoughts','distortion','core','ba','exposure','mindful','anger','gains']]+['#/practice','#/practice/teach','#/practice/quiz','#/practice/quiz/review','#/practice/cases','#/practice/sort','#/practice/sort/all','#/practice/compare','#/practice/teach/5','#/practice/teach/14','#/practice/quiz/5','#/practice/quiz/23','#/practice/sort/16','#/practice/sort/20','#/practice/sort/27']+['#/practice/cases/'+x for x in CASES]
+            routes=['#/','#/pages','#/worksheets','#/guide','#/about','#/whats-new','#/search/takot']+['#/pages/%d'%i for i in range(1,28)]+['#/present/%d'%i for i in (2,5,14,20,26)]+['#/worksheets/'+x for x in ['model','goals','thoughts','distortion','core','ba','exposure','mindful','anger','gains']]+['#/practice','#/practice/teach','#/practice/quiz','#/practice/quiz/review','#/practice/cases','#/practice/sort','#/practice/sort/all','#/practice/compare','#/practice/teach/5','#/practice/teach/14','#/practice/quiz/5','#/practice/quiz/23','#/practice/sort/16','#/practice/sort/20','#/practice/sort/27','#/tools','#/tools/breathe','#/tools/timer','#/tools/sleep','#/tools/planner']+['#/practice/cases/'+x for x in CASES]
             for view in (['patient','therapist'] if name=='phone' else ['therapist']):
                 for cl in (['both','tl','en'] if name=='phone' else ['both']):
                     await pg.evaluate("([v,c])=>{localStorage.setItem('csg:v1:pview',JSON.stringify(v));localStorage.setItem('csg:v1:clang',JSON.stringify(c))}",[view,cl])
@@ -23,9 +23,9 @@ async def main():
                         t=await pg.evaluate("document.getElementById('main').innerText.length")
                         if t<80: errs.append('short '+r)
             await pg.evaluate("localStorage.setItem('csg:v1:clang',JSON.stringify('both'))")
-            for r,f in [('#/practice','practice'),('#/practice/compare','compare'),('#/practice/teach','teachlist'),('#/','home'),('#/pages','pages'),('#/pages/2','p2'),('#/pages/5','p5'),('#/present/20','present'),('#/worksheets/ba','ba'),('#/worksheets/exposure','exp')]:
+            for r,f in [('#/practice','practice'),('#/practice/compare','compare'),('#/practice/teach','teachlist'),('#/','home'),('#/pages','pages'),('#/pages/2','p2'),('#/pages/5','p5'),('#/present/20','present'),('#/worksheets/ba','ba'),('#/worksheets/exposure','exp'),('#/tools/breathe','breathe'),('#/guide','guide')]:
                 await pg.goto(B+r); await pg.wait_for_timeout(250)
-                await pg.screenshot(path='%s-%s.png'%(name,f), full_page=(f in('p2','p5','ba','compare')))
+                await pg.screenshot(path='%s-%s.png'%(name,f), full_page=(f in('p2','p5','ba','compare','guide')))
 
             # ----- Practice (1.1.0) -----
             async def shot(f, full=False): await pg.screenshot(path='%s-%s.png'%(name,f), full_page=full)
@@ -87,6 +87,57 @@ async def main():
             await pg.goto(B+'#/search/ladder'); await pg.wait_for_timeout(60); print(name,'search ladder results:', await pg.locator('.result').count())
             o=await pg.evaluate("document.documentElement.scrollWidth-window.innerWidth"); print(name,'overflow after practice:',o)
             await pg.evaluate("['srs','tb','pr'].forEach(k=>localStorage.removeItem('csg:v1:'+k))")
+            # ----- Tools and scripts (1.2.0) -----
+            await pg.evaluate("localStorage.setItem('csg:v1:pview',JSON.stringify('therapist'))")
+            n_scripts=0
+            for i in range(1,28):
+                await pg.goto(B+'#/pages/%d'%i); await pg.wait_for_timeout(30); n_scripts+=await pg.locator('.script').count()
+            await pg.goto(B+'#/pages/19'); await pg.wait_for_timeout(60)
+            print(name,'pages with a script:',n_scripts,'| p19 tool links:', await pg.locator('.pg__tools a').count(), '| present 22 tool links:', end=' ')
+            await shot('p19-script', True)
+            await pg.goto(B+'#/present/22'); await pg.wait_for_timeout(60); print(await pg.locator('.present__bar a[href^="#/tools/"]').count())
+            await pg.goto(B+'#/tools'); await pg.wait_for_timeout(80); await shot('tools')
+            # breathing pacer: in for 4 then out
+            await pg.goto(B+'#/tools/breathe'); await pg.wait_for_timeout(80)
+            await pg.locator('[data-act="br-toggle"]').click(); await pg.wait_for_timeout(1500)
+            a=(await pg.locator('#pacer-phase').inner_text()).replace('\n',' / '); ca=await pg.locator('#pacer-dot').get_attribute('class'); await shot('breathe-in')
+            await pg.wait_for_timeout(3200)
+            b=(await pg.locator('#pacer-phase').inner_text()).replace('\n',' / '); cb=await pg.locator('#pacer-dot').get_attribute('class')
+            await pg.locator('[data-act="br-toggle"]').click(); await pg.wait_for_timeout(60)
+            print(name,'pacer:',a,'|',ca,'->',b,'|',cb,'| after stop:',(await pg.locator('#br-btn').inner_text()))
+            # meditation timer: start, pause, resume, jump the clock to the end
+            await pg.goto(B+'#/tools/timer'); await pg.wait_for_timeout(80)
+            await pg.evaluate("(()=>{window.__off=0;const D=Date.now.bind(Date);Date.now=()=>D()+window.__off})()")
+            await pg.locator('[data-act="md-toggle"]').click(); await pg.wait_for_timeout(1300); c1=await pg.locator('#md-clock').inner_text()
+            await pg.locator('[data-act="md-toggle"]').click(); await pg.wait_for_timeout(700); c2=await pg.locator('#md-clock').inner_text(); st=await pg.locator('#md-status').inner_text()
+            await pg.locator('[data-act="md-toggle"]').click(); await pg.evaluate("window.__off=181000"); await pg.wait_for_timeout(500)
+            print(name,'timer:',c1,'| paused',c2,st,'| end',await pg.locator('#md-clock').inner_text(),'| log',await pg.evaluate("localStorage.getItem('csg:v1:med')"))
+            await shot('timer-done', True)
+            # sleep diary: 22:30 to 06:30 in bed, 30 + 30 minutes awake, woke 06:00 -> 8 h in bed, 6 h 30 asleep, 81%
+            await pg.goto(B+'#/tools/sleep'); await pg.wait_for_timeout(80)
+            await pg.locator('[data-act="sd-add"]').click(); need=await pg.locator('#sd-msg').inner_text()
+            await pg.fill('#sd-b','22:30'); await pg.fill('#sd-l','30'); await pg.fill('#sd-w','30'); await pg.fill('#sd-k','07:00'); await pg.fill('#sd-o','06:30')
+            await pg.locator('[data-act="sd-add"]').click(); bad=await pg.locator('#sd-msg').inner_text()
+            await pg.fill('#sd-k','06:00'); await pg.select_option('#sd-q','4'); await pg.locator('[data-act="sd-add"]').click(); await pg.wait_for_timeout(80)
+            await pg.reload(); await pg.wait_for_timeout(150)
+            print(name,'sleep: need=',need[:22],'| bad=',bad[:22],'| rows',await pg.locator('.sd__table tbody tr').count(),'|',await pg.locator('#sd-avg-tib').inner_text(),'|',await pg.locator('#sd-avg-tst').inner_text(),'|',await pg.locator('#sd-avg-eff').inner_text())
+            await shot('sleep', True)
+            await pg.locator('[data-act="sd-del"]').first.click(); await pg.wait_for_timeout(60); print(name,'sleep rows after remove:',await pg.locator('.sd__table tbody tr').count(), await pg.evaluate("localStorage.getItem('csg:v1:sleep')"))
+            # session planner
+            await pg.goto(B+'#/tools/planner'); await pg.wait_for_timeout(80)
+            for v in ('19','2'):
+                await pg.locator('input[name="pl-page"][value="%s"]'%v).check(force=True); await pg.wait_for_timeout(50)
+            await pg.fill('#pl-n','3'); await pg.fill('#pl-hw','Breathing practice twice a day')
+            first=await pg.locator('#pl-start').get_attribute('href')
+            links=await pg.evaluate("[...document.querySelectorAll('.plan__links a')].map(a=>a.getAttribute('href'))")
+            await pg.locator('input[name="pl-done"][value="2"]').check(force=True); await pg.wait_for_timeout(60)
+            await pg.reload(); await pg.wait_for_timeout(150)
+            print(name,'planner: rows',await pg.locator('.plan li').count(),'| start',first,'->',await pg.locator('#pl-start').get_attribute('href'),'| hw',await pg.input_value('#pl-hw'),'| n',await pg.input_value('#pl-n'))
+            print(name,'planner links:',links)
+            await shot('planner', True)
+            await pg.goto(B+'#/search/paghinga'); await pg.wait_for_timeout(60); print(name,'search paghinga results:', await pg.locator('.result').count())
+            o=await pg.evaluate("document.documentElement.scrollWidth-window.innerWidth"); print(name,'overflow after tools:',o)
+            await pg.evaluate("['med','sleep','plan','brmin','mdmin','bell'].forEach(k=>localStorage.removeItem('csg:v1:'+k))")
             if name=='phone':
                 # worksheet save + sort + reveal
                 await pg.goto(B+'#/worksheets/exposure')
