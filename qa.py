@@ -12,7 +12,7 @@ async def main():
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None)
             await pg.goto(B); await pg.wait_for_timeout(300)
-            routes=['#/','#/pages','#/worksheets','#/guide','#/about','#/whats-new','#/search/takot']+['#/pages/%d'%i for i in range(1,28)]+['#/present/%d'%i for i in (2,5,14,20,26)]+['#/worksheets/'+x for x in ['model','goals','thoughts','distortion','core','ba','exposure','mindful','anger','gains']]+['#/practice','#/practice/teach','#/practice/quiz','#/practice/quiz/review','#/practice/cases','#/practice/sort','#/practice/sort/all','#/practice/compare','#/practice/teach/5','#/practice/teach/14','#/practice/quiz/5','#/practice/quiz/23','#/practice/sort/16','#/practice/sort/20','#/practice/sort/27','#/tools','#/tools/breathe','#/tools/timer','#/tools/sleep','#/tools/planner','#/glossary','#/glossary/observer','#/practice/cards','#/practice/cards/review','#/practice/cards/think','#/practice/cards/s2']+['#/practice/cases/'+x for x in CASES]
+            routes=['#/','#/pages','#/worksheets','#/guide','#/about','#/whats-new','#/search/takot']+['#/pages/%d'%i for i in range(1,28)]+['#/present/%d'%i for i in (2,5,14,20,26)]+['#/worksheets/'+x for x in ['model','goals','thoughts','distortion','core','ba','exposure','mindful','anger','gains']]+['#/practice','#/practice/teach','#/practice/quiz','#/practice/quiz/review','#/practice/cases','#/practice/sort','#/practice/sort/all','#/practice/compare','#/practice/teach/5','#/practice/teach/14','#/practice/quiz/5','#/practice/quiz/23','#/practice/sort/16','#/practice/sort/20','#/practice/sort/27','#/tools','#/tools/breathe','#/tools/timer','#/tools/sleep','#/tools/planner','#/glossary','#/glossary/observer','#/practice/cards','#/practice/cards/review','#/practice/cards/think','#/practice/cards/s2','#/tools/breathe/full','#/tools/timer/full','#/tools/breathe/full/22']+['#/practice/cases/'+x for x in CASES]
             for view in (['patient','therapist'] if name=='phone' else ['therapist']):
                 for cl in (['both','tl','en'] if name=='phone' else ['both']):
                     await pg.evaluate("([v,c])=>{localStorage.setItem('csg:v1:pview',JSON.stringify(v));localStorage.setItem('csg:v1:clang',JSON.stringify(c))}",[view,cl])
@@ -216,6 +216,43 @@ async def main():
                 await pg.locator('[data-act="c-next"]').click(); await pg.wait_for_timeout(25); n+=1
             print(name,'worry set cards:',n,'|',await pg.locator('.endcard__n').inner_text())
             o=await pg.evaluate("document.documentElement.scrollWidth-window.innerWidth"); print(name,'overflow after 1.3.0:',o)
+            # ----- 1.4.0: full-screen tools, 108 quiz questions, meaning-first cards, guide section list -----
+            print(name,'quiz total',await pg.evaluate("window.CBT_QUIZ.length"),'| per page min',await pg.evaluate("Math.min(...Array.from({length:27},(_,i)=>window.CBT_QUIZ.filter(q=>q.p===i+1).length))"),'| ids unique',await pg.evaluate("new Set(window.CBT_QUIZ.map(q=>q.id)).size"))
+            await pg.goto(B+'#/practice/quiz/5'); await pg.wait_for_timeout(80); print(name,'quiz5 head:',(await pg.locator('.q-card__k').inner_text())[:30])
+            await pg.goto(B+'#/present/22'); await pg.wait_for_timeout(80)
+            print(name,'present22 tool link:',await pg.locator('.present__bar a[href^="#/tools/"]').first.get_attribute('href'))
+            await pg.goto(B+'#/tools/breathe/full/22'); await pg.wait_for_timeout(120)
+            print(name,'full pacer: presenting',await pg.evaluate("document.body.classList.contains('presenting')"),'| topbar',await pg.evaluate("getComputedStyle(document.querySelector('.topbar')).display"),'| exit',await pg.locator('.present__bar a').first.get_attribute('href'))
+            await pg.locator('#br-btn').click(); await pg.wait_for_timeout(600); print(name,'full pacer running:',(await pg.locator('#br-btn').inner_text()))
+            await shot('breathe-full')
+            await pg.goto(B+'#/tools/timer/full'); await pg.wait_for_timeout(120)
+            await pg.evaluate("window.__off=0;const n=Date.now;Date.now=()=>n()+window.__off")
+            await pg.locator('#md-btn').click(); await pg.evaluate("window.__off=181000"); await pg.wait_for_timeout(500)
+            print(name,'full timer end:',(await pg.locator('#md-clock').inner_text()),'| exit',await pg.locator('.present__bar a').first.get_attribute('href'))
+            await shot('timer-full')
+            await pg.goto(B+'#/tools/timer'); await pg.wait_for_timeout(120); print(name,'timer page shell back:',await pg.evaluate("getComputedStyle(document.querySelector('.topbar')).display"),'| full button',await pg.locator('a[href="#/tools/timer/full"]').count())
+            bad=[]
+            for r in ['#/tools/sleep/full','#/tools/breathe/x']:
+                await pg.goto(B+r); await pg.wait_for_timeout(60); bad.append((await pg.locator('main').inner_text())[:14])
+            print(name,'bad routes:',bad)
+            await pg.goto(B+'#/practice/cards/think'); await pg.wait_for_timeout(80)
+            await pg.locator('input[name="fcdir"][value="d"]').check(force=True); await pg.wait_for_timeout(120)
+            front=await pg.locator('.fc__t').inner_text()
+            await pg.locator('[data-act="f-flip"]').click(); await pg.wait_for_timeout(80)
+            ans=await pg.locator('.fc__ans').inner_text()
+            print(name,'meaning first: stored',await pg.evaluate("localStorage.getItem('csg:v1:fcDir')"),'| front has …',('\u2026' in front),'| answer',ans.split('\n')[0])
+            await shot('card-meaning')
+            await pg.locator('input[name="fcdir"][value="t"]').check(force=True); await pg.wait_for_timeout(80); print(name,'term first restored:',await pg.evaluate("localStorage.getItem('csg:v1:fcDir')"))
+            await pg.goto(B+'#/guide'); await pg.wait_for_timeout(200)
+            print(name,'guide: sections',await pg.locator('.readcol .sec').count(),'| side',await pg.locator('.jumpnav--side').is_visible(),'| bar',await pg.locator('.jump').is_visible())
+            if await pg.locator('.jump').is_visible():
+                await pg.locator('.jump summary').click(); await pg.locator('.jump a[data-jump="sec-tl"]').click()
+            else:
+                await pg.locator('.jumpnav--side a[data-jump="sec-tl"]').click()
+            await pg.wait_for_timeout(1800)
+            print(name,'guide jump: heading top',round(await pg.evaluate("document.getElementById('sec-tl').getBoundingClientRect().top")),'| current',await pg.locator('.jumpnav a.is-current').first.get_attribute('data-sec'))
+            o=await pg.evaluate("document.documentElement.scrollWidth-window.innerWidth"); print(name,'overflow after 1.4.0:',o)
+            await pg.evaluate("localStorage.removeItem('csg:v1:fcDir')")
             await pg.evaluate("['fc','pr'].forEach(k=>localStorage.removeItem('csg:v1:'+k))")
             if name=='phone':
                 # worksheet save + sort + reveal
