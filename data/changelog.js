@@ -3,6 +3,17 @@
    Add an entry for every release, then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.4.0',
+    date: '2026-12-19',
+    title: 'Full-screen pacer and timer, more quiz questions, meaning-first cards',
+    items: [
+      { type: 'feature', text: 'Full screen for the breathing pacer and the meditation timer: a large, quiet view without the menus, for showing a patient. From Present mode the tool opens this way and Exit goes back to the page.', href: '#/tools/breathe/full' },
+      { type: 'content', text: 'A fourth review question for every page: 108 questions in all. Your spaced-review progress on the first 81 is kept.', href: '#/practice/quiz' },
+      { type: 'feature', text: 'Flashcards can now show the meaning first: the term’s own words are hidden, you name the term, then turn the card. Choose Term first or Meaning first above the cards.', href: '#/practice/cards' },
+      { type: 'feature', text: 'How to use now has the section list: Jump to a section on phones, a list beside the text on wide screens.', href: '#/guide' }
+    ]
+  },
+  {
     version: '1.3.0',
     date: '2026-12-18',
     title: 'Glossary, flashcards and a section list',

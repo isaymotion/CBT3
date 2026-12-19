@@ -13,7 +13,7 @@ Teach CBT skills page by page, with patients or on your own. It runs entirely in
 - **Ten worksheets** (`#/worksheets`): CBT model, goals, examining a thought, spot the pattern, leaves and roots, behavioral activation plan, exposure ladder (with sorting), mindful activities, anger map, plan for maintaining gains. Print or save as PDF. Entries stay on the device; no patient identifiers should be typed.
 - **Practice** (`#/practice`, added in 1.1.0):
   - **Teach-back** for every page: explain the patient side aloud, show the talking points, rate yourself.
-  - **Review quiz**: three questions per page (81 in all) with spaced review (SM-2), so missed questions return sooner.
+  - **Review quiz**: four questions per page (108 in all) with spaced review (SM-2), so missed questions return sooner.
   - **Practice cases**: name the thinking pattern (10 types), fill the thoughts-feelings-actions triangle, check the four exposure principles, order an exposure ladder, and spot ladder items that are not safe.
   - **Think, Act, Be sorter** for pages 16 to 27 and **Compare conditions**, which sets the tools for each problem side by side.
 - **Worked examples on all 27 pages** (Therapist view), in English and Tagalog.
@@ -30,6 +30,9 @@ Teach CBT skills page by page, with patients or on your own. It runs entirely in
 - **Tap-to-define** (1.3.0): on a page, a word with a dotted underline is a glossary term taught on another page; tapping it opens the meaning in a small panel. Present mode stays plain.
 - **Flashcards** (`#/practice/cards`, 1.3.0): one card per glossary term with spaced review (SM-2), by section or as a mixed review.
 - **Section list** (1.3.0) in Therapist view: a `Jump to a section` drop-down on phones and upright tablets, a list beside the text on wide landscape screens, with the choice under Aa.
+- **Full-screen pacer and timer** (1.4.0): `#/tools/breathe/full` and `#/tools/timer/full` show the tool in the Present mode look; Present mode opens them this way (`/full/<page>`), and Exit returns to that page.
+- **Meaning-first flashcards** (1.4.0): Term first or Meaning first (store key `fcDir`); the front shows the definition with the term's own words hidden as "…".
+- **Section list on How to use** (1.4.0).
 - **Six more practice sets** (1.3.0) that apply the skills to a condition: worry, procrastination, OCD, PTSD, anger and insomnia (18 sets in all).
 
 ## Files to upload

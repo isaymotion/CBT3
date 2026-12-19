@@ -830,8 +830,8 @@
         '</div></fieldset>' + langSeg() +
         '<a class="btn" href="#/present/' + p.n + '">' + icon('screen', 'btn__ico') + esc(t('pg.present')) + '</a>' +
       '</div>' +
-      (nav ? '<div class="jump no-print"><details><summary><span class="jump__l">' + esc(t('sn.jump')) + '</span><span class="jump__cur" data-jump-cur></span></summary>' + jumpNav(p, secs, t('sn.jump')) + '</details></div>' : '') +
-      '<div class="' + (nav ? 'readgrid' : 'readplain') + '">' + (nav ? jumpNav(p, secs, t('sn.list'), 'jumpnav--side no-print') : '') + '<div class="readcol">' +
+      (nav ? jumpBar('#/pages/' + p.n, secs) : '') +
+      '<div class="' + (nav ? 'readgrid' : 'readplain') + '">' + (nav ? jumpNav('#/pages/' + p.n, secs, t('sn.list'), 'jumpnav--side no-print') : '') + '<div class="readcol">' +
       '<article class="pg__body">' + body + '</article>' +
       '<section class="sec sec--more" id="sec-more">' + sheetLinks(p) + toolLinks(p) + practiceLinks(p) + '</section>' +
       (clang() !== 'en' ? '<p class="draft">' + esc(t('pg.draft')) + '</p>' : '') +
@@ -841,10 +841,13 @@
   }
   /* Section list (1.3.0, shared pattern of the study apps): a list beside the text on wide landscape screens,
      a "Jump to a section" drop-down everywhere else; Aa > Section list chooses between them. */
-  function jumpNav(p, secs, label, cls) {
+  function jumpNav(href, secs, label, cls) {
     return '<nav class="jumpnav' + (cls ? ' ' + cls : '') + '" aria-label="' + esc(label) + '"><ol>' + secs.map(function (x, i) {
-      return '<li><a href="#/pages/' + p.n + '" data-jump="sec-' + x.id + '" data-sec="' + x.id + '"><span class="jumpnav__n">' + (i + 1) + '</span><span class="jumpnav__t">' + esc(x.h) + '</span></a></li>';
+      return '<li><a href="' + href + '" data-jump="sec-' + x.id + '" data-sec="' + x.id + '"><span class="jumpnav__n">' + (i + 1) + '</span><span class="jumpnav__t">' + esc(x.h) + '</span></a></li>';
     }).join('') + '</ol></nav>';
+  }
+  function jumpBar(href, secs) {
+    return '<div class="jump no-print"><details><summary><span class="jump__l">' + esc(t('sn.jump')) + '</span><span class="jump__cur" data-jump-cur></span></summary>' + jumpNav(href, secs, t('sn.jump')) + '</details></div>';
   }
   var spy = null;
   function stopSpy() { if (spy) { spy.disconnect(); spy = null; } }
@@ -970,7 +973,7 @@
     return '<div class="present"><div class="present__bar no-print">' +
         '<a class="btn" href="#/pages/' + p.n + '">' + icon('close', 'btn__ico') + esc(t('pg.exit')) + '</a>' + langSeg() +
         '<button type="button" class="btn" data-act="toggle-all">' + esc(t('pg.showAll')) + '</button>' +
-        toolsFor(p.n).map(function (id) { return '<a class="btn" href="#/tools/' + id + '">' + icon(TOOLS[id].icon, 'btn__ico') + esc(one(TOOLS[id].title)) + '</a>'; }).join('') +
+        toolsFor(p.n).map(function (id) { return '<a class="btn" href="#/tools/' + id + (id === 'breathe' || id === 'timer' ? '/full/' + p.n : '') + '">' + icon(TOOLS[id].icon, 'btn__ico') + esc(one(TOOLS[id].title)) + '</a>'; }).join('') +
       '</div>' +
       '<article class="present__body pg__body"><h1>' + bi(p.title, true) + '</h1><p class="pg__lead">' + bi(p.lead, true) + '</p>' +
         p.blocks.map(function (b) { return renderBlock(b, false, true); }).join('') + '</article>' +
@@ -1044,12 +1047,21 @@
 
   /* ----- How to use ----- */
   VIEWS.guide = function () {
-    function sec(k, n) { var out = '<h2>' + esc(t('guide.' + k + '.h')) + '</h2><ul class="prose guide__ul">'; for (var i = 1; i <= n; i++) out += '<li>' + rich(t('guide.' + k + '.' + i)) + '</li>'; return out + '</ul>'; }
-    return '<div class="wrap page"><header class="page__head"><h1>' + esc(t('nav.guide')) + '</h1><p>' + esc(t('guide.intro')) + '</p></header>' +
-      sec('session', 5) + sec('tools', 5) + sec('study', 6) + sec('practice', 6) + sec('tl', 3) +
-      '<div class="callout callout--caution"><p class="callout__title">' + esc(t('guide.safe.h')) + '</p>' + esc(t('guide.safe.1')) + '</div>' +
-      '<div class="callout"><p class="callout__title">' + esc(t('guide.src.h')) + '</p>' + esc(t('guide.src.1')) + '</div></div>';
+    /* 1.4.0: the guide is cut into sections and gets the same section list as a page in Therapist view. */
+    function list(k, n) { var out = '<ul class="prose guide__ul">'; for (var i = 1; i <= n; i++) out += '<li>' + rich(t('guide.' + k + '.' + i)) + '</li>'; return out + '</ul>'; }
+    var secs = [['session', 5], ['tools', 5], ['study', 6], ['practice', 6], ['tl', 3]].map(function (x) {
+      return { id: x[0], h: t('guide.' + x[0] + '.h'), html: '<h2>' + esc(t('guide.' + x[0] + '.h')) + '</h2>' + list(x[0], x[1]) };
+    }).concat([
+      { id: 'safe', h: t('guide.safe.h'), html: '<div class="callout callout--caution"><p class="callout__title">' + esc(t('guide.safe.h')) + '</p>' + esc(t('guide.safe.1')) + '</div>' },
+      { id: 'src', h: t('guide.src.h'), html: '<div class="callout"><p class="callout__title">' + esc(t('guide.src.h')) + '</p>' + esc(t('guide.src.1')) + '</div>' }
+    ]);
+    return '<div class="wrap page guide"><header class="page__head"><h1>' + esc(t('nav.guide')) + '</h1><p>' + esc(t('guide.intro')) + '</p></header>' +
+      jumpBar('#/guide', secs) +
+      '<div class="readgrid">' + jumpNav('#/guide', secs, t('sn.list'), 'jumpnav--side no-print') + '<div class="readcol">' +
+      secs.map(function (x) { return '<section class="sec" id="sec-' + x.id + '">' + x.html + '</section>'; }).join('') +
+      '</div></div></div>';
   };
+  AFTER.guide = function () { startSpy(); };
 
   window.RESUME = function () {
     var p = pageByN(store.get('last', 0));
@@ -1102,6 +1114,7 @@
   main.addEventListener('change', function (e) {
     var n = e.target && e.target.name, v = e.target && e.target.value;
     if (n === 'clang') { store.set('clang', v); route({ keepScroll: true }); var a = main.querySelector('input[name="clang"]:checked'); if (a) a.focus(); }
+    else if (n === 'fcdir') { if (v === 'd') store.set('fcDir', 'd'); else store.del('fcDir'); route({ keepScroll: true }); var c = main.querySelector('input[name="fcdir"]:checked'); if (c) c.focus(); }
     else if (n === 'pview') { store.set('pview', v); route({ keepScroll: true }); var b = main.querySelector('input[name="pview"]:checked'); if (b) b.focus(); }
     else if (e.target && e.target.getAttribute && e.target.getAttribute('data-ws')) wsSave(e.target);
   });
@@ -1279,7 +1292,7 @@
   function cardsHome() {
     var due = fcDue().length, fresh = fcNew().length;
     return '<div class="wrap page">' + crumb('#/practice', t('nav.practice')) + '<header class="page__head"><h1>' + esc(t('pr.cards')) + '</h1><p>' + esc(tf('fc.intro', { n: GLOSS.length })) + '</p></header>' +
-      '<div class="pg__bar no-print">' + langSeg() + '<a class="btn" href="#/glossary">' + icon('glossary', 'btn__ico') + esc(t('nav.glossary')) + '</a></div>' +
+      '<div class="pg__bar no-print">' + langSeg() + fcDirSeg() + '<a class="btn" href="#/glossary">' + icon('glossary', 'btn__ico') + esc(t('nav.glossary')) + '</a></div>' +
       '<div class="card qz__start"><p class="qz__meta">' + esc(due || fresh ? tf('pr.quizMeta', { due: due, fresh: fresh }) : t('fc.nothing')) + '</p>' +
         (due || fresh ? '<p><a class="btn btn--solid" href="#/practice/cards/review">' + esc(t('fc.review')) + '</a></p>' : '') + '</div>' +
       '<h2 class="blk__h">' + esc(t('fc.bySec')) + '</h2><ol class="plist plist--ws">' + SECTIONS.map(function (x) {
@@ -1287,6 +1300,27 @@
         return n ? '<li><a class="prow" href="#/practice/cards/' + esc(x.id) + '"><span class="prow__n">' + icon('cards', 'prow__ico') + '</span><span class="prow__t">' + bi(x.h) + '</span>' +
           '<span class="chip chip--keep' + (a === n ? ' chip--on' : '') + '">' + esc(tf('fc.known', { a: a, b: n })) + '</span></a></li>' : '';
       }).join('') + '</ol></div>';
+  }
+  /* Meaning first (1.4.0): the front shows the definition with the term's own words masked, the back shows the term.
+     Masked: the term (without its bracket), the bracket text, its tap-to-define phrases and each longer word of these. */
+  var FC_STOP = ['less', 'thought', 'thoughts', 'practice', 'with', 'from', 'your', 'into', 'hindi', 'lang', 'isip', 'iniisip', 'ibang', 'pakiramdam', 'ginagawa', 'bago', 'matulog', 'pagsasanay', 'plano', 'gawi', 'katawan', 'ating', 'natin', 'para', 'kung'];
+  function fcDir() { return store.get('fcDir', 't') === 'd' ? 'd' : 't'; }
+  function maskDef(g, L) {
+    var t = g.t[L], ph = [t.replace(/\s*\(.*?\)/g, '')], m = /\((.*?)\)/.exec(t), d = g.d[L];
+    if (m) ph.push(m[1]);
+    if (g.k && g.k[L]) ph = ph.concat(g.k[L]);
+    ph.slice().forEach(function (x) {
+      x.split(/[\s\-\/,\u201c\u201d"]+/).forEach(function (w) { w = w.replace(/[^\p{L}]/gu, ''); if (w.length >= 4 && FC_STOP.indexOf(w.toLowerCase()) < 0) ph.push(w); });
+    });
+    ph = ph.filter(function (x) { return x && x.length >= 3; }).sort(function (a, b) { return b.length - a.length; });
+    ph.forEach(function (x) { d = d.replace(new RegExp('(^|[^\\p{L}])' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}])', 'giu'), '$1\u2026'); });
+    return d.replace(/\u2026(\s*\u2026)+/g, '\u2026');
+  }
+  function fcDirSeg() {
+    return '<fieldset class="setting setting--inline"><legend class="sr-only">' + esc(t('fc.dir')) + '</legend><div class="seg seg--sm">' +
+      [['t', t('fc.dirT')], ['d', t('fc.dirD')]].map(function (o) {
+        return '<label><input type="radio" name="fcdir" value="' + o[0] + '"' + (fcDir() === o[0] ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>';
+      }).join('') + '</div></fieldset>';
   }
   function cardsRun(arg) {
     var review = arg === 'review', sec = review ? null : secById(arg);
@@ -1296,23 +1330,23 @@
       return { kind: 'fc', deck: list.map(function (g) { return { g: g }; }), i: 0, flipped: false, right: 0, total: list.length };
     });
     var head = '<div class="wrap page qz">' + crumb('#/practice/cards', t('pr.cards')) +
-      '<header class="page__head"><h1>' + (review ? esc(t('fc.review')) : esc(t('pr.cards')) + ': ' + bi(sec.h)) + '</h1></header><div class="pg__bar no-print">' + langSeg() + '</div>';
+      '<header class="page__head"><h1>' + (review ? esc(t('fc.review')) : esc(t('pr.cards')) + ': ' + bi(sec.h)) + '</h1></header><div class="pg__bar no-print">' + langSeg() + fcDirSeg() + '</div>';
     if (!s.deck.length) return head + '<div class="empty"><p>' + esc(t('fc.nothing')) + '</p><p><a class="btn btn--solid" href="#/practice/cards">' + esc(t('pr.cards')) + '</a></p></div></div>';
     if (s.i >= s.deck.length) {
       return head + '<div class="card endcard" id="fb" tabindex="-1"><p class="endcard__k">' + esc(t('pr.done')) + '</p><p class="endcard__n">' + esc(tf('fc.score', { a: s.right, b: s.total })) + '</p>' +
         '<p class="pg__ws"><button type="button" class="btn btn--solid" data-act="p-restart">' + esc(t('pr.again')) + '</button> <a class="btn" href="#/practice/cards">' + esc(t('pr.cards')) + '</a></p></div></div>';
     }
-    var g = s.deck[s.i].g, home = pageByN(g.pages[0]), gs = secById(g.sec);
+    var g = s.deck[s.i].g, home = pageByN(g.pages[0]), gs = secById(g.sec), rev = fcDir() === 'd';
     return head + progress(s.i, s.deck.length) +
       '<div class="card q-card fc' + (g.m ? ' fc--' + g.m : '') + '"><p class="q-card__k">' + esc(tf('pr.cardOf', { n: s.i + 1, total: s.deck.length })) + (gs ? ' · ' + esc(one(gs.h)) : '') + '</p>' +
-      '<h2 class="q-card__q fc__t">' + bi(g.t) + '</h2>' +
+      (rev ? '<p class="q-card__q fc__t fc__t--d">' + bi([maskDef(g, 0), maskDef(g, 1)]) + '</p>' : '<h2 class="q-card__q fc__t">' + bi(g.t) + '</h2>') +
       (s.flipped
-        ? '<div class="fb" id="fb" tabindex="-1"><p class="fb__why fc__d">' + bi(g.d) + '</p>' +
+        ? '<div class="fb" id="fb" tabindex="-1">' + (rev ? '<h2 class="fc__ans">' + bi(g.t) + '</h2>' : '') + '<p class="fb__why fc__d">' + bi(g.d) + '</p>' +
           (home ? '<p class="fb__how"><a href="#/pages/' + home.n + '">' + esc(tf('ws.page1', { n: home.n })) + ': ' + esc(one(home.title)) + '</a></p>' : '') +
           '<p class="fb__how">' + esc(t('qz.how')) + '</p><div class="rate">' + [1, 2, 3, 4].map(function (k) {
             return '<button type="button" class="btn' + (k === 3 ? ' btn--solid' : '') + '" data-act="f-rate" data-g="' + k + '">' + esc(t('fc.g' + k)) + '</button>';
           }).join('') + '</div></div>'
-        : '<p class="fb__how fc__ask">' + esc(t('fc.think')) + '</p><div class="rate"><button type="button" class="btn btn--solid" data-act="f-flip">' + esc(t('fc.show')) + '</button></div>') +
+        : '<p class="fb__how fc__ask">' + esc(t(rev ? 'fc.thinkD' : 'fc.think')) + '</p><div class="rate"><button type="button" class="btn btn--solid" data-act="f-flip">' + esc(t(rev ? 'fc.showD' : 'fc.show')) + '</button></div>') +
       '</div>' + draftNote() + '</div>';
   }
 
@@ -1606,15 +1640,23 @@
   }
 
   /* ----- Breathing pacer: in for 4, out for 6 (one breath = 10 seconds) ----- */
-  function breatheView() {
+  /* Full screen (1.4.0): #/tools/breathe/full and #/tools/timer/full use the Present mode look (no shell), for showing a
+     patient. An optional page number after "full" makes Exit return to that Present mode page. */
+  function fullBar(id, from) {
+    var back = from && pageByN(from) ? '#/present/' + from : '#/tools/' + id;
+    return '<div class="present__bar no-print"><a class="btn" href="' + back + '">' + icon('close', 'btn__ico') + esc(t('pg.exit')) + '</a>' + langSeg() + '</div>';
+  }
+  function fullBtn(id) { return '<a class="btn" href="#/tools/' + id + '/full">' + icon('screen', 'btn__ico') + esc(t('to.full')) + '</a>'; }
+  function breatheView(full, from) {
     var T = TOOLS.breathe, mins = pickNum('brmin', [1, 3, 5], 3);
-    return '<div class="wrap page tool tool--breathe">' + toolHead('breathe') +
-      '<div class="pg__bar no-print">' + langSeg() + '</div>' +
-      '<div class="pacer"><div class="pacer__ring" aria-hidden="true"><div class="pacer__dot" id="pacer-dot"></div></div>' +
+    var core = '<div class="pacer"><div class="pacer__ring" aria-hidden="true"><div class="pacer__dot" id="pacer-dot"></div></div>' +
         '<p class="pacer__phase" id="pacer-phase" role="status" aria-live="polite">' + bi(T.ready) + '</p><p class="pacer__n" id="pacer-n" aria-hidden="true">&nbsp;</p></div>' +
       '<div class="tool__ctl tool__ctl--mid no-print"><p><button type="button" class="btn btn--solid" data-act="br-toggle" id="br-btn">' + esc(t('to.start')) + '</button></p>' +
         segGroup('brmin', t('to.length'), minOpts([1, 3, 5]), String(mins)) + '</div>' +
-      '<p class="tool__meta no-print" id="pacer-meta">&nbsp;</p>' +
+      '<p class="tool__meta no-print" id="pacer-meta">&nbsp;</p>';
+    if (full) return '<div class="present toolfull tool tool--breathe">' + fullBar('breathe', from) + '<h1 class="toolfull__h">' + bi(T.title) + '</h1>' + core + '</div>';
+    return '<div class="wrap page tool tool--breathe">' + toolHead('breathe') +
+      '<div class="pg__bar no-print">' + langSeg() + fullBtn('breathe') + '</div>' + core +
       '<section><h2 class="blk__h">' + esc(t('to.how')) + '</h2><ol class="tool__how">' + T.how.map(function (x) { return '<li>' + bi(x) + '</li>'; }).join('') + '</ol></section>' +
       toolFoot('breathe') + '</div>';
   }
@@ -1651,18 +1693,19 @@
   /* ----- Meditation timer ----- */
   function medLog() { var m = mapOf('med'); return { n: parseInt(m.n, 10) || 0, m: parseInt(m.m, 10) || 0 }; }
   function medLogText() { var g = medLog(); return g.n ? tf('to.medLog', g) : '\u00a0'; }
-  function timerView() {
+  function timerView(full, from) {
     var T = TOOLS.timer, mins = pickNum('mdmin', [3, 5, 10, 15], 3);
     MD = null;
-    return '<div class="wrap page tool tool--timer">' + toolHead('timer') +
-      '<div class="pg__bar no-print">' + langSeg() + '</div>' +
-      '<div class="clock" id="md-clock" role="timer">' + mmss(mins * 60000) + '</div>' +
+    var core = '<div class="clock" id="md-clock" role="timer">' + mmss(mins * 60000) + '</div>' +
       '<p class="pacer__phase" id="md-status" role="status" aria-live="polite">&nbsp;</p>' +
-      '<div class="tool__ctl no-print">' + segGroup('mdmin', t('to.length'), minOpts([3, 5, 10, 15]), String(mins)) +
+      '<div class="tool__ctl' + (full ? ' tool__ctl--mid' : '') + ' no-print">' + segGroup('mdmin', t('to.length'), minOpts([3, 5, 10, 15]), String(mins)) +
         '<p><button type="button" class="btn btn--solid" data-act="md-toggle" id="md-btn">' + esc(t('to.start')) + '</button>' +
         '<button type="button" class="btn" data-act="md-reset">' + esc(t('to.reset')) + '</button></p>' +
         '<label class="tool__check"><input type="checkbox" name="bell"' + (store.get('bell', true) === false ? '' : ' checked') + '><span>' + esc(t('to.bell')) + '</span></label></div>' +
-      '<p class="tool__meta no-print" id="md-log">' + esc(medLogText()) + '</p>' +
+      '<p class="tool__meta no-print" id="md-log">' + esc(medLogText()) + '</p>';
+    if (full) return '<div class="present toolfull tool tool--timer">' + fullBar('timer', from) + '<h1 class="toolfull__h">' + bi(T.title) + '</h1>' + core + '</div>';
+    return '<div class="wrap page tool tool--timer">' + toolHead('timer') +
+      '<div class="pg__bar no-print">' + langSeg() + fullBtn('timer') + '</div>' + core +
       '<section><h2 class="blk__h">' + bi(T.cycleH) + '</h2><ol class="tool__how">' + T.cycle.map(function (x) { return '<li>' + bi(x) + '</li>'; }).join('') + '</ol>' +
       '<p class="pg__src">' + esc(t('pg.loop')) + '</p></section>' +
       toolFoot('timer') + '</div>';
@@ -1814,8 +1857,11 @@
 
   VIEWS.tools = function (id) {
     if (id == null) return toolsHub();
-    if (id === 'breathe') return breatheView();
-    if (id === 'timer') return timerView();
+    var full = arguments[1] === 'full', from = parseInt(arguments[2], 10) || 0;
+    if (arguments[1] != null && !full) return missingView();
+    if (id === 'breathe') return breatheView(full, from);
+    if (id === 'timer') return timerView(full, from);
+    if (full) return missingView();
     if (id === 'sleep') return sleepView();
     if (id === 'planner') return plannerView();
     return missingView();
@@ -1872,7 +1918,7 @@
     return key;
   }
   function setView(key, html, title) {
-    document.body.classList.toggle('presenting', key === 'present');
+    document.body.classList.toggle('presenting', key === 'present' || (key === 'tools' && parts()[2] === 'full'));
     stopRun(); MD = null;   // a redraw ends any running pacer or timer
     stopSpy(); glClose(false);
     main.innerHTML = html;
