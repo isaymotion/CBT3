@@ -3,7 +3,7 @@ window.APP_META = {
   name: 'CBT Session Guide',
   short: 'CBT Guide',
   tagline: 'Think, Act, Be in English and Tagalog',
-  version: '1.5.0',
+  version: '1.5.1',
   repo: 'cbt3',
   attribution: 'App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gmail.com'
 };
