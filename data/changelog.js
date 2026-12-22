@@ -3,6 +3,18 @@
    Add an entry for every release, then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.5.0',
+    date: '2026-12-22',
+    title: 'Take-home pages, examples in Present mode, content checked against the chart',
+    items: [
+      { type: 'feature', text: 'A take-home page for each of the 27 pages: a one-page summary in English or Tagalog with one small practice and space for notes. Open a page and choose Take-home page.', href: '#/pages/4/takehome' },
+      { type: 'feature', text: 'Worked examples can be shown to a patient: in Present mode choose Example, then tap each line to open it.', href: '#/present/4/example' },
+      { type: 'correction', text: 'Scripts, examples, quiz and glossary were checked against The CBT Flip Chart. Main corrections: breaking tasks down answers both procrastination fears; giving yourself enough time in anger means not being rushed; the activity log rates enjoyment and importance for about a week; in panic, slow breathing helps you stay, it does not prevent the attack.' },
+      { type: 'content', text: 'Some wording and examples that sat too close to the chart were rewritten, including the guided practice on page 14.', href: '#/pages/14' },
+      { type: 'update', text: 'The screen stays awake in Present mode, and the meditation timer keeps it awake after you switch apps and return. Meaning-first cards no longer give the term away.' }
+    ]
+  },
+  {
     version: '1.4.0',
     date: '2026-12-19',
     title: 'Full-screen pacer and timer, more quiz questions, meaning-first cards',

@@ -753,7 +753,8 @@
     var B = g ? biG : bi;
     if (!p.ex) return '';
     return '<section class="ex"><h2 class="blk__h">' + esc(t('pg.example')) + '</h2><p class="ex__h">' + bi(p.ex.h, tlFirst) + '</p><dl class="ex__rows">' +
-      p.ex.rows.map(function (r) { return '<div><dt>' + bi(r[0], tlFirst) + '</dt><dd>' + B(r[1], tlFirst) + '</dd></div>'; }).join('') + '</dl></section>';
+      p.ex.rows.map(function (r) { return '<div><dt>' + bi(r[0], tlFirst) + '</dt><dd>' + B(r[1], tlFirst) + '</dd></div>'; }).join('') + '</dl>' +
+      (g ? '<p class="pg__ws no-print"><a class="btn" href="#/present/' + p.n + '/example">' + icon('screen', 'btn__ico') + esc(t('pg.exPresent')) + '</a></p>' : '') + '</section>';
   }
   function scriptHTML(p, g) {
     return p.script ? '<section class="ex"><h2 class="blk__h">' + bi(p.script.h) + '</h2><p class="script">' + (g ? biG : bi)(p.script.x) + '</p><p class="script__note">' + esc(t('pg.scriptNote')) + '</p></section>' : '';
@@ -775,8 +776,8 @@
   }
 
   /* ----- Pages: list, then one page ----- */
-  VIEWS.pages = function (n) {
-    if (n != null) return pageView(n);
+  VIEWS.pages = function (n, sub) {
+    if (n != null) return sub === 'takehome' ? takehomeView(n) : pageView(n);
     var seen = seenList();
     return '<div class="wrap page"><header class="page__head"><h1>' + esc(t('nav.pages')) + '</h1><p>' + esc(tf('pages.intro', { total: PAGES.length })) + '</p></header>' +
       '<div class="pg__bar no-print">' + langSeg() + '</div>' +
@@ -791,12 +792,13 @@
         }).join('') + '</ol></section>';
       }).join('') + '</div>';
   };
-  function pageNav(p, base) {
+  function pageNav(p, base, tail) {
+    tail = tail || '';
     var prev = pageByN(p.n - 1), next = pageByN(p.n + 1);
     return '<nav class="pgnav no-print" aria-label="' + esc(t('pg.navLabel')) + '">' +
-      (prev ? '<a class="btn" href="' + base + prev.n + '">' + icon('back', 'btn__ico') + '<span>' + esc(t('pg.prev')) + '</span></a>' : '<span></span>') +
+      (prev ? '<a class="btn" href="' + base + prev.n + tail + '">' + icon('back', 'btn__ico') + '<span>' + esc(t('pg.prev')) + '</span></a>' : '<span></span>') +
       '<span class="pgnav__n">' + esc(tf('pg.of', { n: p.n, total: PAGES.length })) + '</span>' +
-      (next ? '<a class="btn" href="' + base + next.n + '"><span>' + esc(t('pg.next')) + '</span>' + icon('chevron', 'btn__ico') + '</a>' : '<span></span>') + '</nav>';
+      (next ? '<a class="btn" href="' + base + next.n + tail + '"><span>' + esc(t('pg.next')) + '</span>' + icon('chevron', 'btn__ico') + '</a>' : '<span></span>') + '</nav>';
   }
   function pageView(n) {
     var p = pageByN(n);
@@ -829,6 +831,7 @@
           [['patient', t('pg.patient')], ['therapist', t('pg.therapist')]].map(function (o) { return '<label><input type="radio" name="pview" value="' + o[0] + '"' + (view === o[0] ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>'; }).join('') +
         '</div></fieldset>' + langSeg() +
         '<a class="btn" href="#/present/' + p.n + '">' + icon('screen', 'btn__ico') + esc(t('pg.present')) + '</a>' +
+        '<a class="btn" href="#/pages/' + p.n + '/takehome">' + icon('print', 'btn__ico') + esc(t('pg.takehome')) + '</a>' +
       '</div>' +
       (nav ? jumpBar('#/pages/' + p.n, secs) : '') +
       '<div class="' + (nav ? 'readgrid' : 'readplain') + '">' + (nav ? jumpNav('#/pages/' + p.n, secs, t('sn.list'), 'jumpnav--side no-print') : '') + '<div class="readcol">' +
@@ -966,19 +969,61 @@
   TITLES.pages = '';
 
   /* ----- Present mode: the patient view alone, large, Tagalog first when both languages are on ----- */
-  VIEWS.present = function (n) {
+  VIEWS.present = function (n, sub) {
     var p = pageByN(n == null ? store.get('last', 1) : n);
-    if (!p) return missingView();
+    if (!p || (sub != null && (sub !== 'example' || !p.ex))) return missingView();
     markSeen(p.n); store.set('last', p.n);
+    var ex = sub === 'example';
     return '<div class="present"><div class="present__bar no-print">' +
         '<a class="btn" href="#/pages/' + p.n + '">' + icon('close', 'btn__ico') + esc(t('pg.exit')) + '</a>' + langSeg() +
         '<button type="button" class="btn" data-act="toggle-all">' + esc(t('pg.showAll')) + '</button>' +
+        (p.ex ? '<a class="btn" href="#/present/' + p.n + (ex ? '' : '/example') + '">' + icon(ex ? 'back' : 'book', 'btn__ico') + esc(t(ex ? 'pg.exBack' : 'pg.exOpen')) + '</a>' : '') +
         toolsFor(p.n).map(function (id) { return '<a class="btn" href="#/tools/' + id + (id === 'breathe' || id === 'timer' ? '/full/' + p.n : '') + '">' + icon(TOOLS[id].icon, 'btn__ico') + esc(one(TOOLS[id].title)) + '</a>'; }).join('') +
       '</div>' +
-      '<article class="present__body pg__body"><h1>' + bi(p.title, true) + '</h1><p class="pg__lead">' + bi(p.lead, true) + '</p>' +
-        p.blocks.map(function (b) { return renderBlock(b, false, true); }).join('') + '</article>' +
-      pageNav(p, '#/present/') + '</div>';
+      '<article class="present__body pg__body">' + (ex ? exampleCards(p) :
+        '<h1>' + bi(p.title, true) + '</h1><p class="pg__lead">' + bi(p.lead, true) + '</p>' +
+        p.blocks.map(function (b) { return renderBlock(b, false, true); }).join('')) + '</article>' +
+      pageNav(p, '#/present/', ex ? '/example' : '') + '</div>';
   };
+  /* A worked example for the patient (1.5.0): each line is a card that opens on a tap. Lines written for the therapist stay out. */
+  function patientRows(p) { return p.ex.rows.filter(function (r) { return !/^Note for the therapist/.test(r[0][0]); }); }
+  function exampleCards(p) {
+    return '<p class="pg__eyebrow">' + bi(p.title, true) + '</p><h1 class="present__ex">' + bi(p.ex.h, true) + '</h1><p class="pg__hint no-print">' + esc(t('pg.exHint')) + '</p>' +
+      renderBlock({ t: 'items', items: patientRows(p).map(function (r) { return { h: r[0], d: r[1] }; }) }, false, true);
+  }
+  AFTER.present = function () { if (main.querySelector('.present')) wakeOn(); };   // the screen stays awake while a page is shown to a patient
+
+  /* ----- Take-home page (1.5.0): #/pages/<n>/takehome, one printed page per flip chart page, in one language.
+     Built from the page's patient side plus one small practice from data/takehome.js. Store key hlang (en | tl). ----- */
+  function hlang() { var v = store.get('hlang', ''); return v === 'en' || v === 'tl' ? v : (clang() === 'en' ? 'en' : 'tl'); }
+  function takehomeView(n) {
+    var p = pageByN(n), tryIt = p && (window.CBT_TAKEHOME || {})[p.n];
+    if (!p || !tryIt) return missingView();
+    var L = hlang() === 'tl' ? 1 : 0, lang = L ? 'fil' : 'en', dict = (window.STRINGS || {})[L ? 'tl' : 'en'] || {};
+    function x(pair) { return esc(pair[L]); }
+    function s(k) { return esc(dict[k] || t(k)); }
+    function row(it) { return '<li' + (it.m ? ' class="th--' + it.m + '"' : '') + '><b>' + x(it.h) + '</b>' + (it.d ? '<span>' + x(it.d) + '</span>' : '') + '</li>'; }
+    var body = p.blocks.map(function (b) {
+      var h = b.h ? '<h2>' + x(b.h) + '</h2>' : '';
+      if (b.t === 'items') return h + '<ul class="th__list">' + b.items.map(row).join('') + '</ul>';
+      if (b.t === 'flow') return h + '<ol class="th__list">' + b.steps.map(function (y) { return row({ h: [y.h[0].replace(/^\d+\.\s*/, ''), y.h[1].replace(/^\d+\.\s*/, '')], d: y.d }); }).join('') + '</ol>' + (b.loop ? '<p class="th__say">' + s('pg.loop') + '</p>' : '');
+      if (b.t === 'groups') return h + '<ul class="th__list">' + b.groups.map(function (y) { return '<li' + (y.m ? ' class="th--' + y.m + '"' : '') + '>' + (y.h ? '<b>' + x(y.h) + '</b>' : '') + '<span>' + y.items.map(x).join(' · ') + '</span></li>'; }).join('') + '</ul>';
+      if (b.t === 'say') return '<p class="th__say">' + x(b.x) + '</p>';
+      if (b.t === 'tri') return '<p class="th__say">' + b.nodes.map(function (y) { return x(y.h); }).join(' ↔ ') + ' ↔ ' + x(b.nodes[0].h) + '</p>';
+      return '';
+    }).join('');
+    return '<div class="wrap page th">' + crumb('#/pages/' + p.n, tf('ws.page1', { n: p.n }) + ': ' + one(p.title)) +
+      '<div class="pg__bar no-print"><fieldset class="setting setting--inline"><legend class="sr-only">' + esc(t('th.lang')) + '</legend><div class="seg seg--sm">' +
+        [['en', 'English'], ['tl', 'Tagalog']].map(function (o) { return '<label><input type="radio" name="hlang" value="' + o[0] + '"' + (hlang() === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>'; }).join('') + '</div></fieldset>' +
+        '<button type="button" class="btn btn--solid" data-act="ws-print">' + icon('print', 'btn__ico') + esc(t('ws.print')) + '</button></div>' +
+      '<p class="ws__note no-print">' + esc(t('th.hint')) + '</p>' +
+      '<article class="th__sheet" lang="' + lang + '"><p class="th__k">' + s('th.title') + '</p><h1>' + x(p.title) + '</h1><p class="th__lead">' + x(p.lead) + '</p>' + body +
+        '<section class="th__try"><h2>' + s('th.try') + '</h2><p>' + x(tryIt) + '</p></section>' +
+        '<p class="th__line"><span>' + s('th.notes') + '</span></p><p class="th__line"></p>' +
+        '<p class="th__two"><span class="th__line"><span>' + s('th.next') + '</span></span><span class="th__line"><span>' + s('th.clinic') + '</span></span></p>' +
+        '<p class="th__safe">' + s('th.safe') + '</p><p class="th__foot">' + esc(APP_NAME) + ' · ' + esc(dict['pg.of'] ? dict['pg.of'].replace('{n}', p.n).replace('{total}', PAGES.length) : '') + '</p></article>' +
+      (L ? '<p class="draft no-print">' + esc(t('pg.draft')) + '</p>' : '') + '</div>';
+  }
   TITLES.present = '';
 
   /* ----- Worksheets ----- */
@@ -1049,7 +1094,7 @@
   VIEWS.guide = function () {
     /* 1.4.0: the guide is cut into sections and gets the same section list as a page in Therapist view. */
     function list(k, n) { var out = '<ul class="prose guide__ul">'; for (var i = 1; i <= n; i++) out += '<li>' + rich(t('guide.' + k + '.' + i)) + '</li>'; return out + '</ul>'; }
-    var secs = [['session', 5], ['tools', 5], ['study', 6], ['practice', 6], ['tl', 3]].map(function (x) {
+    var secs = [['session', 7], ['tools', 5], ['study', 6], ['practice', 6], ['tl', 3]].map(function (x) {
       return { id: x[0], h: t('guide.' + x[0] + '.h'), html: '<h2>' + esc(t('guide.' + x[0] + '.h')) + '</h2>' + list(x[0], x[1]) };
     }).concat([
       { id: 'safe', h: t('guide.safe.h'), html: '<div class="callout callout--caution"><p class="callout__title">' + esc(t('guide.safe.h')) + '</p>' + esc(t('guide.safe.1')) + '</div>' },
@@ -1078,7 +1123,7 @@
       return out;
     }
     PAGES.forEach(function (p) {
-      SEARCH_INDEX.push({ title: p.n + '. ' + p.title[0] + ' · ' + p.title[1], text: flat([p.lead, p.blocks, p.notes, p.ex, p.script], []).join(' '), href: '#/pages/' + p.n, kind: 'Page' });
+      SEARCH_INDEX.push({ title: p.n + '. ' + p.title[0] + ' · ' + p.title[1], text: flat([p.lead, p.blocks, p.notes, p.ex, p.script, (window.CBT_TAKEHOME || {})[p.n]], []).join(' '), href: '#/pages/' + p.n, kind: 'Page' });
     });
     SHEETS.forEach(function (w) {
       SEARCH_INDEX.push({ title: w.title[0] + ' · ' + w.title[1], text: flat([w.intro, w.fields], []).join(' '), href: '#/worksheets/' + w.id, kind: 'Worksheet' });
@@ -1115,6 +1160,7 @@
     var n = e.target && e.target.name, v = e.target && e.target.value;
     if (n === 'clang') { store.set('clang', v); route({ keepScroll: true }); var a = main.querySelector('input[name="clang"]:checked'); if (a) a.focus(); }
     else if (n === 'fcdir') { if (v === 'd') store.set('fcDir', 'd'); else store.del('fcDir'); route({ keepScroll: true }); var c = main.querySelector('input[name="fcdir"]:checked'); if (c) c.focus(); }
+    else if (n === 'hlang') { store.set('hlang', v); route({ keepScroll: true }); var hb = main.querySelector('input[name="hlang"]:checked'); if (hb) hb.focus(); }
     else if (n === 'pview') { store.set('pview', v); route({ keepScroll: true }); var b = main.querySelector('input[name="pview"]:checked'); if (b) b.focus(); }
     else if (e.target && e.target.getAttribute && e.target.getAttribute('data-ws')) wsSave(e.target);
   });
@@ -1600,8 +1646,16 @@
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function mmss(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + pad2(s % 60); }
   function isoToday() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-  function wakeOn() { try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(function (w) { wake = w; }, function () {}); } catch (e) {} }
-  function wakeOff() { try { if (wake) wake.release(); } catch (e) {} wake = null; }
+  var wakeN = 0;   // each request has a number, so a lock that arrives after the screen has moved on is released at once
+  function wakeOn() {
+    wakeOff();
+    try {
+      if (!navigator.wakeLock || !navigator.wakeLock.request) return;
+      var n = wakeN;
+      navigator.wakeLock.request('screen').then(function (w) { if (n === wakeN) wake = w; else w.release(); }, function () {});
+    } catch (e) {}
+  }
+  function wakeOff() { wakeN++; try { if (wake) wake.release(); } catch (e) {} wake = null; }
   function stopRun() { if (RUN) { clearInterval(RUN.id); RUN = null; } wakeOff(); }
   function bell() {
     if (store.get('bell', true) === false) return;
@@ -1609,7 +1663,7 @@
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       audio = audio || new AC();
-      if (audio.state === 'suspended') audio.resume();
+      if (audio.state !== 'running') audio.resume();   // iPhone reports 'interrupted' after a call or a locked screen
       var o = audio.createOscillator(), g = audio.createGain(), now = audio.currentTime;
       o.type = 'sine'; o.frequency.value = 528;
       g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.25, now + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
@@ -1904,7 +1958,10 @@
     if (name === 'pl-hw') P.hw = x.value; else P.n = x.value.replace(/[^0-9]/g, '').slice(0, 2);
     planSet(P);
   });
-  document.addEventListener('visibilitychange', function () { if (document.hidden && RUN && RUN.kind === 'breathe') { brReset(); } });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && RUN && RUN.kind === 'breathe') { brReset(); }
+    // the browser drops the wake lock when the app goes to the background: ask again on return
+    else if (!document.hidden && (RUN || (parts()[0] === 'present' && main.querySelector('.present')))) wakeOn();
+  });
 
   /* ===== Router ===== */
   function parts() {
@@ -1918,10 +1975,10 @@
     return key;
   }
   function setView(key, html, title) {
-    document.body.classList.toggle('presenting', key === 'present' || (key === 'tools' && parts()[2] === 'full'));
     stopRun(); MD = null;   // a redraw ends any running pacer or timer
     stopSpy(); glClose(false);
     main.innerHTML = html;
+    document.body.classList.toggle('presenting', !!main.querySelector('.present'));   // Present mode and full-screen tools; a wrong address keeps the menus
     document.title = title ? title + ' — ' + APP_NAME : APP_NAME;
     buildNav();
     updateNavBadges();

@@ -63,12 +63,12 @@
   G('cat', 'think', [5, 21, 22], ['Catastrophizing', 'Pagpapalaki ng sakuna'],
     ['Taking a situation to be far worse than it is.', 'Itinuturing na mas malala ang sitwasyon kaysa totoo.']);
   G('should', 'think', [5, 25], ['Shoulding', 'Puro “dapat”'],
-    ['Insisting that things must be the way we want them to be.', 'Iginigiit na dapat mangyari ang gusto natin.'],
+    ['Insisting that life must go the way we want.', 'Iginigiit na dapat mangyari ang gusto natin.'],
     { k: [['shoulding'], ['puro “dapat']] });
   G('fortune', 'think', [5, 22], ['Fortune telling', 'Panghuhula'],
     ['Believing we already know how the future will turn out.', 'Naniniwalang alam na natin ang mangyayari.']);
   G('mind', 'think', [5, 21], ['Mind reading', 'Pagbasa ng isip ng iba'],
-    ['Believing we know what someone else is thinking.', 'Naniniwalang alam natin ang iniisip ng iba.']);
+    ['Being sure of what is in another person’s head.', 'Naniniwalang alam natin ang iniisip ng iba.']);
   G('bw', 'think', [5], ['Black-or-white thinking', 'Puti o itim lang'],
     ['Seeing only two extremes, with nothing in between.', 'Dalawang dulo lang ang nakikita, walang nasa gitna.']);
   G('person', 'think', [5, 21, 25], ['Personalization', 'Pag-ako sa lahat'],
@@ -86,8 +86,8 @@
      'Malalim na paniniwala tungkol sa sarili, sa ibang tao o sa mundo. Dito nanggagaling ang mga negatibong iniisip araw-araw, kaya iisa ang tema nila.'],
     { k: [['core belief', 'core beliefs'], ['ubod na paniniwala']] });
   G('leaves', 'think', [6], ['Leaves and roots', 'Dahon at ugat'],
-    ['A picture for core beliefs: everyday thoughts are the leaves, and the belief they grow from is the root. We find the root by asking what the leaves have in common.',
-     'Larawan para sa ubod na paniniwala: dahon ang mga iniisip araw-araw, at ugat ang paniniwalang pinagmumulan nila. Natutukoy ang ugat sa pagtingin kung ano ang magkakatulad sa mga dahon.'], { k: 0 });
+    ['A picture of a tree for finding a core belief: what shows above the ground is what we think from day to day, and what feeds it from below is the belief itself.',
+     'Larawan ng puno para mahanap ang ubod na paniniwala: ang nakikita sa itaas ay ang mga iniisip araw-araw, at ang nagpapakain dito mula sa ilalim ay ang mismong paniniwala.'], { k: 0 });
 
   /* ----- Act (pages 7 to 10) ----- */
   G('ba', 'act', [7, 8, 18], ['Behavioral activation', 'Behavioral activation'],
@@ -104,30 +104,30 @@
     ['Giving an activity a day and a time. A set time strengthens the commitment.',
      'Pagbibigay ng araw at oras sa isang gawain. Pinatitibay ng takdang oras ang pangako sa sarili.'], { k: 0 });
   G('follow', 'act', [9], ['Follow-through', 'Pagtuloy sa plano'],
-    ['Actually doing what was planned. Six questions help: is it rewarding, rightsized and on my calendar, are my thoughts helping, am I focused, am I accountable?',
-     'Ang totoong paggawa ng naplano. Anim na tanong ang tumutulong: may gantimpala ba, tama ba ang laki, nasa kalendaryo ba, nakatutulong ba ang iniisip ko, nakatutok ba ako, may pinananagutan ba ako?'], { k: 0 });
+    ['Actually doing what was agreed on. Six questions help: is it rewarding, rightsized and on my calendar, are my thoughts helping, is my attention on one thing, does someone else know?',
+     'Ang totoong paggawa ng napagkasunduan. Anim na tanong ang tumutulong: may gantimpala ba, tama ba ang laki, nasa kalendaryo ba, nakatutulong ba ang iniisip ko, nakatutok ba ako, may ibang nakaaalam ba?'], { k: 0 });
   G('accountable', 'act', [9], ['Accountability', 'Pananagutan'],
     ['Telling someone else about a plan, which helps us keep promises to ourselves.',
      'Pagsasabi ng plano sa ibang tao, kaya mas natutupad natin ang pangako sa sarili.'], { k: 0 });
   G('exposure', 'act', [10, 21, 22, 24], ['Exposure', 'Exposure'],
-    ['Facing what we fear, on purpose and step by step, so that excessive fear shrinks. It is deliberate, progressive, sustained and repeated.',
-     'Sadya at unti-unting pagharap sa kinatatakutan para lumiit ang sobrang takot. Ito ay sadya, paunti-unti, pinatatagal at inuulit.'],
+    ['Facing what we fear, on purpose and step by step, so that excessive fear shrinks. Four principles guide it.',
+     'Sadya at unti-unting pagharap sa kinatatakutan para lumiit ang sobrang takot. Apat na prinsipyo ang gumagabay rito.'],
     { k: [['exposure', 'exposures'], ['exposure']] });
   G('deliberate', 'act', [10], ['Deliberate', 'Sadya'],
     ['First exposure principle: the exposure is planned, not left to chance.',
      'Unang prinsipyo ng exposure: pinaplano ang pagharap, hindi hinihintay na magkataon.'], { k: 0 });
   G('progressive', 'act', [10], ['Progressive', 'Paunti-unti'],
-    ['Second exposure principle: begin with easier steps and climb, like the rungs of a ladder.',
-     'Ikalawang prinsipyo ng exposure: magsimula sa mas madali at umakyat, parang mga baitang ng hagdan.'], { k: 0 });
+    ['Second exposure principle: begin with easier steps and climb one at a time.',
+     'Ikalawang prinsipyo ng exposure: magsimula sa mas madali at umakyat nang paisa-isang hakbang.'], { k: 0 });
   G('sustained', 'act', [10], ['Sustained', 'Pinatatagal'],
     ['Third exposure principle: stay long enough for new learning to happen.',
      'Ikatlong prinsipyo ng exposure: manatili nang sapat ang tagal para may bagong matutuhan ang isip.'], { k: 0 });
   G('repeated', 'act', [10], ['Repeated', 'Inuulit'],
-    ['Fourth exposure principle: do it many times. Repetition wears the fear down.',
-     'Ikaapat na prinsipyo ng exposure: gawin nang maraming beses. Napupudpod ng pag-uulit ang takot.'], { k: 0 });
+    ['Fourth exposure principle: do it many times. The fear weakens with each round.',
+     'Ikaapat na prinsipyo ng exposure: gawin nang maraming beses. Humihina ang takot sa bawat pagkakataon.'], { k: 0 });
   G('ladder', 'act', [10, 21, 22], ['Exposure ladder', 'Hagdan ng exposure'],
-    ['A list of feared situations arranged from easier to harder, climbed one rung at a time.',
-     'Listahan ng mga kinatatakutang sitwasyon na nakaayos mula madali hanggang mahirap, inaakyat nang isa-isang baitang.']);
+    ['A list of feared situations arranged from easier to harder, faced one step at a time.',
+     'Listahan ng mga kinatatakutang sitwasyon na nakaayos mula madali hanggang mahirap, hinaharap nang isa-isa.']);
 
   /* ----- Be (pages 11 to 15) ----- */
   G('mindfulness', 'be', [11, 12, 13], ['Mindfulness', 'Mindfulness'],
@@ -137,8 +137,8 @@
     ['Being fully here, in this moment. It works against going over the past, worrying about the future and missing our own life as it happens.',
      'Buong narito tayo, sa sandaling ito. Sinasalungat nito ang paulit-ulit na pagbabalik sa nakaraan, pag-aalala sa hinaharap at hindi pagdanas ng sariling buhay habang nangyayari ito.']);
   G('accept', 'be', [11, 12, 17], ['Open-hearted acceptance', 'Bukás-loob na pagtanggap'],
-    ['Letting reality be what it is. It does not mean liking a problem or ignoring it: we can accept that it is raining and still bring an umbrella.',
-     'Hinahayaan ang realidad kung ano ito. Hindi ito pagkagusto o pagbalewala sa problema: tanggap nating umuulan at nagdadala pa rin tayo ng payong.'],
+    ['Letting reality be what it is. It does not mean liking a problem or ignoring it: we can see plainly that the road is flooded and still take another way.',
+     'Hinahayaan ang realidad kung ano ito. Hindi ito pagkagusto o pagbalewala sa problema: alam nating baha ang daan at humahanap pa rin tayo ng ibang madadaanan.'],
     { k: [['open-hearted acceptance', 'mindful acceptance'], ['bukás-loob na pagtanggap', 'mulat na pagtanggap']] });
   G('formal', 'be', [11], ['Formal practice', 'Pormal na pagsasanay'],
     ['Mindfulness practice done at a set-aside time, such as meditation, yoga or tai chi.',
@@ -164,11 +164,11 @@
      'Ang bahagi nating nagmamasid sa pakiramdam ng katawan, iniisip at emosyon nang hindi itinatakda ng mga ito. Mula sa upuang iyon, hindi tayo agad nadadala at mas malawak ang pagpili.'],
     { k: [['the Observer', 'Observer'], ['Tagamasid']] });
   G('reactivity', 'be', [15], ['Less reactivity', 'Hindi agad nadadala'],
-    ['Hard thoughts, feelings and even pain cause less suffering when seen from a small distance.',
+    ['Hard thoughts, feelings and pain weigh less when seen from a small distance.',
      'Mas kaunti ang pahirap ng mabibigat na iniisip, damdamin at maging sakit kapag tinitingnan mula sa kaunting layo.'], { k: 0 });
   G('choice', 'be', [15], ['Greater choice', 'Mas malawak na pagpili'],
-    ['With a little space between us and our experience, we can choose a response instead of reacting automatically.',
-     'Kapag may kaunting puwang sa pagitan natin at ng ating karanasan, nakapipili tayo ng tugon sa halip na basta mag-react.'], { k: 0 });
+    ['With a little space between us and our experience, the next step is ours to decide instead of automatic.',
+     'Kapag may kaunting puwang sa pagitan natin at ng ating karanasan, tayo ang nagpapasya sa susunod na hakbang sa halip na basta mag-react.'], { k: 0 });
 
   /* ----- Applying Think, Act, Be (pages 16 to 27) ----- */
   G('stress', 's2', [16, 17], ['Stress', 'Stress'],
@@ -181,20 +181,20 @@
     ['A condition that touches more than mood: thinking, energy, appetite, sleep and interest are affected too.',
      'Kondisyong hindi lang damdamin ang apektado: pati pag-iisip, lakas, gana sa pagkain, tulog at interes.'], { k: 0 });
   G('worry', 's2', [19], ['Worry', 'Pag-aalala'],
-    ['The mind trying to make sure things turn out fine by picturing everything that could go wrong.',
+    ['The mind’s attempt to keep things safe by running through every way they could go badly.',
      'Pagsisikap ng isip na matiyak na magiging maayos ang lahat sa pamamagitan ng pag-iisip ng lahat ng puwedeng magkamali.'], { k: 0 });
   G('control', 's2', [19], ['False sense of control', 'Huwad na pakiramdam ng kontrol'],
     ['The feeling that worrying is doing something about what we cannot fully control. Letting it go frees effort for the part that is in our hands.',
      'Ang pakiramdam na may ginagawa tayo kapag nag-aalala sa hindi natin lubos na kontrolado. Kapag binitawan ito, naibubuhos ang pagsisikap sa bahaging nasa kamay natin.'], { m: 'think' });
   G('uncertainty', 's2', [19, 20, 26], ['Embracing uncertainty', 'Pagyakap sa kawalang-katiyakan'],
-    ['Being willing not to know how things will turn out, so we can stop trying to control what cannot be controlled.',
+    ['Being willing not to know how things will turn out, so we can put down the fight to control them.',
      'Kahandaang hindi malaman kung paano lalabas ang mga bagay, para matigil ang pagpipilit na kontrolin ang hindi makokontrol.'],
     { m: 'be', k: [['embrace uncertainty', 'embracing uncertainty'], ['kawalang-katiyakan']] });
   G('procrastination', 's2', [20], ['Procrastination', 'Pagpapaliban'],
     ['Putting a task off. Two fears drive it: “it is going to be unpleasant” and “I am going to do a bad job”.',
      'Pagpapaliban ng gawain. Dalawang takot ang dahilan: “hindi ito magiging kaaya-aya” at “papangit ang gawa ko”.'], { k: 0 });
   G('permission', 's2', [20], ['Permission-giving thoughts', 'Mga iniisip na nagpapahintulot'],
-    ['Thoughts that excuse putting a task off, such as “I will do it when I feel like it.”',
+    ['Thoughts that excuse putting a task off, such as “I will start once I am in the mood.”',
      'Mga iniisip na nagbibigay-dahilan sa pagpapaliban, gaya ng “Gagawin ko kapag ganado na ako.”'], { m: 'think' });
   G('discomfort', 's2', [20, 21], ['Accepting discomfort', 'Pagtanggap sa hindi komportable'],
     ['Doing what matters while an unpleasant feeling is still there, instead of waiting for it to leave first.',
@@ -209,18 +209,18 @@
     ['A situation that is likely to set off a problem. Knowing our triggers lets us plan which skills to use.',
      'Sitwasyong malamang magpasimula ng problema. Kapag kilala natin ang mga nag-uudyok, napaplano kung aling kasanayan ang gagamitin.'], { k: 0 });
   G('panic', 's2', [22], ['Panic', 'Panic'],
-    ['A runaway fear reaction of mind and body, driven by the fight, flight or freeze response.',
-     'Reaksiyon ng takot ng isip at katawan na tuloy-tuloy na lumalakas, dala ng tugon ng katawan na lumaban, tumakas o manigas.'], { k: 0 });
+    ['Fear that races ahead of us in both mind and body, set off by the body’s own alarm response.',
+     'Reaksiyon ng takot ng isip at katawan na tuloy-tuloy na lumalakas, dala ng sariling alarma ng katawan.'], { k: 0 });
   G('fff', 's2', [22], ['Fight, flight or freeze', 'Lumaban, tumakas o manigas'],
-    ['The body’s automatic alarm response to danger. In panic it fires when there is no real threat.',
-     'Ang kusang alarma ng katawan kapag may panganib. Sa panic, tumutunog ito kahit walang totoong banta.'],
+    ['The body’s automatic alarm response, run by the sympathetic nervous system. It is what drives panic.',
+     'Ang kusang alarma ng katawan, na pinatatakbo ng sympathetic nervous system. Ito ang nagtutulak sa panic.'],
     { k: [['fight, flight or freeze'], ['lumaban, tumakas o manigas']] });
   G('sensations', 's2', [22], ['Facing body sensations', 'Pagharap sa pakiramdam ng katawan'],
     ['Using the exposure principles with feared sensations, such as a racing heart, instead of avoiding them.',
      'Paggamit ng mga prinsipyo ng exposure sa mga kinatatakutang pakiramdam, gaya ng mabilis na tibok ng puso, sa halip na iwasan ang mga ito.'], { m: 'act', k: 0 });
   G('breathing', 's2', [22, 23, 19], ['Slow, relaxed breathing', 'Mabagal at maluwag na paghinga'],
-    ['Breathing in for a count of 4 and out for a count of 6, for three to five minutes, to settle the body.',
-     'Paghinga papasok sa bilang na 4 at palabas sa bilang na 6, nang tatlo hanggang limang minuto, para humupa ang katawan.'],
+    ['In for a count of 4, out for a count of 6. After trauma it is done for three to five minutes to settle an over-alert body. In panic it helps the person stay in the situation; it is not there to prevent the attack.',
+     'Papasok sa bilang na 4, palabas sa bilang na 6. Pagkatapos ng trauma, ginagawa ito nang tatlo hanggang limang minuto para humupa ang sobrang alertong katawan. Sa panic, tumutulong itong manatili sa sitwasyon; hindi ito para pigilan ang atake.'],
     { m: 'be', k: [['slow, relaxed breathing', 'slow breathing'], ['mabagal at maluwag na paghinga', 'mabagal na paghinga']] });
   G('ptsd', 's2', [23], ['PTSD (post-traumatic stress disorder)', 'PTSD (post-traumatic stress disorder)'],
     ['Lasting effects of trauma: intrusive re-experiencing, avoiding reminders, physical over-arousal, negative mood and negative thoughts.',
@@ -237,8 +237,8 @@
      'Nananatiling nakaalerto ang katawan pagkatapos ng trauma. Mabagal at maluwag na paghinga ang paraang para dito.'],
     { k: [['over-arousal'], ['sobrang alerto ng katawan', 'sobrang alerto ang katawan']] });
   G('imaginal', 's2', [23], ['Imaginal exposure', 'Imaginal exposure'],
-    ['Revisiting the trauma memory by telling it to someone or writing it down. Facing the memory directly makes it less frightening.',
-     'Pagbalik sa alaala ng trauma sa pamamagitan ng pagkukuwento nito sa iba o pagsusulat. Nababawasan ang takot kapag hinarap nang tuwiran ang alaala.'], { m: 'act' });
+    ['Going back to the trauma memory by saying it aloud or putting it on paper. The more directly it is faced, the less frightening it becomes.',
+     'Pagbalik sa alaala ng trauma sa pamamagitan ng pagkukuwento o pagsusulat nito. Nababawasan ang takot kapag hinarap nang tuwiran ang alaala.'], { m: 'act' });
   G('ocd', 's2', [24], ['OCD (obsessive-compulsive disorder)', 'OCD (obsessive-compulsive disorder)'],
     ['A condition kept going by a cycle of obsessions and compulsions. Treatment removes avoidance and prevents compulsions.',
      'Kondisyong nagpapatuloy dahil sa ikot ng obsession at compulsion. Inaalis ng gamutan ang pag-iwas at pinipigilan ang compulsion.'], { k: 0 });
@@ -251,8 +251,8 @@
      'Iniisip o ginagawa para pawiin ang obsession. Saglit na gumagaan ang pakiramdam, pero napapatuloy nito ang ikot.'],
     { k: [['compulsion', 'compulsions'], ['compulsion']] });
   G('prevent', 's2', [24], ['Preventing compulsions', 'Pagpigil sa compulsion'],
-    ['Doing the exposure without the compulsion, so the brain learns that anxiety falls by itself and that the compulsion is not needed to prevent harm.',
-     'Paggawa ng exposure nang walang compulsion, para matutuhan ng utak na kusang bumababa ang kaba at hindi kailangan ang compulsion para maiwasan ang kapahamakan.'], { m: 'act', k: 0 });
+    ['Meeting the trigger and leaving the usual ritual undone, so the brain learns that anxiety falls by itself and that the ritual is not needed to prevent harm.',
+     'Pagharap sa nag-uudyok nang hindi ginagawa ang nakasanayang ritwal, para matutuhan ng utak na kusang bumababa ang kaba at hindi kailangan ang ritwal para maiwasan ang kapahamakan.'], { m: 'act', k: 0 });
   G('anger', 's2', [25], ['Problematic anger', 'Galit na nagiging problema'],
     ['Anger that comes out in ways we regret. It unfolds in three parts: an activating event, the experience of anger and the expression of anger.',
      'Galit na lumalabas sa paraang pinagsisisihan natin. Tatlo ang bahagi ng takbo nito: ang nangyari, ang pagdanas ng galit at ang paglabas ng galit.'], { k: 0 });
@@ -263,30 +263,30 @@
     ['What happens inside: thoughts, feelings and physical sensations, each feeding the others.',
      'Ang nangyayari sa loob: iniisip, nararamdaman at pakiramdam ng katawan, na nagpapalakas sa isa’t isa.'], { k: 0 });
   G('expression', 's2', [25], ['Expression of anger', 'Paglabas ng galit'],
-    ['What we say and do when angry. The tools aim to make this a choice.',
-     'Ang sinasabi at ginagawa natin kapag galit. Layunin ng mga panlaban na maging pagpili ito.'], { k: 0 });
+    ['What we say and do once the feeling is there. The tools aim to make this a choice.',
+     'Ang sinasabi at ginagawa natin kapag naroon na ang damdamin. Layunin ng mga panlaban na maging pagpili ito.'], { k: 0 });
   G('assert', 's2', [25], ['Asserting yourself', 'Pagsasabi ng kailangan'],
-    ['Stating your needs plainly before they reach boiling point.',
-     'Malinaw na pagsasabi ng kailangan ninyo bago pa ito kumulo.'], { m: 'act', k: 0 });
+    ['Saying plainly what you need early, before the anger builds.',
+     'Malinaw at maagang pagpapaalam ng gusto ninyong mangyari, bago pa lumaki ang galit.'], { m: 'act', k: 0 });
   G('insomnia', 's2', [26], ['Insomnia', 'Insomnia'],
     ['A steady difficulty falling asleep or staying asleep.',
      'Palagiang hirap makatulog o manatiling tulog.'], { k: 0 });
   G('timeinbed', 's2', [26], ['Time in bed', 'Oras sa higaan'],
-    ['The hours spent in bed. It works best when matched to the amount actually slept on an average night.',
-     'Ang haba ng oras sa higaan. Pinakamainam kapag tapat ito sa karaniwang haba ng totoong tulog.'], { m: 'act', k: 0 });
+    ['How long a person is lying down for the night, asleep or not. It works best when matched to the amount actually slept on an average night.',
+     'Kung gaano katagal nakahiga ang tao sa gabi, tulog man o gising. Pinakamainam kapag tapat ito sa karaniwang haba ng totoong tulog.'], { m: 'act', k: 0 });
   G('bedsleep', 's2', [26], ['Bed-sleep link', 'Ugnayan ng higaan at tulog'],
-    ['The pairing of bed with sleeping. Leaving the bedroom when unable to sleep keeps the bed from being paired with lying awake and frustrated.',
-     'Ang pagkakaugnay ng higaan sa pagtulog. Kapag lumalabas ng kuwarto tuwing hindi makatulog, hindi naiuugnay ang higaan sa pagkagising at inis.'],
+    ['What the brain learns to expect when we lie down. Leaving the bedroom on a wakeful night keeps it from expecting to be awake and frustrated there.',
+     'Ang natututuhang asahan ng utak kapag humihiga tayo. Kapag lumalabas ng kuwarto habang gising pa, hindi nito natututuhang asahan ang pagkagising at inis doon.'],
     { m: 'act', k: [['link between bed and sleep'], ['ugnayan ng higaan at tulog']] });
   G('hygiene', 's2', [26], ['Sleep hygiene', 'Mabuting gawi sa pagtulog'],
     ['Everyday habits that support sleep: no caffeine late in the day, regular exercise, a quiet, cool, dark room, and no alcohol as a sleep aid.',
      'Mga pang-araw-araw na gawing sumusuporta sa tulog: walang caffeine sa hapon at gabi, regular na ehersisyo, tahimik, malamig at madilim na kuwarto, at hindi ginagawang pampatulog ang alak.'], { m: 'act' });
   G('winddown', 's2', [26], ['Winding down', 'Pagpapahupa bago matulog'],
-    ['Doing something relaxing for 30 to 60 minutes before bedtime.',
-     'Paggawa ng nakapagpapahinga sa loob ng 30 hanggang 60 minuto bago matulog.'], { m: 'act', k: 0 });
+    ['Doing something relaxing for the last 30 to 60 minutes of the evening.',
+     'Paggawa ng nakapagpapahinga sa huling 30 hanggang 60 minuto ng gabi.'], { m: 'act', k: 0 });
   G('effort', 's2', [26], ['Releasing effort', 'Pagbitaw sa pagpupumilit'],
-    ['Letting sleep arrive when it arrives. Sleep is not something we do, and trying harder pushes it away.',
-     'Paghayaang dumating ang tulog sa sarili nitong oras. Hindi ginagawa ang tulog, at lalo itong lumalayo kapag pinipilit.'], { m: 'be', k: 0 });
+    ['Letting sleep arrive when it arrives. Sleep is not something we do, so there is nothing to push.',
+     'Paghayaang dumating ang tulog sa sarili nitong oras. Hindi ito isang bagay na ginagawa, kaya walang dapat itulak.'], { m: 'be', k: 0 });
   G('gains', 's2', [27], ['Maintaining gains', 'Pagpapanatili ng naabot'],
     ['Keeping the progress made in treatment by continuing to practise, with a plan in five parts: triggering situations, helpful thinking, actions toward goals, mindfulness practices and when to reach out for help.',
      'Pag-iingat sa naabot sa gamutan sa pamamagitan ng tuloy na pagsasanay, na may planong lima ang bahagi: mga sitwasyong nag-uudyok, nakatutulong na pag-iisip, mga kilos papunta sa layunin, mga pagsasanay ng mindfulness at kailan hihingi ng tulong.'], { k: 0 });

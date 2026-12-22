@@ -33,6 +33,9 @@ Teach CBT skills page by page, with patients or on your own. It runs entirely in
 - **Full-screen pacer and timer** (1.4.0): `#/tools/breathe/full` and `#/tools/timer/full` show the tool in the Present mode look; Present mode opens them this way (`/full/<page>`), and Exit returns to that page.
 - **Meaning-first flashcards** (1.4.0): Term first or Meaning first (store key `fcDir`); the front shows the definition with the term's own words hidden as "…".
 - **Section list on How to use** (1.4.0).
+- **Take-home pages** (1.5.0): `#/pages/<n>/takehome`, a one-page printable patient summary in one language (store key `hlang`) with a small practice from `data/takehome.js`.
+- **Worked examples in Present mode** (1.5.0): `#/present/<n>/example`, one tap-to-open card per line; lines written for the therapist are left out.
+- **Content check against the chart** (1.5.0): scripts, examples, quiz and glossary.
 - **Six more practice sets** (1.3.0) that apply the skills to a condition: worry, procrastination, OCD, PTSD, anger and insomnia (18 sets in all).
 
 ## Files to upload

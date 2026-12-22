@@ -142,7 +142,7 @@ window.CBT_EXAMPLES = {
   22: {
     h: ["Example: panic attacks in the grocery", "Halimbawa: panic attack sa grocery"],
     rows: [
-      [["Think", "Isip"], ["“My heart is racing, I am going to collapse.” Checked: it has raced before and I did not collapse. The wave passes.", "“Ang bilis ng tibok ng puso ko, babagsak na ako.” Sinuri: bumilis na ito dati at hindi naman ako bumagsak. Lumilipas ang alon."]],
+      [["Think", "Isip"], ["“My heart is racing, I am going to collapse.” Checked: it has raced before and I did not collapse.", "“Ang bilis ng tibok ng puso ko, babagsak na ako.” Sinuri: bumilis na ito dati at hindi naman ako bumagsak."]],
       [["Face body sensations", "Harapin ang pakiramdam sa katawan"], ["As planned with the therapist: climb stairs briskly to raise the heart rate, then stay with the feeling.", "Ayon sa plano kasama ang therapist: umakyat nang mabilis sa hagdan para bumilis ang tibok, saka manatili sa pakiramdam."]],
       [["Face situations", "Harapin ang mga sitwasyon"], ["First the shortest queue at a quiet hour. Later, the long queue at a busy hour.", "Una, ang pinakamaikling pila sa oras na kaunti ang tao. Sa susunod, ang mahabang pila sa oras na matao."]],
       [["Be", "Malay"], ["In for 4, out for 6, while staying in the queue. “Panic can come. I am staying.”", "Hinga papasok nang 4, palabas nang 6, habang nananatili sa pila. “Puwedeng dumating ang panic. Mananatili ako.”"]]
@@ -172,7 +172,7 @@ window.CBT_EXAMPLES = {
     rows: [
       [["Time in bed", "Oras sa higaan"], ["Nine hours in bed for six hours of sleep. Set a window close to six hours, for example 12:00 midnight to 6:00 a.m., the same every day, and review it at each visit.", "Siyam na oras sa higaan para sa anim na oras na tulog. Magtakda ng oras na malapit sa anim na oras, halimbawa 12:00 ng hatinggabi hanggang 6:00 ng umaga, pareho araw-araw, at balikan ito sa bawat konsulta."]],
       [["Bed and sleep", "Higaan at tulog"], ["Awake and getting frustrated: get up, sit in the sala with a dim light, and return when sleepy.", "Gising at naiinis na: bumangon, umupo sa sala na malamlam ang ilaw, at bumalik kapag inaantok na."]],
-      [["Think", "Isip"], ["“I will be useless tomorrow.” Checked: I have worked after bad nights before. Tired, but I managed.", "“Wala akong silbi bukas.” Sinuri: nakapagtrabaho na ako dati kahit kulang sa tulog. Pagod, pero nakaraos."]],
+      [["Think", "Isip"], ["“If I am not asleep by midnight, the whole day is ruined.” Checked: I have worked after bad nights before. Tired, but I managed.", "“Kapag hindi ako nakatulog bago maghatinggabi, sira na ang buong araw.” Sinuri: nakapagtrabaho na ako dati kahit kulang sa tulog. Pagod, pero nakaraos."]],
       [["Be", "Malay"], ["Stop trying to sleep. Rest, and let sleep arrive when it arrives.", "Itigil ang pagpilit na makatulog. Magpahinga, at hayaang dumating ang antok kapag dumating."]]
     ]
   },
@@ -182,7 +182,7 @@ window.CBT_EXAMPLES = {
       [["Triggering situations", "Mga sitwasyong nag-uudyok"], ["Year-end workload. The anniversary of a loss. Arguments at home.", "Dami ng trabaho tuwing katapusan ng taon. Anibersaryo ng pagkawala ng mahal sa buhay. Pagtatalo sa bahay."]],
       [["Helpful ways of thinking", "Mga nakatutulong na pag-iisip"], ["“A bad day is not a relapse.” “I check a thought before I believe it.”", "“Hindi relapse ang isang masamang araw.” “Sinusuri ko muna ang iniisip bago ko paniwalaan.”"]],
       [["Actions", "Mga kilos"], ["Walk three mornings a week. Sunday lunch with family. Keep the same bedtime.", "Maglakad tatlong umaga kada linggo. Tanghalian kasama ang pamilya tuwing Linggo. Panatilihin ang oras ng tulog."]],
-      [["Mindfulness practices", "Mga pagsasanay ng mindfulness"], ["Five slow breaths before work. The first sips of coffee, with full attention.", "Limang mabagal na hinga bago magtrabaho. Ang unang mga higop ng kape, nang buong pansin."]],
+      [["Mindfulness practices", "Mga pagsasanay ng mindfulness"], ["Five slow breaths before work. Watering the plants, with full attention.", "Limang mabagal na hinga bago magtrabaho. Pagdidilig ng halaman, nang buong pansin."]],
       [["When to reach out", "Kailan hihingi ng tulong"], ["Two weeks of low mood or poor sleep, or any thought of not wanting to live: contact the clinic. Write the number on the plan.", "Dalawang linggong mababa ang loob o hirap matulog, o anumang isip na ayaw nang mabuhay: tumawag sa klinika. Isulat ang numero sa plano."]]
     ]
   }

@@ -21,7 +21,7 @@ window.CBT_WORKSHEETS = [
   },
   {
     id: "goals", pages: [3], title: ["My goals", "Ang aking mga layunin"],
-    intro: ["In what specific ways will life be different after treatment? Write up to five goals.", "Sa anong mga tiyak na paraan mag-iiba ang buhay pagkatapos ng gamutan? Sumulat ng hanggang limang layunin."],
+    intro: ["How, exactly, will your life look different after treatment? Write up to five goals.", "Sa anong mga tiyak na paraan mag-iiba ang buhay pagkatapos ng gamutan? Sumulat ng hanggang limang layunin."],
     fields: [
       { id: "goals", type: "table", rows: 5, label: ["Goals", "Mga layunin"], cols: [
         { id: "goal", type: "text", wide: true, label: ["Goal", "Layunin"] },
@@ -123,7 +123,7 @@ window.CBT_WORKSHEETS = [
     fields: [
       { id: "triggers", type: "list", n: 2, label: ["Triggering situations", "Mga sitwasyong nag-uudyok"] },
       { id: "think", type: "list", n: 3, m: "think", label: ["Helpful ways of thinking", "Mga nakatutulong na pag-iisip"] },
-      { id: "act", type: "list", n: 3, m: "act", label: ["Actions that lead me toward my goals", "Mga kilos na naglalapit sa aking layunin"] },
+      { id: "act", type: "list", n: 3, m: "act", label: ["Actions that move me toward my goals", "Mga kilos na naglalapit sa aking layunin"] },
       { id: "be", type: "list", n: 3, m: "be", label: ["Favorite mindfulness practices", "Mga paboritong pagsasanay ng mindfulness"] },
       { id: "help", type: "list", n: 2, label: ["When to reach out for help", "Kailan hihingi ng tulong"] }
     ]

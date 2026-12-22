@@ -83,7 +83,7 @@ window.CBT_PAGES = [
       ] }
     ],
     ex: { h: ["Examples of clear goals", "Mga halimbawa ng malinaw na layunin"], rows: [
-      [["Physical health", "Kalusugan"], ["Walk for 20 minutes three mornings a week.", "Maglakad nang 20 minuto, tatlong umaga kada linggo."]],
+      [["Physical health", "Kalusugan"], ["Be in bed with the lights off by 10:30 on work nights.", "Nakahiga na at patay ang ilaw nang 10:30 ng gabi kapag may pasok kinabukasan."]],
       [["Relationships", "Relasyon"], ["Eat dinner with my family without my phone, four nights a week.", "Kumain ng hapunan kasama ang pamilya nang walang cellphone, apat na gabi kada linggo."]],
       [["Leisure", "Libangan"], ["Go back to playing the guitar every Sunday afternoon.", "Bumalik sa pagtugtog ng gitara tuwing Linggo ng hapon."]]
     ] },
@@ -127,7 +127,7 @@ window.CBT_PAGES = [
         { h: ["Catastrophizing", "Pagpapalaki ng sakuna"], d: ["Taking a situation to be far worse than it is. “One mistake and I will lose my job.”", "Itinuturing na mas malala ang sitwasyon kaysa totoo. “Isang mali lang, matatanggal na ako sa trabaho.”"] },
         { h: ["Shoulding", "Puro “dapat”"], d: ["Insisting that things must be the way we want. “He should know what I need.”", "Iginigiit na dapat mangyari ang gusto natin. “Dapat alam na niya ang kailangan ko.”"] },
         { h: ["Fortune telling", "Panghuhula"], d: ["Believing we already know how the future will turn out. “The interview will go badly.”", "Naniniwalang alam na natin ang mangyayari. “Papalpak ang interview ko.”"] },
-        { h: ["Mind reading", "Pagbasa ng isip ng iba"], d: ["Believing we know what someone else is thinking. “They find me boring.”", "Naniniwalang alam natin ang iniisip ng iba. “Naiinip sila sa akin.”"] },
+        { h: ["Mind reading", "Pagbasa ng isip ng iba"], d: ["Being sure of what is in another person’s mind. “They find me boring.”", "Naniniwalang alam natin ang iniisip ng iba. “Naiinip sila sa akin.”"] },
         { h: ["Black-or-white thinking", "Puti o itim lang"], d: ["Seeing only two extremes. “If it is not perfect, it is a failure.”", "Dalawang dulo lang ang nakikita. “Kung hindi perpekto, bagsak.”"] },
         { h: ["Personalization", "Pag-ako sa lahat"], d: ["Taking something to be about us when it is not. “She is quiet because of me.”", "Inaakalang tungkol sa atin ang isang bagay kahit hindi. “Tahimik siya dahil sa akin.”"] },
         { h: ["Outsourcing happiness", "Pag-asa ng saya sa iba"], d: ["Believing that our emotional well-being depends on things outside us. “I can only be okay if he changes.”", "Naniniwalang nakasalalay sa labas natin ang ating kapanatagan. “Magiging okay lang ako kapag nagbago siya.”"] },
@@ -162,7 +162,7 @@ window.CBT_PAGES = [
       [["Core belief", "Ubod na paniniwala"], ["“I am inadequate.”", "“Kulang ako.”"]]
     ] },
     notes: [
-      ["Core beliefs usually come from important experiences that shaped how we see ourselves, other people and the world.", "Karaniwang galing ang ubod na paniniwala sa mahahalagang karanasang humubog sa tingin natin sa sarili, sa ibang tao at sa mundo."],
+      ["Core beliefs usually grow out of experiences that left a mark on how we see ourselves, others and life in general.", "Karaniwang galing ang ubod na paniniwala sa mahahalagang karanasang humubog sa tingin natin sa sarili, sa ibang tao at sa mundo."],
       ["They can stay quiet for years and wake up under heavy stress or a painful event.", "Puwede itong manahimik nang matagal at magising kapag matindi ang stress o may masakit na pangyayari."],
       ["Each negative thought feeds the belief, the way leaves feed roots.", "Pinalalakas ng bawat negatibong iniisip ang paniniwala, gaya ng dahong nagpapakain sa ugat."],
       ["Collect several thoughts across sessions before naming a belief. Let the patient propose it.", "Mag-ipon muna ng ilang iniisip sa magkakaibang session bago pangalanan ang paniniwala. Hayaang ang pasyente ang magmungkahi."]
@@ -226,9 +226,9 @@ window.CBT_PAGES = [
     blocks: [
       { t: "items", h: ["Four principles", "Apat na prinsipyo"], items: [
         { h: ["Deliberate", "Sadya"], d: ["Plan the exposure. Do not wait for it to happen by chance.", "Planuhin ang pagharap. Huwag hintaying magkataon lang."] },
-        { h: ["Progressive", "Paunti-unti"], d: ["Begin with easier steps and climb, like the rungs of a ladder.", "Magsimula sa mas madali at umakyat, parang mga baitang ng hagdan."] },
+        { h: ["Progressive", "Paunti-unti"], d: ["Begin with easier steps and climb one at a time.", "Magsimula sa mas madali at umakyat nang paisa-isang hakbang."] },
         { h: ["Sustained", "Pinatatagal"], d: ["Stay long enough for new learning to happen.", "Manatili nang sapat ang tagal para may bagong matutuhan ang isip."] },
-        { h: ["Repeated", "Inuulit"], d: ["Do it many times. Repetition wears the fear down.", "Gawin nang maraming beses. Napupudpod ng pag-uulit ang takot."] }
+        { h: ["Repeated", "Inuulit"], d: ["Do it many times. The fear weakens with each round.", "Gawin nang maraming beses. Humihina ang takot sa bawat ulit."] }
       ] }
     ],
     ex: { h: ["Example ladder: fear of riding an elevator", "Halimbawang hagdan: takot sumakay ng elevator"], rows: [
@@ -240,7 +240,7 @@ window.CBT_PAGES = [
     notes: [
       ["Build the list together and rate each item 0 to 10 for difficulty.", "Sabay ninyong buuin ang listahan at lagyan ng hirap na 0 hanggang 10 ang bawat isa."],
       ["Leave out anything that is truly dangerous. Exposure is for fears that are out of proportion to the real risk.", "Alisin ang anumang talagang mapanganib. Para ito sa takot na hindi katimbang ng totoong panganib."],
-      ["Explain why staying matters: leaving early teaches the mind that escape was what kept us safe.", "Ipaliwanag kung bakit mahalaga ang pananatili: kapag umalis agad, natututo ang isip na pagtakas ang nagligtas."],
+      ["Explain why staying matters: the mind needs time in the situation to learn something new.", "Ipaliwanag kung bakit mahalaga ang pananatili: kailangan ng isip ang oras sa sitwasyon para may bagong matutuhan."],
       ["Plan each exposure with your supervising consultant before assigning it.", "Planuhin ang bawat exposure kasama ang inyong supervising consultant bago ito ipagawa."]
     ]
   },
@@ -250,7 +250,7 @@ window.CBT_PAGES = [
     blocks: [
       { t: "items", plus: true, items: [
         { m: "be", h: ["Present focus", "Tuon sa kasalukuyan"], d: ["Being fully here, in this moment.", "Buong narito tayo, sa sandaling ito."] },
-        { m: "be", h: ["Open-hearted acceptance", "Bukás-loob na pagtanggap"], d: ["Letting reality be what it is. Accepting does not mean liking or ignoring a problem: we can accept that it is raining and still bring an umbrella.", "Hinahayaan ang realidad kung ano ito. Ang pagtanggap ay hindi pagkagusto o pagbalewala sa problema: tanggap nating umuulan at nagdadala pa rin tayo ng payong."] }
+        { m: "be", h: ["Open-hearted acceptance", "Bukás-loob na pagtanggap"], d: ["Letting reality be what it is. Accepting does not mean liking or ignoring a problem: we can accept that the road is flooded and still take another way.", "Hinahayaan ang realidad kung ano ito. Ang pagtanggap ay hindi pagkagusto o pagbalewala sa problema: tanggap nating baha ang daan at humahanap pa rin tayo ng ibang madadaanan."] }
       ] },
       { t: "items", h: ["Two ways to practise", "Dalawang paraan ng pagsasanay"], items: [
         { h: ["Formal practices", "Pormal na pagsasanay"], d: ["Set-aside practices such as meditation, yoga and tai chi.", "Mga pagsasanay na may takdang oras gaya ng meditation, yoga at tai chi."] },
@@ -283,7 +283,7 @@ window.CBT_PAGES = [
     notes: [
       ["Mindfulness- and acceptance-based approaches are often called the “third wave” of CBT.", "Ang mga paraang nakabatay sa mindfulness at pagtanggap ay madalas tawaging “ikatlong alon” ng CBT."],
       ["Much suffering comes from resisting what already is.", "Malaking bahagi ng paghihirap ang galing sa pagtutol sa nangyayari na."],
-      ["Willingness to be uncomfortable lets us move toward what we care about more than comfort, such as facing a fear.", "Ang kahandaang hindi maging komportable ang nagpapalapit sa atin sa mga bagay na mas mahalaga kaysa ginhawa, gaya ng pagharap sa takot."],
+      ["When we are willing to feel uncomfortable, we are free to do what matters, such as facing a fear.", "Ang kahandaang hindi maging komportable ang nagpapalapit sa atin sa mga bagay na mas mahalaga kaysa ginhawa, gaya ng pagharap sa takot."],
       ["Ask which of the six habits the patient recognizes most.", "Itanong kung alin sa anim na nakasanayan ang pinakakilala ng pasyente sa sarili."]
     ]
   },
@@ -293,16 +293,16 @@ window.CBT_PAGES = [
     blocks: [
       { t: "items", items: [
         { m: "be", h: ["Awareness", "Kamalayan"], d: ["Notice what is happening inside and outside: sights, sounds, smells, sensations, emotions.", "Pansinin ang nangyayari sa loob at labas: nakikita, naririnig, naaamoy, pakiramdam ng katawan, emosyon."] },
-        { m: "be", h: ["Patience", "Tiyaga"], d: ["Settle into the activity instead of rushing to the next one. Let it take the time it takes.", "Manatili sa ginagawa sa halip na magmadali sa susunod. Hayaang tumagal ito ayon sa kailangan."] },
+        { m: "be", h: ["Patience", "Tiyaga"], d: ["Stay with the activity at its own pace. The next thing can wait.", "Manatili sa ginagawa sa halip na magmadali sa susunod. Hayaang tumagal ito ayon sa kailangan."] },
         { m: "be", h: ["Receptivity", "Pagiging bukás"], d: ["Receive what happens without sorting it into good or bad.", "Tanggapin ang nangyayari nang hindi hinahati sa mabuti o masama."] },
         { m: "be", h: ["Letting go", "Pagbitaw"], d: ["Release the pull to hold on to pleasant moments and push away unpleasant ones.", "Bitawan ang hilang kumapit sa masarap at itaboy ang hindi masarap."] }
       ] }
     ],
     ex: { h: ["Everyday activities to practise with", "Mga pang-araw-araw na gawaing puwedeng pagsanayan"], rows: [
       [["1", "1"], ["Washing rice before cooking", "Paghuhugas ng bigas bago magsaing"]],
-      [["2", "2"], ["The first sips of morning coffee", "Mga unang higop ng kape sa umaga"]],
+      [["2", "2"], ["Watering the plants", "Pagdidilig ng halaman"]],
       [["3", "3"], ["Walking to the tricycle stop", "Paglalakad papunta sa sakayan ng traysikel"]],
-      [["4", "4"], ["Listening to a child tell a story", "Pakikinig sa kuwento ng anak"]]
+      [["4", "4"], ["Folding the laundry", "Pagtutupi ng labada"]]
     ] },
     notes: [
       ["Have the patient pick one or two activities to practise with every day. A chosen activity is easier to remember.", "Papiliin ang pasyente ng isa o dalawang gawaing pagsasanayan araw-araw. Mas madaling maalala ang napili na."],
@@ -327,8 +327,8 @@ window.CBT_PAGES = [
       ] }
     ],
     script: { h: ["Short guided practice (about three minutes)", "Maikling gabay na pagsasanay (mga tatlong minuto)"], x: [
-      "Sit in a way that is comfortable, and let your eyes close if you like. Feel your feet resting on the floor, and the chair holding your weight. Now notice your breathing: the air coming in, and the air going out. You do not need to change it. For the next few moments, simply rest your attention on the feeling of breathing, at the nostrils or at the belly. When you notice that your mind has wandered to something else, that is fine. Gently bring your attention back to the breath. Each time you come back, you are practising.",
-      "Umupo po nang komportable, at ipikit ang mga mata kung gusto ninyo. Damhin ang mga paa na nakalapat sa sahig, at ang upuang sumasalo sa bigat ng katawan. Ngayon, pansinin ang inyong paghinga: ang hanging pumapasok, at ang hanging lumalabas. Hindi kailangang baguhin ito. Sa susunod na ilang sandali, ipahinga lang ang atensiyon sa pakiramdam ng paghinga, sa ilong man o sa tiyan. Kapag napansin ninyong napunta na sa iba ang isip, ayos lang iyon. Dahan-dahang ibalik ang atensiyon sa hininga. Sa bawat pagbalik, nagsasanay kayo."
+      "Find a position you can keep for a few minutes. Close your eyes, or lower your gaze if you prefer. There is nothing you need to fix or finish right now. Choose one place where you can feel your breath, perhaps the tip of the nose, or a hand resting on the belly. Follow one breath from its beginning to its end. Then follow the next one. Before long the mind will go somewhere else: a plan, a sound, a memory. That is what minds do. When you see that it has gone, notice where it went, and come back to the next breath. You may do this many times. Coming back is the practice.",
+      "Humanap po ng posisyong kaya ninyong panatilihin nang ilang minuto. Ipikit ang mga mata, o ibaba lang ang tingin kung mas gusto ninyo. Wala kayong kailangang ayusin o tapusin ngayon. Pumili ng isang bahagi kung saan nararamdaman ninyo ang hininga, sa dulo ng ilong, o sa kamay na nakapatong sa tiyan. Sundan ang isang hinga mula simula hanggang dulo. Saka sundan ang kasunod. Maya-maya, mapupunta sa iba ang isip: sa plano, sa tunog, sa alaala. Ganoon po talaga ang isip. Kapag nakita ninyong nawala ito, pansinin kung saan napunta, at bumalik sa susunod na hinga. Baka maraming beses ninyo itong gawin. Ang pagbalik mismo ang pagsasanay."
     ] },
     notes: [
       ["Wandering is not failing. Noticing the wandering is the repetition that builds the skill.", "Hindi kabiguan ang paglihis ng isip. Ang pagpansin dito ang mismong ulit na nagpapalakas ng kasanayan."],
@@ -346,8 +346,8 @@ window.CBT_PAGES = [
         { m: "be", h: ["Emotions", "Emosyon"], d: ["Make room for whatever you feel, with acceptance and kindness.", "Bigyan ng puwang ang anumang nararamdaman, nang may pagtanggap at kabaitan sa sarili."] }
       ] },
       { t: "flow", steps: [
-        { h: ["Less reactivity", "Hindi agad nadadala"], d: ["Hard thoughts, feelings and even pain cause less suffering when seen from a small distance.", "Mas kaunti ang pahirap ng mabibigat na iniisip, damdamin at maging sakit kapag tinitingnan mula sa kaunting layo."] },
-        { h: ["Greater choice", "Mas malawak na pagpili"], d: ["With that space we can choose a response instead of reacting automatically.", "Sa puwang na iyon, nakapipili tayo ng tugon sa halip na basta mag-react."] }
+        { h: ["Less reactivity", "Hindi agad nadadala"], d: ["Hard thoughts, feelings and pain weigh less when seen from a small distance.", "Mas kaunti ang pahirap ng mabibigat na iniisip, damdamin at maging sakit kapag tinitingnan mula sa kaunting layo."] },
+        { h: ["Greater choice", "Mas malawak na pagpili"], d: ["With that space we can pick what to do next rather than act on reflex.", "Sa puwang na iyon, nakapipili tayo ng tugon sa halip na basta mag-react."] }
       ] }
     ],
     notes: [

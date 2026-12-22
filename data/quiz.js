@@ -97,9 +97,9 @@
     ["Two or three completed activities beat ten planned ones.", "Mas mabuti ang dalawa o tatlong nagawa kaysa sampung plano lang."]);
 
   /* 9 Maximizing follow-through */
-  Q(9, "p09a", ["When is the follow-through page most useful?", "Kailan pinakamagagamit ang pahinang “Para matuloy ang plano”?"],
-    [["When a plan from last session was not carried out", "Kapag hindi natuloy ang plano noong nakaraang session"], ["In the first session, before goals are set", "Sa unang session, bago magtakda ng layunin"], ["Only at the end of treatment", "Sa dulo lang ng gamutan"]],
-    ["Ask the six questions about the plan that did not happen.", "Itanong ang anim na tanong tungkol sa planong hindi natuloy."]);
+  Q(9, "p09a", ["When do the six follow-through questions help?", "Kailan nakatutulong ang anim na tanong sa “Para matuloy ang plano”?"],
+    [["While planning, so that obstacles do not stop the patient", "Habang nagpaplano, para hindi mapigilan ng mga balakid ang pasyente"], ["In the first session, before goals are set", "Sa unang session, bago magtakda ng layunin"], ["Only at the end of treatment", "Sa dulo lang ng gamutan"]],
+    ["They guide the planning. You can also go back to them when a plan did not happen.", "Gabay ang mga ito sa pagpaplano. Puwede rin itong balikan kapag may planong hindi natuloy."]);
   Q(9, "p09b", ["How is a missed plan treated?", "Paano tinitingnan ang planong hindi nagawa?"],
     [["As information about the plan", "Bilang impormasyon tungkol sa plano"], ["As a lack of willpower", "Bilang kakulangan ng disiplina"], ["As a sign that therapy is not working", "Bilang palatandaang hindi gumagana ang therapy"]],
     ["It is not a failing of the patient. The plan may need to be more rewarding, smaller or scheduled.", "Hindi ito pagkukulang ng pasyente. Baka kailangang mas may napapala, mas maliit o may iskedyul ang plano."]);
@@ -112,8 +112,8 @@
     [["Deliberate, progressive, sustained, repeated", "Sadya, paunti-unti, pinatatagal, inuulit"], ["Sudden, intense, brief, done once", "Biglaan, matindi, saglit, minsanan"], ["Relaxed, distracted, short, occasional", "Relaks, libang ang isip, maikli, paminsan-minsan"]],
     ["Plan it, climb step by step, stay long enough, and do it many times.", "Planuhin, umakyat nang paisa-isang baitang, manatili nang sapat, at ulit-ulitin."]);
   Q(10, "p10b", ["Why does staying in the exposure matter?", "Bakit mahalagang manatili sa exposure?"],
-    [["Leaving early teaches the mind that escape was what kept us safe", "Kapag umalis agad, natututo ang isip na pagtakas ang nagligtas sa atin"], ["It proves the patient is brave", "Pinapatunayan nitong matapang ang pasyente"], ["Fear has to reach its highest point each time", "Kailangang umabot sa pinakamataas ang takot tuwing gagawin"]],
-    ["New learning needs time. That is the “sustained” principle.", "Kailangan ng oras ang bagong pagkatuto. Iyan ang prinsipyong “pinatatagal.”"]);
+    [["The mind needs enough time in the situation to learn something new", "Kailangan ng isip ang sapat na oras sa sitwasyon para may bagong matutuhan"], ["It proves the patient is brave", "Pinapatunayan nitong matapang ang pasyente"], ["Fear has to reach its highest point each time", "Kailangang umabot sa pinakamataas ang takot tuwing gagawin"]],
+    ["This is the “sustained” principle: stay, and let the learning happen.", "Ito ang prinsipyong “pinatatagal”: manatili, at hayaang mangyari ang pagkatuto."]);
   Q(10, "p10c", ["What is left off an exposure ladder?", "Ano ang hindi isinasama sa hagdan ng exposure?"],
     [["Anything that is truly dangerous", "Anumang talagang mapanganib"], ["Anything rated above 5", "Anumang may markang higit sa 5"], ["Anything the patient does not enjoy", "Anumang hindi ikinatutuwa ng pasyente"]],
     ["Exposure is for fears that are out of proportion to the real risk. Plan each one with your supervising consultant.", "Para sa takot na sobra sa totoong panganib ang exposure. Planuhin ang bawat isa kasama ang supervising consultant."]);
@@ -124,7 +124,7 @@
     ["Being fully here, and letting reality be what it is.", "Buong narito, at hinahayaang maging kung ano ang totoo."]);
   Q(11, "p11b", ["What does acceptance mean here?", "Ano ang ibig sabihin ng pagtanggap dito?"],
     [["Letting reality be what it is, while still acting on it", "Hinahayaang maging kung ano ang totoo, habang kumikilos pa rin"], ["Liking the problem", "Paggusto sa problema"], ["Giving up on change", "Pagsuko sa pagbabago"]],
-    ["We can accept that it is raining and still bring an umbrella.", "Puwede nating tanggaping umuulan at magdala pa rin ng payong."]);
+    ["We can accept that the road is flooded and still take another way.", "Puwede nating tanggaping baha ang daan at humanap pa rin ng ibang madadaanan."]);
   Q(11, "p11c", ["What is “mindfulness in action”?", "Ano ang “mindfulness habang kumikilos”?"],
     [["Bringing presence and acceptance into whatever we are already doing", "Pagdadala ng presensya at pagtanggap sa anumang ginagawa na natin"], ["A set-aside practice such as sitting meditation", "Nakatakdang practice gaya ng nakaupong meditation"], ["Doing daily tasks faster", "Mas mabilis na paggawa ng gawain araw-araw"]],
     ["Formal practices are set aside. Mindfulness in action happens inside daily life.", "Nakatakda ang formal practice. Nangyayari sa loob ng araw-araw na buhay ang mindfulness habang kumikilos."]);
@@ -147,7 +147,7 @@
   Q(13, "p13b", ["What is receptivity?", "Ano ang pagiging bukás (receptivity)?"],
     [["Receiving what happens without sorting it into good or bad", "Pagtanggap sa nangyayari nang hindi hinahati sa mabuti o masama"], ["Waiting for the pleasant part", "Paghihintay sa masarap na bahagi"], ["Agreeing with everyone", "Pagsang-ayon sa lahat"]],
     ["It differs from letting go, which is releasing the pull to hold on or push away.", "Iba ito sa pagbitaw, na pagpapakawala sa hilang kumapit o magtaboy."]);
-  Q(13, "p13c", ["A patient says they kept losing focus while washing the dishes. What do you say?", "Sabi ng pasyente, paulit-ulit siyang nawawala sa pokus habang naghuhugas ng pinggan. Ano ang sasabihin mo?"],
+  Q(13, "p13c", ["A patient says they kept losing focus while sweeping the yard. What do you say?", "Sabi ng pasyente, paulit-ulit siyang nawawala sa pokus habang nagwawalis ng bakuran. Ano ang sasabihin mo?"],
     [["That is normal. The practice is noticing and coming back without self-criticism", "Normal iyan. Ang practice ay ang pagpansin at pagbalik nang hindi sinisisi ang sarili"], ["Start again from the beginning each time", "Umulit mula sa simula tuwing mawawala"], ["Choose an activity that holds attention better", "Pumili ng gawaing mas nakakakuha ng pansin"]],
     ["Losing focus is expected. Coming back is the skill.", "Inaasahan ang pagkawala ng pokus. Ang pagbalik ang kasanayan."]);
 
@@ -165,7 +165,7 @@
   /* 15 Being the Observer */
   Q(15, "p15a", ["What does the Observer watch?", "Ano ang minamasdan ng Tagamasid?"],
     [["Sensations, thoughts and emotions", "Pakiramdam ng katawan, iniisip at emosyon"], ["Other people’s behavior", "Kilos ng ibang tao"], ["The past and the future", "Nakaraan at hinaharap"]],
-    ["We watch our own experience without being defined by it.", "Minamasdan natin ang sariling karanasan nang hindi ito ang nagtatakda kung sino tayo."]);
+    ["We watch what we go through, and none of it has to say who we are.", "Minamasdan natin ang sariling karanasan nang hindi ito ang nagtatakda kung sino tayo."]);
   Q(15, "p15b", ["What two things follow from taking the Observer’s seat?", "Anong dalawang bagay ang kasunod ng pag-upo bilang Tagamasid?"],
     [["Less reactivity and greater choice", "Hindi agad nadadala at mas malawak na pagpili"], ["Fewer thoughts and no pain", "Mas kaunting iniisip at walang sakit"], ["More control over other people", "Mas malakas na kontrol sa ibang tao"]],
     ["A small distance lowers suffering and leaves room to choose a response.", "Binabawasan ng kaunting distansya ang paghihirap at nagbibigay ng puwang para pumili ng tugon."]);
@@ -224,7 +224,7 @@
   Q(20, "p20b", ["What keeps the habit of avoiding a task going?", "Ano ang nagpapanatili sa nakasanayang pag-iwas sa gawain?"],
     [["Negative reinforcement: the relief of escaping something we expect to be unpleasant", "Negative reinforcement: ang ginhawa ng pagtakas sa inaasahang hindi kaaya-aya"], ["Praise from other people", "Papuri ng ibang tao"], ["Punishment after the deadline", "Parusa pagkalampas ng deadline"]],
     ["We escape an imagined pain, and the relief rewards the avoiding.", "Nakakatakas tayo sa sakit na inaakala lang, at ang ginhawa ang nagiging gantimpala ng pag-iwas."]);
-  Q(20, "p20c", ["“It has to be perfect.” Which tool answers this?", "“Kailangang perpekto ito.” Aling paraan ang sumasagot dito?"],
+  Q(20, "p20c", ["“This must be flawless.” Which tool answers this?", "“Kailangang perpekto ito.” Aling paraan ang sumasagot dito?"],
     [["Aim for imperfection", "Hindi kailangang perpekto"], ["Reward yourself", "Gantimpalaan ang sarili"], ["Use short work sessions", "Maiikling yugto ng trabaho"]],
     ["Rewards and short sessions answer the first fear. Perfection belongs to the second.", "Sa unang takot ang gantimpala at maiikling oras. Sa ikalawang takot ang pagiging perpekto."]);
 
@@ -234,7 +234,7 @@
     ["Watching ourselves raises the anxiety. Attend to the other person instead.", "Lalong tumataas ang kaba kapag sarili ang binabantayan. Sa kausap tumuon."]);
   Q(21, "p21b", ["What is the goal of the work on social anxiety?", "Ano ang layunin ng paggamot sa kaba sa pakikisalamuha?"],
     [["Doing what matters with the anxiety present", "Magawa ang mahalaga kahit nariyan ang kaba"], ["Zero anxiety", "Ganap na mawala ang kaba"], ["Avoiding triggers more skillfully", "Mas mahusay na pag-iwas sa mga nagpapakaba"]],
-    ["Let the anxiety come along for the ride.", "Hayaang sumabay lang ang kaba."]);
+    ["The anxiety can stay beside us while we do it.", "Puwedeng nasa tabi lang natin ang kaba habang ginagawa ito."]);
   Q(21, "p21c", ["Which distortions are common in social anxiety?", "Aling mga pattern ang madalas sa kaba sa pakikisalamuha?"],
     [["Mind reading, personalization and catastrophizing", "Pagbasa ng isip ng iba, pag-ako sa lahat at pagpapalaki ng sakuna"], ["Outsourcing happiness and discounting the positive", "Pag-asa ng saya sa iba at pagbalewala sa mabuti"], ["None. The thoughts are usually accurate", "Wala. Kadalasang tama ang iniisip"]],
     ["Practise seeing the stories the mind makes up about what others think.", "Sanaying makita ang mga kuwentong ginagawa ng isip tungkol sa iniisip ng iba."]);
@@ -280,7 +280,7 @@
     [["The experience of anger", "Ang pagdanas ng galit"], ["Expression that hurts people", "Paglalabas na nakakasakit ng tao"], ["Neither. Anger should never be felt", "Wala. Hindi dapat nararamdaman ang galit"]],
     ["Separate the experience of anger from how it is expressed.", "Paghiwalayin ang pagdanas ng galit at ang paraan ng paglabas nito."]);
   Q(25, "p25c", ["What does “assert yourself” mean here?", "Ano ang ibig sabihin dito ng “sabihin ang kailangan”?"],
-    [["State your needs before they reach boiling point", "Sabihin ang pangangailangan bago ito kumulo"], ["Win the argument", "Manalo sa pagtatalo"], ["Stay silent until the anger passes", "Manahimik hanggang lumipas ang galit"]],
+    [["Say what you need early, before the anger builds", "Sabihin nang maaga ang kailangan, bago pa lumaki ang galit"], ["Win the argument", "Manalo sa pagtatalo"], ["Stay silent until the anger passes", "Manahimik hanggang lumipas ang galit"]],
     ["It is an Act tool, alongside giving yourself enough time and tending to physical needs.", "Paraan ito sa Kilos, kasama ng pagbibigay ng sapat na oras sa sarili at pag-aasikaso sa pangangailangan ng katawan."]);
 
   /* 26 Insomnia */
@@ -289,7 +289,7 @@
     ["Build a strong link between bed and sleep. Bright screens in the evening also work against sleep.", "Patibayin ang ugnayan ng higaan at tulog. Nakakasagabal din sa tulog ang maliwanag na screen sa gabi."]);
   Q(26, "p26b", ["How much time should be spent in bed?", "Gaano katagal dapat nasa higaan?"],
     [["About the amount actually slept on an average night", "Halos kasinghaba ng totoong tulog sa karaniwang gabi"], ["Go to bed much earlier to catch up", "Mahiga nang mas maaga para makabawi"], ["Stay in bed late on weekends", "Magtagal sa higaan tuwing weekend"]],
-    ["Extra time in bed adds wakefulness, not sleep. Keep a steady wake time and bedtime.", "Pagkagising ang nadadagdag sa sobrang oras sa higaan, hindi tulog. Panatilihin ang oras ng gising at tulog."]);
+    ["Time in bed is matched to the average sleep. Keep a steady wake time and bedtime.", "Itinatapat ang oras sa higaan sa karaniwang tulog. Panatilihin ang oras ng gising at tulog."]);
   Q(26, "p26c", ["What happens when a patient tries harder to sleep?", "Ano ang nangyayari kapag lalong pinipilit ng pasyente na makatulog?"],
     [["It backfires. Sleep is allowed to arrive, not forced", "Bumabaligtad. Hinahayaang dumating ang tulog, hindi pinipilit"], ["It works with enough discipline", "Gumagana kapag sapat ang disiplina"], ["It is needed for the first week only", "Kailangan lang sa unang linggo"]],
     ["This is where Be comes in: release effort and practise acceptance.", "Dito pumapasok ang Malay: bitawan ang pagpilit at sanayin ang pagtanggap."]);
@@ -329,7 +329,7 @@
     ["Enjoyment and importance show which activities are rewarding. Difficulty is rated later, in step 3.", "Ipinapakita ng kasiyahan at kahalagahan kung aling gawain ang nakagagaan ng loob. Sa ikatlong hakbang pa minamarkahan ang hirap."]);
   Q(8, "p08d", ["Which activity is the best one to begin with?", "Aling gawain ang pinakamainam simulan?"],
     [["One that is not too hard and that the patient would look forward to", "Isang hindi masyadong mahirap at inaabangan ng pasyente"], ["The hardest one, to get it over with", "Ang pinakamahirap, para matapos na agad"], ["The one the family thinks matters most", "Ang pinakamahalaga ayon sa pamilya"]],
-    ["An early success builds momentum for the harder ones.", "Ang maagang tagumpay ang nagbibigay ng tulak para sa mas mahihirap."]);
+    ["Begin slowly with two or three, then add more little by little.", "Magsimula nang dahan-dahan sa dalawa o tatlo, saka unti-unting dagdagan."]);
   Q(9, "p09d", ["Before a planned walk the patient thinks, “This is pointless.” Which follow-through question fits?", "Bago ang nakaplanong paglalakad, naisip ng pasyente, “Wala namang silbi ito.” Aling tanong sa pagtupad ang bagay?"],
     [["Are my thoughts helping?", "Nakatutulong ba ang iniisip ko?"], ["Is it on my calendar?", "Nasa kalendaryo ko ba?"], ["Am I focused?", "Nakatuon ba ako?"]],
     ["A thought that blocks the plan can be answered like any other thought.", "Ang isip na humaharang sa plano ay puwedeng sagutin gaya ng ibang isip."]);
@@ -338,13 +338,13 @@
     ["Deliberate means planned ahead. Getting off early breaks the “sustained” principle.", "Ang sinadya ay pinaplano nang maaga. Ang maagang pagbaba ay labag sa prinsipyong “tuloy-tuloy”."]);
   Q(11, "p11d", ["Which of these is a formal mindfulness practice?", "Alin dito ang pormal na pagsasanay ng mindfulness?"],
     [["Meditation", "Meditation"], ["Paying full attention while eating breakfast", "Buong-pansing pagkain ng almusal"], ["Planning tomorrow while in the shower", "Pagpaplano ng bukas habang naliligo"]],
-    ["Formal practices are set aside for the purpose. Mindful eating is mindfulness in action; planning in the shower is neither.", "Ang pormal na pagsasanay ay may nakalaang oras. Ang mindful na pagkain ay mindfulness in action; ang pagpaplano habang naliligo ay hindi alinman."]);
+    ["Formal practices are set aside for the purpose. Mindful eating is mindfulness in action; planning in the shower is neither.", "Ang pormal na pagsasanay ay may nakalaang oras. Ang mindful na pagkain ay mindfulness habang kumikilos; ang pagpaplano habang naliligo ay hindi alinman."]);
   Q(12, "p12d", ["A patient keeps replaying last week’s argument. Which part of mindfulness counteracts this?", "Paulit-ulit na inaalala ng pasyente ang away noong isang linggo. Aling bahagi ng mindfulness ang panlaban dito?"],
     [["Present focus", "Tuon sa kasalukuyan"], ["Discounting the positive", "Pagbalewala sa mabuti"], ["Avoiding discomfort", "Pag-iwas sa hindi komportable"]],
     ["Going over the past again and again is one of the habits present focus works against.", "Ang paulit-ulit na pagbabalik sa nakaraan ay isa sa mga gawing nilalabanan ng tuon sa kasalukuyan."]);
-  Q(13, "p13d", ["What does “patience” mean in mindfulness in action?", "Ano ang ibig sabihin ng “pasensya” sa mindfulness in action?"],
-    [["Settling into the activity and letting it take the time it takes", "Pagbababad sa gawain at pagbibigay dito ng oras na kailangan nito"], ["Waiting for a pleasant feeling before starting", "Paghihintay ng magandang pakiramdam bago magsimula"], ["Finishing quickly so the next thing can start", "Pagtatapos nang mabilis para masimulan ang susunod"]],
-    ["Patience works against the rush to get to the next thing.", "Panlaban ang pasensya sa pagmamadaling makarating sa susunod."]);
+  Q(13, "p13d", ["What does “patience” mean in mindfulness in action?", "Ano ang ibig sabihin ng “tiyaga” sa mindfulness habang kumikilos?"],
+    [["Staying with the activity at its own pace", "Pagbababad sa gawain at pagbibigay dito ng oras na kailangan nito"], ["Waiting for a pleasant feeling before starting", "Paghihintay ng magandang pakiramdam bago magsimula"], ["Finishing quickly so the next thing can start", "Pagtatapos nang mabilis para masimulan ang susunod"]],
+    ["Patience works against the rush to get to the next thing.", "Panlaban ang tiyaga sa pagmamadaling makarating sa susunod."]);
   Q(14, "p14d", ["What is true about the breath in meditation?", "Ano ang totoo tungkol sa hininga sa meditation?"],
     [["It is the most common focus, but there are countless others", "Ito ang pinakakaraniwang tinututukan, pero napakarami pang iba"], ["It is the only correct focus", "Ito lang ang tamang tutukan"], ["It must be held to quiet the mind", "Kailangang pigilan ito para tumahimik ang isip"]],
     ["There is no one right way to meditate.", "Walang iisang tamang paraan ng meditation."]);
@@ -364,11 +364,11 @@
     [["Come back to the present", "Bumalik sa kasalukuyan"], ["Take care of what you can control", "Asikasuhin ang kaya ninyong kontrolin"], ["Question how useful worry is", "Tanungin kung may silbi ang pag-aalala"]],
     ["The other two are real tools too, but they are Act and Think.", "Totoong kasangkapan din ang dalawa pa, pero Kilos at Isip ang mga iyon."]);
   Q(20, "p20d", ["“It is going to be unpleasant.” Which tool answers this fear?", "“Hindi ito magiging kaaya-aya.” Aling kasangkapan ang sagot sa takot na ito?"],
-    [["Use short work sessions, with a break in sight", "Maiikling yugto ng trabaho, na may pahingang natatanaw"], ["Aim for imperfection", "Hindi kailangang perpekto"], ["Break tasks down so each piece can be done well", "Hatiin ang gawain para magawa nang maayos ang bawat piraso"]],
+    [["Use short work sessions, with a break in sight", "Maiikling yugto ng trabaho, na may pahingang natatanaw"], ["Aim for imperfection", "Hindi kailangang perpekto"], ["Embrace not knowing how it will turn out", "Yakapin ang hindi pagkaalam kung paano ito lalabas"]],
     ["The other two belong mainly to the second fear, “I am going to do a bad job.”", "Ang dalawa pa ay para sa ikalawang takot, “Papangit ang gawa ko.”"]);
-  Q(21, "p21d", ["During a social exposure, how is the anxiety treated?", "Habang nasa social na exposure, paano tinatrato ang pagkabalisa?"],
-    [["It comes along for the ride", "Hinahayaan itong sumama"], ["It must be gone before entering", "Dapat wala na ito bago pumasok"], ["It is a signal to leave", "Senyales ito na umalis na"]],
-    ["Practising acceptance means the anxiety does not have to be removed first.", "Ang pagsasanay ng pagtanggap ay nangangahulugang hindi kailangang alisin muna ang pagkabalisa."]);
+  Q(21, "p21d", ["During a social exposure, how is the anxiety treated?", "Habang nasa social na exposure, paano tinatrato ang kaba?"],
+    [["It is allowed to be there", "Hinahayaan itong naroon"], ["It must be gone before entering", "Dapat wala na ito bago pumasok"], ["It is a signal to leave", "Senyales ito na umalis na"]],
+    ["Practising acceptance means the anxiety does not have to be removed first.", "Ang pagsasanay ng pagtanggap ay nangangahulugang hindi kailangang alisin muna ang kaba."]);
   Q(22, "p22d", ["What does the page say about fighting a panic attack?", "Ano ang sinasabi ng pahina tungkol sa paglaban sa panic attack?"],
     [["Fighting tends to invite panic; being willing to have it can make it less likely", "Ang paglaban ay nag-aanyaya ng panic; ang pagpayag na maranasan ito ay puwedeng magpabawas nito"], ["It is the fastest way to end an attack", "Ito ang pinakamabilis na paraan para matapos ang atake"], ["It must be mastered before any exposure", "Kailangang matutunan muna ito bago ang anumang exposure"]],
     ["Opening to the experience is the Be part of the work on panic.", "Ang pagbubukas sa karanasan ang bahaging Malay sa paggamot ng panic."]);
@@ -376,8 +376,8 @@
     [["Avoidance and low mood", "Pag-iwas at lungkot"], ["Physical over-arousal", "Sobrang alerto ang katawan"], ["Intrusive re-experiencing", "Kusang pagbabalik ng alaala"]],
     ["It lowers fear and lifts mood through activity.", "Pinabababa nito ang takot at pinagagaan ang loob sa pamamagitan ng gawain."]);
   Q(24, "p24d", ["How are obsessive thoughts observed mindfully?", "Paano minamasdan nang mindful ang mga obsession?"],
-    [["By watching them without trying to avoid them or get rid of them", "Sa pagmamasid sa mga ito nang hindi iniiwasan o pinaaalis"], ["By replacing each one with a positive thought", "Sa pagpapalit sa bawat isa ng positibong isip"], ["By checking whether each one is true", "Sa pagsusuri kung totoo ang bawat isa"]],
-    ["Replacing or checking can turn into a mental compulsion.", "Ang pagpapalit o pagsusuri ay puwedeng maging compulsion sa isip."]);
+    [["By watching them come and go, without dodging them or pushing them away", "Sa pagmamasid sa mga ito nang hindi iniiwasan o pinaaalis"], ["By replacing each one with a positive thought", "Sa pagpapalit sa bawat isa ng positibong isip"], ["By checking whether each one is true", "Sa pagsusuri kung totoo ang bawat isa"]],
+    ["Replacing or checking a thought is still a way of trying to get rid of it.", "Ang pagpapalit o pagsusuri sa iniisip ay paraan pa rin ng pagtataboy rito."]);
   Q(25, "p25d", ["A patient snaps at family mostly when they come home hungry and tired. Which tool fits first?", "Madalas mapagbuntunan ng pasyente ang pamilya kapag umuuwi siyang gutom at pagod. Aling kasangkapan ang unang bagay?"],
     [["Tend to physical needs", "Asikasuhin ang pangangailangan ng katawan"], ["Assert yourself", "Sabihin ang kailangan"], ["Give yourself enough time", "Bigyan ang sarili ng sapat na oras"]],
     ["Hunger and tiredness lower the threshold for anger. Meeting them is a simple first step.", "Pinabababa ng gutom at pagod ang pasensya. Ang pag-asikaso sa mga ito ay simpleng unang hakbang."]);
