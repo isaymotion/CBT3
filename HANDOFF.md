@@ -1,5 +1,12 @@
 # CBT Session Guide (repo isaymotion/CBT3): handoff
 
+> **Read this first (22 Dec 2026, version 1.5.0, `main` at `e2d9404`).** The master copy of this handoff is `claude/handoff.md` in the claude.ai Project "CBT Flip Chart". Below is the 1.4.0 text; where it differs from this box, this box wins.
+>
+> - **New in 1.5.0:** `data/takehome.js` (`H(n, en, tl)` -> `window.CBT_TAKEHOME`) and `#/pages/<n>/takehome` (`takehomeView`, store key `hlang`, styles `.th*`); `#/present/<n>/example` (`exampleCards`, `patientRows`); `pageNav(p, base, tail)`; wake lock in Present mode (`AFTER.present`, `wakeN`); `setView` sets `body.presenting` from the presence of `.present`. 369 strings per language.
+> - **Chart check done** for scripts, examples, quiz and glossary. Key points: page 20 "Break tasks down" answers BOTH fears; page 25 "enough time" means not being rushed; page 7 log is about a week, enjoyment and importance; page 22 breathing helps the person stay and does not prevent panic; page 10 "sustained" means long enough for new learning. Worksheets, Tools and cases only had the wording scan.
+> - **Tests:** `qa.py` (expect `errors []`, `overflow [] 0`), then `qa15.py` (expect `1.5.0 errors [] problems 0`). With the PDF: `pdftotext <pdf> /home/claude/chart.txt && node overlap.js 8`. Do not edit repo files while `qa.py` runs.
+> - **Next:** Tagalog corrections for 1.0.0 to 1.5.0; which kept therapist and safety additions to remove; Pass 7 (1.6.0): phone feedback, printing a whole session's take-home pages from the planner, line-by-line check of worksheets, Tools and cases, resident progress view.
+
 Last updated: 19 Dec 2026, after Pass 5 (version 1.4.0) was pushed to `main` (commit `cfe1a52`).
 
 ## 1. Project and audience
