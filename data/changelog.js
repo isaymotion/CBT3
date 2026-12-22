@@ -3,6 +3,14 @@
    Add an entry for every release, then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.5.2',
+    date: '2026-12-23',
+    title: 'Top bar moved back up',
+    items: [
+      { type: 'correction', text: 'The top bar on iPhone sat too low after the last update. The extra space above it is now half as tall.' }
+    ]
+  },
+  {
     version: '1.5.1',
     date: '2026-12-22',
     title: 'Clear top bar on iPhone',
