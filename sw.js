@@ -1,7 +1,7 @@
 /* Offline support: network first, cached copy when offline. Bump VERSION on every publish.
    Cache names MUST start with this app's PREFIX: all isaymotion apps share one origin and one cache storage. */
 const PREFIX = 'cbt3-';
-const VERSION = PREFIX + '1.5.2';
+const VERSION = PREFIX + '1.6.0';
 const CORE = ['./', './index.html', './js/offline.js', './offline-files.json', './css/app.css', './js/app.js', './data/app-meta.js', './data/changelog.js', './data/hospital.js', './data/strings.js', './data/pages-1.js', './data/pages-2.js', './data/worksheets.js', './data/examples.js', './data/quiz.js', './data/vignettes.js', './data/scripts.js', './data/tools.js', './data/glossary.js', './data/takehome.js', './js/skins.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 self.addEventListener('install', (event) => {
   // add() one by one so a not-yet-uploaded icon cannot make the whole install fail
