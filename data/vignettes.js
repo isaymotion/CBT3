@@ -1,6 +1,6 @@
 /* CBT Session Guide: practice cases (added in 1.1.0). Every text is [English, Tagalog].
    All cases are invented for this app; none come from the chart, and none describe a real patient.
-   Tagalog = DRAFT for Dr. Navarro's review.
+   Tagalog = approved by Dr. Navarro (24 Dec 2026).
 
    CBT_CATS: the answer buttons for "classify" sets.
    CBT_VIGNETTES: sets of three kinds.

@@ -1,5 +1,5 @@
 /* CBT Session Guide: fill-in worksheets. Layouts are original to this app; the exercises follow the
-   client pages of The CBT Flip Chart (Gillihan, 2021). Text pairs: ["English", "Tagalog"] (Tagalog = DRAFT).
+   client pages of The CBT Flip Chart (Gillihan, 2021). Text pairs: ["English", "Tagalog"] (Tagalog = approved by Dr. Navarro (24 Dec 2026)).
    Field types: text, area, list (n numbered lines), table (cols + rows), pick (choose from options).
    Column types: text, num (min/max), sel (options). */
 window.CBT_WORKSHEETS = [

@@ -1,6 +1,6 @@
 /* CBT Session Guide: pages 16 to 27 (Section 2: applying Think, Act, Be to common problems).
    Same format as pages-1.js. Concepts follow The CBT Flip Chart (Gillihan, 2021); wording, examples and
-   Tagalog are original to this app. Tagalog = DRAFT for Dr. Navarro's review. */
+   Tagalog are original to this app. Tagalog = approved by Dr. Navarro (24 Dec 2026). */
 window.CBT_PAGES = (window.CBT_PAGES || []).concat([
   {
     n: 16, sec: "s2", title: ["Stress management 1: recognizing stress", "Stress, unang bahagi: pagkilala sa stress"],

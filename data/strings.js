@@ -50,7 +50,6 @@ window.STRINGS = {
     'pg.seen': 'Viewed',
     'pg.loop': 'Then the cycle repeats.',
     'pg.book': 'Follows page {n} of The CBT Flip Chart. Wording and examples are this app’s own.',
-    'pg.draft': 'Tagalog text is a draft awaiting clinical review.',
     'ws.intro': 'Fill these in with a patient or for your own practice. Entries are saved on this device only.',
     'ws.privacyTitle': 'Keep it anonymous',
     'ws.privacy': 'Do not type a patient’s name or any identifying detail. Print or save as PDF for the patient, then clear the sheet.',
@@ -120,7 +119,7 @@ window.STRINGS = {
     'tb.saved': 'Rating saved.',
     'tb.nextPage': 'Teach-back for page {n}',
     'tb.patientSide': 'Patient side',
-    'qz.intro': 'Three questions for each page. Questions you answer come back at growing intervals, so the ones you miss return sooner.',
+    'qz.intro': 'Four questions for each page. Questions you answer come back at growing intervals, so the ones you miss return sooner.',
     'qz.review': 'Review now',
     'qz.nothing': 'Nothing is due today. Pick a page below, or come back tomorrow.',
     'qz.byPage': 'Quiz by page',
@@ -165,7 +164,7 @@ window.STRINGS = {
     'guide.practice.3': '**Practice cases**: name the thinking pattern, fill the triangle, order an exposure ladder and spot items that are not safe.',
     'guide.practice.4': '**Sorter** and **Compare conditions** show which Think, Act and Be tools go with each problem on pages 16 to 27.',
     'guide.tl.h': 'About the Tagalog',
-    'guide.tl.1': 'The Tagalog is original to this app, written in everyday conversational Filipino. It is a **draft** until reviewed.',
+    'guide.tl.1': 'The Tagalog is original to this app, written in everyday conversational Filipino, and approved by Dr. Navarro.',
     'guide.tl.2': 'Think, Act and Be are rendered as **Isip**, **Kilos** and **Malay**.',
     'guide.tl.3': 'Some terms are kept in English where patients are more likely to know them that way, such as CBT, mindfulness, exposure, panic and stress.',
     'guide.safe.h': 'Clinical use',
@@ -377,7 +376,7 @@ window.STRINGS = {
     'backup.restored': 'Previous data restored. Reloading…'
   },
 
-  // Tagalog draft — Dr. Navarro reviews before release
+  // Tagalog: approved by Dr. Navarro, 24 December 2026
   tl: {
     'nav.pages': 'Mga pahina',
     'nav.worksheets': 'Mga worksheet',
@@ -426,7 +425,6 @@ window.STRINGS = {
     'pg.seen': 'Natingnan na',
     'pg.loop': 'Pagkatapos, umuulit ang ikot.',
     'pg.book': 'Sumusunod sa pahina {n} ng The CBT Flip Chart. Sariling gawa ng app na ito ang pananalita at mga halimbawa.',
-    'pg.draft': 'Draft pa ang Tagalog at naghihintay ng klinikal na pagsusuri.',
     'ws.intro': 'Sagutan ang mga ito kasama ang pasyente o para sa sariling pagsasanay. Sa device na ito lang nase-save ang mga isinulat.',
     'ws.privacyTitle': 'Huwag maglagay ng pagkakakilanlan',
     'ws.privacy': 'Huwag i-type ang pangalan ng pasyente o anumang detalyeng makapagpapakilala sa kanya. I-print o i-save bilang PDF para sa pasyente, saka burahin ang laman.',
@@ -496,7 +494,7 @@ window.STRINGS = {
     'tb.saved': 'Na-save ang marka.',
     'tb.nextPage': 'Teach-back para sa pahina {n}',
     'tb.patientSide': 'Para sa pasyente',
-    'qz.intro': 'Tatlong tanong sa bawat pahina. Bumabalik ang mga nasagot na tanong sa papahabang pagitan, kaya mas maagang bumabalik ang mga namali.',
+    'qz.intro': 'Apat na tanong sa bawat pahina. Bumabalik ang mga nasagot na tanong sa papahabang pagitan, kaya mas maagang bumabalik ang mga namali.',
     'qz.review': 'Mag-review ngayon',
     'qz.nothing': 'Walang babalikan ngayong araw. Pumili ng pahina sa ibaba, o bumalik bukas.',
     'qz.byPage': 'Quiz ayon sa pahina',
@@ -541,7 +539,7 @@ window.STRINGS = {
     'guide.practice.3': '**Mga kaso**: pangalanan ang pattern ng pag-iisip, punan ang tatsulok, ayusin ang hagdan ng exposure at hanapin ang mga hindi ligtas.',
     'guide.practice.4': 'Ipinapakita ng **Uriin** at **Ihambing ang mga kondisyon** kung aling paraan ng Isip, Kilos at Malay ang para sa bawat problema sa pahina 16 hanggang 27.',
     'guide.tl.h': 'Tungkol sa Tagalog',
-    'guide.tl.1': 'Sariling gawa ng app na ito ang Tagalog, sa pang-araw-araw na pananalita. **Draft** pa ito hangga’t hindi nasusuri.',
+    'guide.tl.1': 'Sariling gawa ng app na ito ang Tagalog, sa pang-araw-araw na pananalita, at inaprubahan ni Dr. Navarro.',
     'guide.tl.2': 'Ang Think, Act at Be ay isinalin bilang **Isip**, **Kilos** at **Malay**.',
     'guide.tl.3': 'May mga salitang pinanatili sa English dahil mas kilala ng pasyente, gaya ng CBT, mindfulness, exposure, panic at stress.',
     'guide.safe.h': 'Sa klinikal na paggamit',

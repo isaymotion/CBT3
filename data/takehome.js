@@ -1,7 +1,7 @@
 /* Take-home pages (1.5.0): one small practice per flip chart page, printed at the end of the patient summary
    (#/pages/<n>/takehome). H(page, english, tagalog). The summary itself is built from the page's own patient side.
    Original wording; each practice only uses the skill taught on that page. Practices on exposure, trauma, OCD and time in
-   bed stay with what was agreed in session, or with noticing and writing. Tagalog is a DRAFT for Dr. Navarro's review. */
+   bed stay with what was agreed in session, or with noticing and writing. Tagalog is approved by Dr. Navarro (24 Dec 2026). */
 (function () {
   var out = {};
   function H(n, en, tl) { out[n] = [en, tl]; }

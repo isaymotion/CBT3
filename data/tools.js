@@ -1,5 +1,5 @@
 /* In-session tools (1.2.0): text for the breathing pacer, meditation timer, sleep diary and session planner.
-   Every text is a pair ["English", "Tagalog"]. Wording is this app's own. Tagalog is a DRAFT until Dr. Navarro reviews it.
+   Every text is a pair ["English", "Tagalog"]. Wording is this app's own. Tagalog is approved by Dr. Navarro (24 Dec 2026).
    `pages` = the flip chart pages that link to the tool. Notes marked `therapist` are app-added notes for the therapist. */
 window.CBT_TOOLS = {
   breathe: {

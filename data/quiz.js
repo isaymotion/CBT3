@@ -3,7 +3,7 @@
    THE FIRST CHOICE IS ALWAYS THE CORRECT ONE; the app shuffles the choices when it shows them.
    Ids must never change once published: spaced-review progress is stored under them.
    Questions test the content already on the page (concepts follow The CBT Flip Chart; wording is this app's own).
-   Tagalog = DRAFT for Dr. Navarro's review. */
+   Tagalog = approved by Dr. Navarro (24 Dec 2026). */
 (function () {
   var out = [];
   function Q(p, id, q, c, why) { out.push({ id: id, p: p, q: q, c: c, why: why }); }

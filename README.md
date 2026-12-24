@@ -8,7 +8,7 @@ Teach CBT skills page by page, with patients or on your own. It runs entirely in
 
 - **27 pages** following the sequence of *The CBT Flip Chart* (Seth J. Gillihan, PhD; PESI Publishing, 2021): pages 1 to 15 teach the Think, Act, Be skills; pages 16 to 27 apply them to common problems.
 - **Patient view and Therapist view** on every page. Patient view shows headings first (tap a card for the explanation); Therapist view adds talking points, a worked example and, for meditation, a short script.
-- **English, Tagalog or both** on every page, worksheet and in Present mode. Think, Act, Be are rendered as Isip, Kilos, Malay. All Tagalog is a draft awaiting review.
+- **English, Tagalog or both** on every page, worksheet and in Present mode. Think, Act, Be are rendered as Isip, Kilos, Malay. The Tagalog was approved by Dr. Navarro on 24 December 2026.
 - **Present mode** (`#/present/<page>`): the patient side alone, full screen, large type, Tagalog first when both languages are on.
 - **Ten worksheets** (`#/worksheets`): CBT model, goals, examining a thought, spot the pattern, leaves and roots, behavioral activation plan, exposure ladder (with sorting), mindful activities, anger map, plan for maintaining gains. Print or save as PDF. Entries stay on the device; no patient identifiers should be typed.
 - **Practice** (`#/practice`, added in 1.1.0):
@@ -57,7 +57,7 @@ data/pages-1.js         Pages 1 to 15 (window.CBT_PAGES, window.CBT_SECTIONS)
 data/pages-2.js         Pages 16 to 27
 data/worksheets.js      Worksheet definitions (window.CBT_WORKSHEETS)
 data/examples.js        Worked examples for pages 1, 5, 7 to 9, 11, 12, 14 to 24, 26, 27 (window.CBT_EXAMPLES)
-data/quiz.js            Review questions, three per page (window.CBT_QUIZ); first choice is the correct one
+data/quiz.js            Review questions, four per page (window.CBT_QUIZ); first choice is the correct one
 data/vignettes.js       Practice cases and their answer buttons (window.CBT_VIGNETTES, window.CBT_CATS)
 data/scripts.js         Read-aloud therapist scripts, one per page (window.CBT_SCRIPTS)
 data/tools.js           Text for the breathing pacer, meditation timer, sleep diary and session planner (window.CBT_TOOLS)
@@ -95,7 +95,7 @@ Reusable CSS classes are in `css/app.css`: `btn`, `btn--solid`, `link-btn`, `fil
 ## Shared data, languages and other apps
 
 - `data/hospital.js` defines `window.HOSPITAL` (hospital name, program, province, posts, year levels, form prefix). It is shared across the apps: edit it in one place and copy the file to the others instead of hardcoding these values.
-- `data/strings.js` defines `window.STRINGS = { en, tl }` for the shell's own UI text. Use `t('key')` in `js/app.js`; it falls back to English, then to the key. The Tagalog values are a draft until Dr. Navarro reviews them. Add the same key to both languages when you add shell text.
+- `data/strings.js` defines `window.STRINGS = { en, tl }` for the shell's own UI text. Use `t('key')` in `js/app.js`; it falls back to English, then to the key. The Tagalog values were approved by Dr. Navarro on 24 December 2026; ask her to review any new ones. Add the same key to both languages when you add shell text.
 - `window.APP_LINKS` (in `data/app-meta.js`) feeds the "Other apps" menu group. The entry matching this app's own repo slug is skipped, so the same list works in every app. These links never appear in the home tiles, search or tab bar.
 - `window.MIGRATE_KEYS` (optional; a commented example is in `data/app-meta.js`) is for a restyled app whose storage prefix changed: at startup each saved key under an old prefix is copied under the new prefix and the old key removed, so saved progress survives.
 

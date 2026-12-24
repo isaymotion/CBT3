@@ -1,6 +1,6 @@
 /* CBT Session Guide: pages 1 to 15 (Section 1: understanding Think, Act, Be).
    Concepts follow The CBT Flip Chart (Gillihan, 2021), page for page. The wording, the examples and all
-   Tagalog text are original to this app. Tagalog = DRAFT for Dr. Navarro's review.
+   Tagalog text are original to this app. Tagalog = approved by Dr. Navarro (24 Dec 2026).
    Every text is a pair: ["English", "Tagalog"].
    Block types: items (tap-to-reveal cards; m = think | act | be), tri (linked nodes), flow (ordered steps; loop:true = cycle),
    groups (heading + short list), say (one bottom line). notes = therapist talking points. ex = worked example. ws = worksheet id. */

@@ -1,6 +1,6 @@
 /* CBT Session Guide: glossary (added in 1.3.0). It also feeds the flashcards and tap-to-define on the pages.
    Every text is [English, Tagalog]. Each definition only restates ideas already on the page it points to;
-   the wording is original to this app. Tagalog = DRAFT for Dr. Navarro's review. It reuses the terms on the pages.
+   the wording is original to this app. Tagalog = approved by Dr. Navarro (24 Dec 2026). It reuses the terms on the pages.
 
    G(id, sec, pages, term, definition, opts)
      id     stable: flashcard progress (store key "fc") and deep links (#/glossary/<id>) are keyed on it. Never change one.

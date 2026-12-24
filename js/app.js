@@ -936,7 +936,6 @@
       '<div class="' + (nav ? 'readgrid' : 'readplain') + '">' + (nav ? jumpNav('#/pages/' + p.n, secs, t('sn.list'), 'jumpnav--side no-print') : '') + '<div class="readcol">' +
       '<article class="pg__body">' + body + '</article>' +
       '<section class="sec sec--more" id="sec-more">' + sheetLinks(p) + toolLinks(p) + practiceLinks(p) + '</section>' +
-      (clang() !== 'en' ? '<p class="draft">' + esc(t('pg.draft')) + '</p>' : '') +
       '<p class="pg__src">' + esc(tf('pg.book', { n: p.n })) + '</p>' +
       '</div></div>' +
       pageNav(p, '#/pages/') + '</div>';
@@ -1044,7 +1043,7 @@
           '<p class="gls__pages">' + g.pages.map(function (n) { var pg = pageByN(n); return pg ? '<a class="chip chip--link" href="#/pages/' + n + '">' + esc(tf('ws.page1', { n: n })) + ': ' + esc(one(pg.title)) + '</a>' : ''; }).join(' ') + '</p></details>';
       }).join('') + '</div>' +
       '<p class="gls__none" id="gl-none" hidden>' + esc(t('gl.none')) + '</p>' +
-      draftNote() + '<p class="pg__src">' + esc(t('gl.src')) + '</p></div>';
+      '<p class="pg__src">' + esc(t('gl.src')) + '</p></div>';
   };
   function glFilter() {
     var q = glQ.trim().toLowerCase(), rows = main.querySelectorAll('.gls__list > details'), n = 0, i;
@@ -1121,7 +1120,7 @@
         '<p class="th__line"><span>' + s('th.notes') + '</span></p><p class="th__line"></p>' +
         '<p class="th__two"><span class="th__line"><span>' + s('th.next') + '</span></span><span class="th__line"><span>' + s('th.clinic') + '</span></span></p>' +
         '<p class="th__safe">' + s('th.safe') + '</p><p class="th__foot">' + esc(APP_NAME) + ' · ' + esc(dict['pg.of'] ? dict['pg.of'].replace('{n}', p.n).replace('{total}', PAGES.length) : '') + '</p></article>' +
-      (L ? '<p class="draft no-print">' + esc(t('pg.draft')) + '</p>' : '') + '</div>';
+      '</div>';
   }
   TITLES.present = '';
 
@@ -1320,7 +1319,6 @@
   function bestOf(id) { var m = mapOf('pr'); return m[id] || null; }
   function saveBest(id, a, n) { var m = mapOf('pr'), old = m[id]; if (!old || a >= old.b) { m[id] = { b: a, n: n, d: today() }; store.set('pr', m); } }
   function bestChip(id) { var b = bestOf(id); return b ? '<span class="chip chip--on">' + esc(tf('pr.best', { a: b.b, b: b.n })) + '</span>' : ''; }
-  function draftNote() { return clang() !== 'en' ? '<p class="draft">' + esc(t('pg.draft')) + '</p>' : ''; }
   function nums(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
 
   /* One running exercise at a time, kept in memory and tied to its route. */
@@ -1387,7 +1385,7 @@
           return '<label><input type="radio" name="tbrate" value="' + r + '" data-n="' + p.n + '"' + (rec.r === r ? ' checked' : '') + '><span>' + esc(t('tb.r' + r)) + '</span></label>';
         }).join('') + '</div></fieldset><p class="ws__status" id="tb-status" role="status" aria-live="polite"></p></div>';
     }
-    return html + draftNote() + (next ? '<p class="pg__ws"><a class="btn" href="#/practice/teach/' + next.n + '"><span>' + esc(tf('tb.nextPage', { n: next.n })) + '</span>' + icon('chevron', 'btn__ico') + '</a></p>' : '') + '</div>';
+    return html + (next ? '<p class="pg__ws"><a class="btn" href="#/practice/teach/' + next.n + '"><span>' + esc(tf('tb.nextPage', { n: next.n })) + '</span>' + icon('chevron', 'btn__ico') + '</a></p>' : '') + '</div>';
   }
 
   /* ----- Review quiz ----- */
@@ -1430,7 +1428,7 @@
           ? '<p class="fb__how">' + esc(t('qz.how')) + '</p><div class="rate">' + [2, 3, 4].map(function (g) { return '<button type="button" class="btn' + (g === 3 ? ' btn--solid' : '') + '" data-act="q-rate" data-g="' + g + '">' + esc(t('qz.g' + g)) + '</button>'; }).join('') + '</div>'
           : (it.again ? '' : '<p class="fb__how">' + esc(t('qz.redo')) + '</p>') + '<div class="rate"><button type="button" class="btn btn--solid" data-act="q-rate" data-g="1">' + esc(t('pr.next')) + '</button></div>') +
         '</div>' : '') +
-      '</div>' + draftNote() + '</div>';
+      '</div></div>';
   }
 
   /* ----- Flashcards (1.3.0): one card per glossary term, with the same spaced review as the quiz (store key "fc") ----- */
@@ -1492,7 +1490,7 @@
             return '<button type="button" class="btn' + (k === 3 ? ' btn--solid' : '') + '" data-act="f-rate" data-g="' + k + '">' + esc(t('fc.g' + k)) + '</button>';
           }).join('') + '</div></div>'
         : '<p class="fb__how fc__ask">' + esc(t(rev ? 'fc.thinkD' : 'fc.think')) + '</p><div class="rate"><button type="button" class="btn btn--solid" data-act="f-flip">' + esc(t(rev ? 'fc.showD' : 'fc.show')) + '</button></div>') +
-      '</div>' + draftNote() + '</div>';
+      '</div></div>';
   }
 
   /* ----- Classify exercises: practice cases with answer buttons, and the Think/Act/Be sorter ----- */
@@ -1538,7 +1536,7 @@
         (!ok ? '<p class="fb__how">' + esc(tf('pr.answer', { list: c.ok.map(function (id) { return catName(s.set, id); }).join(', ') })) + '</p>' : (others.length ? '<p class="fb__how">' + esc(tf('pr.alsoOk', { list: others.join(', ') })) + '</p>' : '')) +
         (c.why ? '<p class="fb__why">' + bi(c.why) + '</p>' : '') +
         '<div class="rate"><button type="button" class="btn btn--solid" data-act="c-next">' + esc(t('pr.next')) + '</button></div></div>' : '') +
-      '</div>' + draftNote() + '</div>';
+      '</div></div>';
   }
   function sortHome() {
     return '<div class="wrap page">' + crumb('#/practice', t('nav.practice')) + '<header class="page__head"><h1>' + esc(t('pr.sort')) + '</h1><p>' + esc(t('so.intro')) + '</p></header>' +
@@ -1609,7 +1607,7 @@
           '<p class="fb__how">' + esc(t(c.kind === 'order' ? 'cs.orderNote' : (c.note || 'cs.planNote'))) + '</p>' +
           '<p class="pg__ws"><button type="button" class="btn btn--solid" data-act="p-restart">' + esc(t('pr.again')) + '</button> <a class="btn" href="#/practice/cases">' + esc(t('pr.cases')) + '</a></p></div>'
         : '<p class="pg__ws no-print"><button type="button" class="btn btn--solid" data-act="x-check">' + esc(t('cs.check')) + '</button></p>') +
-      draftNote() + '</div>';
+      '</div>';
   }
 
   /* ----- Compare conditions (pages 17 to 26) ----- */
@@ -1629,7 +1627,7 @@
         return '<section class="cmp__row"><h2 class="cmp__h"><a href="#/pages/' + p.n + '"><span class="prow__n">' + p.n + '</span>' + bi(p.title) + '</a></h2><div class="grps cmp__cols">' + modes.map(function (m) {
           return '<div class="grp grp--' + m + '"><h3>' + bi(TAGS[m]) + '</h3>' + (by[m].length ? '<ul>' + by[m].map(function (h) { return '<li>' + bi(h) + '</li>'; }).join('') + '</ul>' : '<p class="cmp__none">' + esc(t('cm.none')) + '</p>') + '</div>';
         }).join('') + '</div></section>';
-      }).join('') + draftNote() + '</div>';
+      }).join('') + '</div>';
   }
 
   VIEWS.practice = function (sub, arg) {
@@ -1778,8 +1776,7 @@
   function toolFoot(id) {
     var T = TOOLS[id];
     return (T.therapist ? '<div class="callout callout--caution no-print">' + bi(T.therapist) + '</div>' : '') +
-      (T.pages.length ? '<p class="pg__ws no-print">' + T.pages.map(function (n) { var p = pageByN(n); return p ? '<a class="btn" href="#/pages/' + n + '">' + icon('book', 'btn__ico') + esc(n + '. ' + one(p.title)) + '</a>' : ''; }).join(' ') + '</p>' : '') +
-      (clang() !== 'en' ? '<p class="draft">' + esc(t('pg.draft')) + '</p>' : '');
+      (T.pages.length ? '<p class="pg__ws no-print">' + T.pages.map(function (n) { var p = pageByN(n); return p ? '<a class="btn" href="#/pages/' + n + '">' + icon('book', 'btn__ico') + esc(n + '. ' + one(p.title)) + '</a>' : ''; }).join(' ') + '</p>' : '');
   }
   function toolsHub() {
     var metas = {
@@ -2004,7 +2001,6 @@
       '<section class="no-print"><h2 class="blk__h">' + bi(T.pick) + '</h2>' + picks + '</section>' +
       '<section><h2 class="blk__h">' + bi(T.plan) + '</h2>' + plan + '</section>' +
       '<section><h2 class="blk__h"><label for="pl-hw">' + bi(T.hw) + '</label></h2><textarea rows="3" id="pl-hw" name="pl-hw">' + esc(P.hw) + '</textarea></section>' +
-      (clang() !== 'en' ? '<p class="draft">' + esc(t('pg.draft')) + '</p>' : '') +
       '<p class="print-only ws__foot">' + esc(APP_NAME) + ' · ' + esc(one(T.title)) + '</p></div>';
   }
 
