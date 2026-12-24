@@ -87,6 +87,7 @@
 
   /* ===== Icons (inline SVG, 24x24, stroke = currentColor). NAV items refer to these by key. ===== */
   var ICONS = {
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.8v.2"/>',
     home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
     glossary: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/>',
     cards: '<rect x="3.5" y="8" width="13" height="11.5" rx="2"/><path d="M7.5 8V6a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 20.5 6v8.5A1.5 1.5 0 0 1 19 16h-2.5"/>',
@@ -124,8 +125,9 @@
     { label: 'Glossary', tkey: 'nav.glossary', href: '#/glossary', icon: 'glossary', group: 'Screens', meta: function () { return tf('home.glossMeta', { n: (window.CBT_GLOSSARY || []).length, due: fcDue().length }); } },
     { label: 'Tools', tkey: 'nav.tools', href: '#/tools', icon: 'clock', group: 'Screens', meta: function () { return t('home.toolsMeta'); } },
     { label: 'Present to a patient', tkey: 'nav.present', href: '#/present', icon: 'screen', group: 'Screens', meta: function () { return t('home.presentMeta'); } },
-    { label: 'How to use', tkey: 'nav.guide', href: '#/guide', icon: 'info', group: 'Screens', meta: function () { return t('home.guideMeta'); } },
+    { label: 'Session and study tips', tkey: 'nav.guide', href: '#/guide', icon: 'info', group: 'Screens', meta: function () { return t('home.guideMeta'); } },
     /* ===== add your screens' NAV entries here, e.g. { label: 'Birthdays', href: '#/birthdays', icon: 'calendar', group: 'Screens' }, ===== */
+    { label: 'How to Use', href: '#/how-to-use', icon: 'help', group: 'App', tile: false },
     { label: 'What’s new', tkey: 'nav.whatsNew', href: '#/whats-new', icon: 'news', group: 'App', tile: false, badge: 'news' },
     { label: 'About', tkey: 'nav.about', href: '#/about', icon: 'info', group: 'App', tile: false }
   ];
@@ -524,7 +526,7 @@
     var ts = terms(q);
     if (!ts.length) return [];
     var out = [];
-    shellIndex().concat(SEARCH_INDEX).forEach(function (e) {
+    shellIndex().concat(window.HowTo ? HowTo.searchEntries().map(function (e) { e.kind = 'Guide'; return e; }) : [], SEARCH_INDEX).forEach(function (e) {
       var t = String(e.title || '').toLowerCase(), x = String(e.text || '').toLowerCase(), score = 0, ok = true;
       ts.forEach(function (w) {
         var iT = t.indexOf(w), iX = x.indexOf(w);
@@ -616,6 +618,7 @@
 
   /* ===== Views ===== */
   var VIEWS = {};
+  VIEWS['how-to-use'] = function (id) { return HowTo.page(id); };   // js/tour.js + data/howto.js
   var AFTER = {};      // optional: AFTER.myScreen = function (arg) { ...wire events after render... }
   var TITLES = { home: '' };   // key -> page title (the shell's own titles come from SHELL_TITLES)
   var SHELL_TITLES = { 'whats-new': 'nav.whatsNew', about: 'nav.about', search: 'search.title' };

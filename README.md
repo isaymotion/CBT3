@@ -17,6 +17,7 @@ Teach CBT skills page by page, with patients or on your own. It runs entirely in
   - **Practice cases**: name the thinking pattern (10 types), fill the thoughts-feelings-actions triangle, check the four exposure principles, order an exposure ladder, and spot ladder items that are not safe.
   - **Think, Act, Be sorter** for pages 16 to 27 and **Compare conditions**, which sets the tools for each problem side by side.
 - **Worked examples on all 27 pages** (Therapist view), in English and Tagalog.
+- **How to Use** (menu > How to Use): short guides to each part of the app, with a guided tour on the real screens. The words and steps are in `data/howto.js`; `js/tour.js` is the shared engine and is the same file in every app.
 - Shared isaymotion shell: menu, search (`/`), back and forward, light/dark theme, text size, colour themes, What's new, backup, offline copy.
 - The wording, examples, diagrams, worksheets and Tagalog are original to this app. It does not reproduce the chart's pages or artwork and is meant to be used alongside a copy of the chart.
 - **Read-aloud scripts** (added in 1.2.0): every page has a one-minute script in Therapist view, in English and in respectful Tagalog (`data/scripts.js`; page 14 keeps its own guided practice).

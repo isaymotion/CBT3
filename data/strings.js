@@ -6,7 +6,7 @@ window.STRINGS = {
     'nav.pages': 'Pages',
     'nav.worksheets': 'Worksheets',
     'nav.present': 'Present to a patient',
-    'nav.guide': 'How to use',
+    'nav.guide': 'Session and study tips',
     'nav.screens': 'Flip chart',
     'home.headline': 'Teach CBT one page at a time, in English and Tagalog.',
     'home.pagesMeta': '{total} pages · {seen} viewed',
