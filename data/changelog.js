@@ -11,6 +11,15 @@ window.APP_CHANGELOG = [
     ]
   },
   {
+    version: '1.6.1',
+    date: '2026-12-24',
+    title: 'Tagalog approved, Review quiz description corrected',
+    items: [
+      { type: 'correction', text: 'The Review quiz screen said three questions for each page. There are four.' },
+      { type: 'update', text: 'The Tagalog has been approved by Dr. Navarro, so the draft notices have been removed.' }
+    ]
+  },
+  {
     version: '1.6.0',
     date: '2026-12-23',
     title: 'Full screen from the sidebar button',

@@ -1,7 +1,7 @@
 /* CBT Session Guide: worked examples for the pages that had none in 1.0.0 (added in 1.1.0).
    Keyed by page number. Same shape as `ex` in pages-1.js: { h: [en, tl], rows: [ [[en, tl], [en, tl]] ] }.
    js/app.js attaches each one to its page unless the page already carries an `ex`.
-   All examples are original to this app (none come from the chart). Tagalog = DRAFT for Dr. Navarro's review. */
+   All examples are original to this app (none come from the chart). Tagalog = approved by Dr. Navarro (24 Dec 2026). */
 window.CBT_EXAMPLES = {
   1: {
     h: ["Example: one problem, three kinds of skills (dreading Monday at work)", "Halimbawa: isang problema, tatlong uri ng kasanayan (kinakabahan tuwing Lunes sa trabaho)"],

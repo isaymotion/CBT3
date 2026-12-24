@@ -10,8 +10,7 @@ window.HOWTO = {
       body: [
         { steps: ['Tap **Pages** and pick one of the 27 pages.', 'Read **Therapist view** first: it has the talking points, a worked example and a script to read aloud.', 'Choose **English**, **Tagalog** or **Both**.', 'Tap **Present**. The patient sees only the patient side, in large type.', 'Ask what each heading might mean, then tap the card to show the explanation.'] },
         'Pages 1 to 15 teach the skills. Pages 16 to 27 use them for common problems.',
-        '**Take-home page** gives you a one-page summary to print.',
-        { note: 'The Tagalog is a draft until it has been reviewed.' }
+        '**Take-home page** gives you a one-page summary to print.'
       ],
       tour: [
         { quick: true, home: true, target: ['.tabbar a[href="#/pages"]', { sel: '#sidenav a[href="#/pages"]', text: 'Each page teaches one skill or one problem, like a flip chart. Click to see all 27.' }], title: 'Pick a page', text: 'There are 27 pages. Each one teaches one skill or one problem, like a flip chart.' },

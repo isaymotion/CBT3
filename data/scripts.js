@@ -1,6 +1,6 @@
 /* Read-aloud therapist scripts (1.2.0). One per page, about a minute each, in English and Tagalog.
    Original wording for this app; each script only restates the ideas already on that page.
-   Tagalog is in the respectful "po / ninyo" register and is a DRAFT until Dr. Navarro reviews it.
+   Tagalog is in the respectful "po / ninyo" register and is approved by Dr. Navarro (24 Dec 2026).
    Page 14 keeps its own inline guided practice (data/pages-1.js), which wins over an entry here.
    js/app.js attaches these at start-up as page.script = { h, x }. */
 (function () {
