@@ -106,6 +106,7 @@
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     screen: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    sound: '<path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500zM15 9a4.200 4.200 0 0 1 0 6M17.600 6.500a7.800 7.800 0 0 1 0 11"/>',
     print: '<path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/>',
     target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
     loop: '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/>'
@@ -488,6 +489,7 @@
     html += '<div class="nav-group nav-group--more"><ul>' +
       '<li><button type="button" class="nav-item" data-more="display"><span class="nav-item__aa" aria-hidden="true">A<small>A</small></span><span>' + esc(t('more.display')) + '</span></button></li>' +
       '<li><button type="button" class="nav-item" data-more="backup"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + esc(t('more.backup')) + '</span></button></li>' +
+      (window.IsabellaVoice ? '<li><button type="button" class="nav-item" data-more="voice">' + icon('sound') + '<span>' + esc(t('more.voice')) + '</span></button></li>' : '') +
       '</ul></div>';
     document.getElementById('sidenav-body').innerHTML = html;
     var tabs = document.querySelectorAll('.tabbar [data-tab]');
@@ -858,8 +860,12 @@
       p.ex.rows.map(function (r) { return '<div><dt>' + bi(r[0], tlFirst) + '</dt><dd>' + B(r[1], tlFirst) + '</dd></div>'; }).join('') + '</dl>' +
       (g ? '<p class="pg__ws no-print"><a class="btn" href="#/present/' + p.n + '/example">' + icon('screen', 'btn__ico') + esc(t('pg.exPresent')) + '</a></p>' : '') + '</section>';
   }
+  function listenSlot(id) {   // filled by js/listen.js once the shared player is in; stays empty without it
+    var A = window.CSG && window.CSG._app;
+    return '<span class="listen-slot no-print" data-listen-slot="' + id + '">' + (A && A.listenHTML ? A.listenHTML(id) : '') + '</span>';
+  }
   function scriptHTML(p, g) {
-    return p.script ? '<section class="ex"><h2 class="blk__h">' + bi(p.script.h) + '</h2><p class="script">' + (g ? biG : bi)(p.script.x) + '</p><p class="script__note">' + esc(t('pg.scriptNote')) + '</p></section>' : '';
+    return p.script ? '<section class="ex"><h2 class="blk__h">' + bi(p.script.h) + '</h2><p class="script">' + (g ? biG : bi)(p.script.x) + '</p><p class="script__note">' + esc(t('pg.scriptNote')) + '</p>' + (g ? '<div class="script__listen no-print">' + listenSlot('script-' + p.n) + '</div>' : '') + '</section>' : '';
   }
   function toolsFor(n) { return TOOL_IDS.filter(function (id) { return TOOLS[id].pages.indexOf(n) >= 0; }); }
   function toolLinks(p) {
@@ -934,6 +940,7 @@
         '</div></fieldset>' + langSeg() +
         '<a class="btn" href="#/present/' + p.n + '">' + icon('screen', 'btn__ico') + esc(t('pg.present')) + '</a>' +
         '<a class="btn" href="#/pages/' + p.n + '/takehome">' + icon('print', 'btn__ico') + esc(t('pg.takehome')) + '</a>' +
+        (th ? listenSlot('page-' + p.n) : '') +
       '</div>' +
       (nav ? jumpBar('#/pages/' + p.n, secs) : '') +
       '<div class="' + (nav ? 'readgrid' : 'readplain') + '">' + (nav ? jumpNav('#/pages/' + p.n, secs, t('sn.list'), 'jumpnav--side no-print') : '') + '<div class="readcol">' +
@@ -1116,7 +1123,7 @@
     return '<div class="wrap page th">' + crumb('#/pages/' + p.n, tf('ws.page1', { n: p.n }) + ': ' + one(p.title)) +
       '<div class="pg__bar no-print"><fieldset class="setting setting--inline"><legend class="sr-only">' + esc(t('th.lang')) + '</legend><div class="seg seg--sm">' +
         [['en', 'English'], ['tl', 'Tagalog']].map(function (o) { return '<label><input type="radio" name="hlang" value="' + o[0] + '"' + (hlang() === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>'; }).join('') + '</div></fieldset>' +
-        '<button type="button" class="btn btn--solid" data-act="ws-print">' + icon('print', 'btn__ico') + esc(t('ws.print')) + '</button></div>' +
+        pdfBtn(true) + '</div>' + pdfBox('th', p.n) +
       '<p class="ws__note no-print">' + esc(t('th.hint')) + '</p>' +
       '<article class="th__sheet" lang="' + lang + '"><p class="th__k">' + s('th.title') + '</p><h1>' + x(p.title) + '</h1><p class="th__lead">' + x(p.lead) + '</p>' + body +
         '<section class="th__try"><h2>' + s('th.try') + '</h2><p>' + x(tryIt) + '</p></section>' +
@@ -1126,6 +1133,62 @@
       '</div>';
   }
   TITLES.present = '';
+
+  /* ----- PDFs (1.8.0): a small panel under the buttons of a worksheet, take-home page, sleep diary or session plan.
+     js/pdf.js writes the file, js/pdf-pages.js says what is on it; both load when first needed (and are in the offline copy). ----- */
+  var PDFUI = {}, pdfLoading = null;   // PDFUI: the open panel's choices, for one address only
+  function loadPdf() {
+    if (pdfLoading) return pdfLoading;
+    pdfLoading = ['js/pdf-fonts.js', 'js/pdf.js', 'js/pdf-pages.js'].reduce(function (p, src) {
+      return p.then(function () {
+        return new Promise(function (ok, no) {
+          var x = document.createElement('script'); x.src = src; x.onload = ok; x.onerror = function () { x.remove(); no(new Error('load ' + src)); };
+          document.head.appendChild(x);
+        });
+      });
+    }, Promise.resolve()).then(function () { return window.SP_PDF; });
+    pdfLoading.catch(function () { pdfLoading = null; });
+    return pdfLoading;
+  }
+  function pdfBtn(solid) {
+    var open = PDFUI.key === location.hash;
+    return '<button type="button" class="btn' + (solid ? ' btn--solid' : '') + '" data-act="pdf-open" aria-controls="pdfbox" aria-expanded="' + open + '">' + icon('print', 'btn__ico') + esc(t('pdf.make')) + '</button>';
+  }
+  function pdfHasData(kind, arg) { return kind === 'ws' ? wsFilled(sheetById(arg)) > 0 : kind === 'sleep' ? sleepRows().length > 0 : false; }
+  function pdfBox(kind, arg) {
+    var mine = PDFUI.key === location.hash, L = mine && PDFUI.lang || (kind === 'th' ? hlang() : clang()), paper = store.get('pdfPaper', 'a4') === 'letter' ? 'letter' : 'a4';
+    function row(key, name, opts, cur) {
+      return '<fieldset class="setting setting--inline pdfbox__row"><legend>' + esc(t(key)) + '</legend><div class="seg seg--sm">' + opts.map(function (o) {
+        return '<label><input type="radio" name="' + name + '" value="' + o[0] + '"' + (o[0] === cur ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>';
+      }).join('') + '</div></fieldset>';
+    }
+    return '<section class="pdfbox no-print" id="pdfbox" aria-label="' + esc(t('pdf.make')) + '"' + (mine ? '' : ' hidden') + '>' +
+      row('pdf.lang', 'pdflang', [['en', 'English'], ['tl', 'Tagalog'], ['both', t('pg.both')]], L) +
+      row('pdf.paper', 'pdfpaper', [['a4', 'A4'], ['letter', 'Letter']], paper) +
+      (kind === 'ws' || kind === 'sleep' ? row('pdf.what', 'pdfblank', [['0', t('pdf.filled')], ['1', t('pdf.blank')]], (mine && PDFUI.blank != null ? PDFUI.blank : !pdfHasData(kind, arg)) ? '1' : '0') : '') +
+      '<div class="pdfbox__go"><button type="button" class="btn btn--solid" data-act="pdf-make" data-kind="' + kind + '" data-arg="' + esc(arg) + '">' + esc(t('pdf.save')) + '</button><p class="pdfbox__msg" role="status" aria-live="polite"></p></div></section>';
+  }
+  function pdfMake(btn) {
+    var bx = document.getElementById('pdfbox'), msg = bx.querySelector('.pdfbox__msg');
+    function val(n) { var x = bx.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ''; }
+    function say(key, vars, bad) { msg.textContent = tf(key, vars); msg.classList.toggle('is-warn', !!bad); }
+    var o = { lang: val('pdflang') || 'en', paper: val('pdfpaper') || 'a4', blank: val('pdfblank') === '1' };
+    btn.disabled = true; say('pdf.working');
+    loadPdf().then(function (P) {
+      var sheet = window.CSG._app.pdfSheet(btn.getAttribute('data-kind'), btn.getAttribute('data-arg'), o);
+      return P.generate(sheet.spec).then(function (r) {
+        function told(how) {
+          if (typeof how === 'function') {   // the share sheet needs its own tap
+            msg.textContent = '';
+            var again = document.createElement('button'); again.type = 'button'; again.className = 'btn btn--solid'; again.textContent = t('pdf.tap');
+            again.addEventListener('click', function () { how().then(told); }); msg.appendChild(again);
+          } else say(how === 'saved' ? 'pdf.done' : 'pdf.ready', { n: r.pages });
+        }
+        return P.deliver(r.blob, 'CBT-Guide-' + sheet.name + (o.blank && !/^session/.test(sheet.name) ? '-blank' : '') + (o.lang === 'tl' ? '-Tagalog' : o.lang === 'both' ? '-English-Tagalog' : '') + '.pdf').then(told);
+      });
+    }).catch(function (e) { if (window.console) console.error(e); say('pdf.err', null, true); })
+      .then(function () { btn.disabled = false; });
+  }
 
   /* ----- Worksheets ----- */
   function wsData(id) { var d = store.get('ws:' + id, {}); return d && typeof d === 'object' ? d : {}; }
@@ -1180,10 +1243,10 @@
     return '<div class="wrap page ws">' + crumb('#/worksheets', t('nav.worksheets')) +
       '<header class="page__head"><h1>' + bi(w.title) + '</h1><p>' + bi(w.intro) + '</p></header>' +
       '<div class="pg__bar no-print">' + langSeg() +
-        '<button type="button" class="btn btn--solid" data-act="ws-print">' + icon('print', 'btn__ico') + esc(t('ws.print')) + '</button>' +
+        pdfBtn(true) +
         '<button type="button" class="btn" data-act="ws-clear" data-ws-id="' + esc(w.id) + '">' + esc(t('ws.clear')) + '</button>' +
         '<a class="btn" href="#/pages/' + w.pages[0] + '">' + esc(tf('ws.toPage', { n: w.pages[0] })) + '</a>' +
-      '</div>' +
+      '</div>' + pdfBox('ws', w.id) +
       '<p class="ws__note no-print">' + esc(t('ws.privacy')) + '</p>' +
       '<form class="ws__form" autocomplete="off" onsubmit="return false">' + w.fields.map(function (f) { return wsField(w, f, d); }).join('') + '</form>' +
       '<p class="ws__status no-print" id="ws-status" role="status" aria-live="polite"></p>' +
@@ -1262,6 +1325,9 @@
     if (n === 'clang') { store.set('clang', v); route({ keepScroll: true }); var a = main.querySelector('input[name="clang"]:checked'); if (a) a.focus(); }
     else if (n === 'fcdir') { if (v === 'd') store.set('fcDir', 'd'); else store.del('fcDir'); route({ keepScroll: true }); var c = main.querySelector('input[name="fcdir"]:checked'); if (c) c.focus(); }
     else if (n === 'hlang') { store.set('hlang', v); route({ keepScroll: true }); var hb = main.querySelector('input[name="hlang"]:checked'); if (hb) hb.focus(); }
+    else if (n === 'pdflang') PDFUI.lang = v;
+    else if (n === 'pdfpaper') store.set('pdfPaper', v);
+    else if (n === 'pdfblank') PDFUI.blank = v === '1';
     else if (n === 'pview') { store.set('pview', v); route({ keepScroll: true }); var b = main.querySelector('input[name="pview"]:checked'); if (b) b.focus(); }
     else if (e.target && e.target.getAttribute && e.target.getAttribute('data-ws')) wsSave(e.target);
   });
@@ -1275,8 +1341,13 @@
       for (i = 0; i < ds.length; i++) ds[i].open = anyClosed;
       var bs = main.querySelectorAll('[data-act="toggle-all"]');
       for (i = 0; i < bs.length; i++) bs[i].textContent = t(anyClosed ? 'pg.hideAll' : 'pg.showAll');
-    } else if (act === 'ws-print') {
-      window.print();
+    } else if (act === 'pdf-open') {
+      var bx = document.getElementById('pdfbox'), show = bx && bx.hidden;
+      if (!bx) return;
+      PDFUI = show ? { key: location.hash } : {}; bx.hidden = !show; b.setAttribute('aria-expanded', show ? 'true' : 'false');
+      if (show) { loadPdf().catch(function () {}); var f1 = bx.querySelector('input:checked'); if (f1) f1.focus(); }
+    } else if (act === 'pdf-make') {
+      pdfMake(b);
     } else if (act === 'ws-clear') {
       if (window.confirm(t('ws.clearConfirm'))) { store.del('ws:' + id); route({ keepScroll: true }); }
     } else if (act === 'ws-sort') {
@@ -1901,6 +1972,12 @@
     if (tib <= 0 || span > tib || tst < 0) return null;
     return { tib: tib, tst: tst, eff: Math.round(tst / tib * 100) };
   }
+  function sleepAverage() {   // of the newest 7 mornings that add up
+    var last = sleepRows().map(sleepCalc).filter(Boolean).slice(0, 7), sb = 0, ss = 0;
+    if (!last.length) return null;
+    last.forEach(function (c) { sb += c.tib; ss += c.tst; });
+    return { tib: sb / last.length, tst: ss / last.length, eff: Math.round(ss / sb * 100) };
+  }
   function durText(m) { m = Math.round(m); return tf('to.hm', { h: Math.floor(m / 60), m: pad2(m % 60) }); }
   function sleepView() {
     var T = TOOLS.sleep, rows = sleepRows(), F = T.f;
@@ -1917,16 +1994,12 @@
       '<p class="no-print"><button type="button" class="btn btn--solid" data-act="sd-add">' + icon('check', 'btn__ico') + esc(t('to.sdAdd')) + '</button></p>' +
       '<p class="sd__msg no-print" id="sd-msg" role="status" aria-live="polite"></p>';
     var calc = rows.map(function (r) { return sleepCalc(r); });
-    var last = [], i;
-    for (i = 0; i < rows.length && last.length < 7; i++) if (calc[i]) last.push(calc[i]);
-    var avg = '';
-    if (last.length) {
-      var sb = 0, ss = 0;
-      last.forEach(function (c) { sb += c.tib; ss += c.tst; });
+    var av = sleepAverage(), avg = '';
+    if (av) {
       avg = '<h2 class="blk__h">' + bi(T.avgH) + '</h2><div class="sd__avg">' +
-        '<div><span class="sd__k">' + bi(T.cols.tib) + '</span><span class="sd__v" id="sd-avg-tib">' + esc(durText(sb / last.length)) + '</span></div>' +
-        '<div><span class="sd__k">' + bi(T.cols.tst) + '</span><span class="sd__v" id="sd-avg-tst">' + esc(durText(ss / last.length)) + '</span></div>' +
-        '<div><span class="sd__k">' + bi(T.cols.eff) + '</span><span class="sd__v" id="sd-avg-eff">' + Math.round(ss / sb * 100) + '%</span></div></div>' +
+        '<div><span class="sd__k">' + bi(T.cols.tib) + '</span><span class="sd__v" id="sd-avg-tib">' + esc(durText(av.tib)) + '</span></div>' +
+        '<div><span class="sd__k">' + bi(T.cols.tst) + '</span><span class="sd__v" id="sd-avg-tst">' + esc(durText(av.tst)) + '</span></div>' +
+        '<div><span class="sd__k">' + bi(T.cols.eff) + '</span><span class="sd__v" id="sd-avg-eff">' + av.eff + '%</span></div></div>' +
         '<p class="pg__src" style="margin-top:0">' + bi(T.effHelp) + '</p>';
     }
     var C = T.cols;
@@ -1944,8 +2017,8 @@
       : '<p class="cmp__none">' + bi(T.empty) + '</p>';
     return '<div class="wrap page tool ws tool--sleep">' + toolHead('sleep') +
       '<div class="pg__bar no-print">' + langSeg() +
-        '<button type="button" class="btn" data-act="ws-print">' + icon('print', 'btn__ico') + esc(t('ws.print')) + '</button>' +
-        (rows.length ? '<button type="button" class="btn" data-act="sd-clear">' + esc(t('to.sdClear')) + '</button>' : '') + '</div>' +
+        pdfBtn() +
+        (rows.length ? '<button type="button" class="btn" data-act="sd-clear">' + esc(t('to.sdClear')) + '</button>' : '') + '</div>' + pdfBox('sleep', '') +
       '<p class="ws__note no-print">' + esc(t('ws.privacy')) + '</p>' + form + avg + table + toolFoot('sleep') +
       '<p class="print-only ws__foot">' + esc(APP_NAME) + ' · ' + esc(one(T.title)) + '</p></div>';
   }
@@ -1997,8 +2070,8 @@
       : '<p class="cmp__none">' + bi(T.none) + '</p>';
     return '<div class="wrap page tool ws tool--planner">' + toolHead('planner') +
       '<div class="pg__bar no-print">' + langSeg() +
-        '<button type="button" class="btn" data-act="ws-print">' + icon('print', 'btn__ico') + esc(t('ws.print')) + '</button>' +
-        '<button type="button" class="btn" data-act="pl-clear">' + esc(t('to.planClear')) + '</button></div>' +
+        pdfBtn() +
+        '<button type="button" class="btn" data-act="pl-clear">' + esc(t('to.planClear')) + '</button></div>' + pdfBox('plan', '') +
       '<p class="ws__note no-print">' + esc(t('ws.privacy')) + '</p>' +
       '<div class="pl__no"><label for="pl-n">' + esc(t('to.sessNo')) + '</label><input type="number" inputmode="numeric" min="1" max="99" id="pl-n" name="pl-n" value="' + esc(P.n) + '"></div>' +
       '<section class="no-print"><h2 class="blk__h">' + bi(T.pick) + '</h2>' + picks + '</section>' +
@@ -2086,6 +2159,7 @@
     closeSuggest(); closeDrawer();
     var p = parts(), key = p.length ? p[0] : 'home', restoreY = null;
     if (!opts.keepScroll) {
+      PDFUI = {};                                              // the PDF panel closes when the page changes
       scrollMemo[scrollKey] = window.scrollY;                 // the page we are leaving
       scrollKey = location.hash || '#/';
       restoreY = fromHistory && scrollMemo.hasOwnProperty(scrollKey) ? scrollMemo[scrollKey] : null;
@@ -2274,6 +2348,12 @@
     if (panel && !panel.hidden) { panel.hidden = true; var tb = document.getElementById('textSizeBtn'); if (tb) tb.setAttribute('aria-expanded', 'false'); }
     route({ keepScroll: true });   // re-render the current view and the menu in the new language
   }
+
+  /* What js/listen.js and js/pdf-pages.js need from this file. */
+  window.CSG = { _app: {
+    APP_NAME: APP_NAME, ATTRIBUTION: ATTRIBUTION, store: store, t: t, esc: esc, clang: clang, buildNav: buildNav, fmtDate: fmtDate, TAGS: TAGS, PAGES: PAGES, SHEETS: SHEETS,
+    pageByN: pageByN, sheetById: sheetById, toolsFor: toolsFor, wsData: wsData, sleepRows: sleepRows, sleepCalc: sleepCalc, sleepAverage: sleepAverage, planGet: planGet
+  } };
 
   /* ===== Start ===== */
   applyStatic();

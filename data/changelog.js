@@ -3,6 +3,15 @@
    Add an entry for every release, then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.8.0',
+    date: '2026-12-25',
+    title: 'Real PDFs, and Listen',
+    items: [
+      { type: 'feature', text: 'Create PDF: worksheets, take-home pages, the sleep diary and the session plan are now made as real PDF files inside the app, in English, Tagalog or both, on A4 or Letter. Worksheets and the sleep diary can also be saved as a blank form to fill in by hand.', href: '#/worksheets' },
+      { type: 'feature', text: 'Listen: in Therapist view, the app reads the page aloud, section by section, in English or Tagalog. Each read-aloud script has its own Listen button. Tagalog is a natural recorded Filipino voice, the same as in Usap Tayo, and needs the internet. English uses the voice built into your device.', href: '#/pages' }
+    ]
+  },
+  {
     version: '1.7.0',
     date: '2026-12-24',
     title: 'How to Use, with a guided tour',

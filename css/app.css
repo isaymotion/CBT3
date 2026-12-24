@@ -733,3 +733,16 @@ html.focus-mode .site-foot{padding-bottom:calc(24px + env(safe-area-inset-bottom
 .focus-exit:hover,.focus-exit:focus-visible{opacity:1}
 @media (prefers-reduced-motion:reduce){.focus-exit{transition:none}}
 @media print{.focus-exit{display:none!important}}
+
+/* ---------- PDF panel and Listen buttons (1.8.0) ---------- */
+.pdfbox{display:grid;gap:14px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);padding:16px 18px;margin:0 0 20px}
+.pdfbox[hidden]{display:none}
+.pdfbox__go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.pdfbox__msg{margin:0;font:600 .92rem/1.4 var(--sans);color:var(--good)}
+.pdfbox__msg.is-warn{color:var(--bad)}
+.listen-slot{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}
+.listen-slot:empty{display:none}
+.listen-note{flex-basis:100%;font:500 .86rem/1.4 var(--sans);color:var(--ink-2)}
+.listen-note:empty{display:none}
+.script__listen{margin-top:12px}
+body.presenting .iv-bar{display:none}

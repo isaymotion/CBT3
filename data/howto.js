@@ -10,23 +10,47 @@ window.HOWTO = {
       body: [
         { steps: ['Tap **Pages** and pick one of the 27 pages.', 'Read **Therapist view** first: it has the talking points, a worked example and a script to read aloud.', 'Choose **English**, **Tagalog** or **Both**.', 'Tap **Present**. The patient sees only the patient side, in large type.', 'Ask what each heading might mean, then tap the card to show the explanation.'] },
         'Pages 1 to 15 teach the skills. Pages 16 to 27 use them for common problems.',
-        '**Take-home page** gives you a one-page summary to print.'
+        '**Take-home page** gives you a one-page summary. Tap **Create PDF** there to save, print or send it.'
       ],
       tour: [
         { quick: true, home: true, target: ['.tabbar a[href="#/pages"]', { sel: '#sidenav a[href="#/pages"]', text: 'Each page teaches one skill or one problem, like a flip chart. Click to see all 27.' }], title: 'Pick a page', text: 'There are 27 pages. Each one teaches one skill or one problem, like a flip chart.' },
         { quick: true, at: '#/pages/1', target: ['main .pg__bar .seg', 'main .seg'], title: 'Two views of each page', text: 'Therapist view has the talking points and an example. Patient view shows only what the patient needs.' },
         { quick: true, at: '#/pages/1', target: 'main a[href="#/present/1"]', title: 'Show it to a patient', text: 'Present opens the patient side alone, full screen and in large type. Tap Exit there to come back.' },
-        { at: '#/pages/1', target: 'main a[href="#/pages/1/takehome"]', title: 'Something to take home', text: 'A one-page summary with a small practice, ready to print.' }
+        { at: '#/pages/1', target: 'main a[href="#/pages/1/takehome"]', title: 'Something to take home', text: 'A one-page summary with a small practice, ready to save as a PDF.' }
       ]
     },
     {
       id: 'worksheets', title: 'Fill in a worksheet', summary: 'Ten sheets to use together',
       body: [
-        { steps: ['Tap **Worksheets** and choose a sheet.', 'Fill it in with the patient, or for your own practice.', 'Tap **Print or save as PDF** so the patient can take it home.', 'Then tap **Clear this sheet**, so nothing is left on your device.'] },
+        { steps: ['Tap **Worksheets** and choose a sheet.', 'Fill it in with the patient, or for your own practice.', 'Tap **Create PDF**, choose the language and paper, then tap **Save PDF**.', 'Then tap **Clear this sheet**, so nothing is left on your device.'] },
         { note: 'Do not type a patient’s name or any identifying detail.' }
       ],
       tour: [
-        { quick: true, at: '#/worksheets', target: 'main a[href="#/worksheets/model"]', title: 'Fill in a worksheet', text: 'Do it together, print it, then clear the sheet. Never type a patient’s name.' }
+        { quick: true, at: '#/worksheets', target: 'main a[href="#/worksheets/model"]', title: 'Fill in a worksheet', text: 'Do it together, save the PDF, then clear the sheet. Never type a patient’s name.' }
+      ]
+    },
+    {
+      id: 'pdf', title: 'Make a PDF', summary: 'Worksheets, take-home pages, diary, plan',
+      body: [
+        { steps: ['Open a worksheet, a take-home page, the sleep diary or the session planner.', 'Tap **Create PDF**.', 'Choose **English**, **Tagalog** or **Both**, and **A4** or **Letter**.', 'Tap **Save PDF**. On a phone, choose where to save, print or send it.'] },
+        'Worksheets and the sleep diary also have a **Blank form**, to fill in by hand.',
+        { note: 'PDFs work offline. Do not type a patient’s name on any sheet.' }
+      ],
+      tour: [
+        { at: '#/worksheets/goals', target: 'main [data-act="pdf-open"]', title: 'Create a PDF', text: 'Choose the language and the paper, then save, print or send the file.' }
+      ]
+    },
+    {
+      id: 'listen', title: 'Listen to a page', summary: 'Read aloud in English or Tagalog',
+      body: [
+        { steps: ['Open a page and choose **Therapist view**.', 'Tap **Listen**. If you are reading in both languages, choose **Listen in English** or **Listen in Tagalog**.', 'Use the player at the bottom to pause, go back a little or skip to the next section.'] },
+        'The read-aloud script on each page has its own **Listen** button.',
+        'Tagalog is a recorded, natural Filipino voice, the same one as in Usap Tayo. It needs the internet. English uses the voice built into your device and works offline.',
+        'To change the speed, tap **Voice** in the player. The **Isabella** voice is not recorded for this app yet.',
+        { note: 'Without internet, Tagalog is read by your device instead and may sound less natural. If there is no Listen button, go online once and open the app again.' }
+      ],
+      tour: [
+        { at: '#/pages/1', target: 'main .seg input[name="pview"][value="therapist"] + span', title: 'Choose Therapist view', text: 'Listen buttons appear here: one for the whole page, one for the script.' }
       ]
     },
     {

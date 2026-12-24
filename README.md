@@ -8,7 +8,7 @@ Teach CBT skills page by page, with patients or on your own. It runs entirely in
 
 - **27 pages** following the sequence of *The CBT Flip Chart* (Seth J. Gillihan, PhD; PESI Publishing, 2021): pages 1 to 15 teach the Think, Act, Be skills; pages 16 to 27 apply them to common problems.
 - **Patient view and Therapist view** on every page. Patient view shows headings first (tap a card for the explanation); Therapist view adds talking points, a worked example and, for meditation, a short script.
-- **English, Tagalog or both** on every page, worksheet and in Present mode. Think, Act, Be are rendered as Isip, Kilos, Malay. The Tagalog was approved by Dr. Navarro on 24 December 2026.
+- **English, Tagalog or both** on every page, worksheet and in Present mode. Think, Act, Be are rendered as Isip, Kilos, Malay. The Tagalog was approved by Dr. Navarro on 24 December 2026 (the PDF and Listen labels added in 1.8.0 are drafts for her to review).
 - **Present mode** (`#/present/<page>`): the patient side alone, full screen, large type, Tagalog first when both languages are on.
 - **Ten worksheets** (`#/worksheets`): CBT model, goals, examining a thought, spot the pattern, leaves and roots, behavioral activation plan, exposure ladder (with sorting), mindful activities, anger map, plan for maintaining gains. Print or save as PDF. Entries stay on the device; no patient identifiers should be typed.
 - **Practice** (`#/practice`, added in 1.1.0):
@@ -24,8 +24,8 @@ Teach CBT skills page by page, with patients or on your own. It runs entirely in
 - **Tools** (`#/tools`, added in 1.2.0), linked from the pages they belong to and from Present mode:
   - **Breathing pacer** (pages 19, 22, 23): in for 4, out for 6, for 1, 3 or 5 minutes.
   - **Meditation timer** (page 14): 3, 5, 10 or 15 minutes, pause and resume, optional soft bell.
-  - **Sleep diary** (page 26): one entry each morning; time in bed, time asleep and sleep efficiency are worked out, with a 7-morning average. Printable.
-  - **Session planner**: tick the pages for a session and get the matching worksheets and tools in one list; mark pages done; note the practice between sessions. Printable.
+  - **Sleep diary** (page 26): one entry each morning; time in bed, time asleep and sleep efficiency are worked out, with a 7-morning average. Saved as a PDF.
+  - **Session planner**: tick the pages for a session and get the matching worksheets and tools in one list; mark pages done; note the practice between sessions. Saved as a PDF.
   - The diary, the plan and the sitting count stay on the device and are included in the backup file. No patient names.
 - **Glossary** (`#/glossary`, added in 1.3.0): 85 terms from the 27 pages in English and Tagalog, with a search box, section filters and links to the pages that teach each term (`data/glossary.js`).
 - **Tap-to-define** (1.3.0): on a page, a word with a dotted underline is a glossary term taught on another page; tapping it opens the meaning in a small panel. Present mode stays plain.
@@ -34,7 +34,10 @@ Teach CBT skills page by page, with patients or on your own. It runs entirely in
 - **Full-screen pacer and timer** (1.4.0): `#/tools/breathe/full` and `#/tools/timer/full` show the tool in the Present mode look; Present mode opens them this way (`/full/<page>`), and Exit returns to that page.
 - **Meaning-first flashcards** (1.4.0): Term first or Meaning first (store key `fcDir`); the front shows the definition with the term's own words hidden as "…".
 - **Section list on How to use** (1.4.0).
-- **Take-home pages** (1.5.0): `#/pages/<n>/takehome`, a one-page printable patient summary in one language (store key `hlang`) with a small practice from `data/takehome.js`.
+- **Take-home pages** (1.5.0): `#/pages/<n>/takehome`, a one-page patient summary in one language on the screen (store key `hlang`), saved as a PDF in English, Tagalog or both, with a small practice from `data/takehome.js`.
+- **PDFs** (1.8.0): **Create PDF** on worksheets, take-home pages, the sleep diary and the session planner makes a real PDF in English, Tagalog or both, on A4 or Letter, with the attribution and study-aid note in the footer. `js/pdf.js` writes the file (same file in CBT, CBT2 and CBT3, adapted from Stahl), `js/pdf-fonts.js` holds the fonts, `js/pdf-pages.js` says what is on each sheet. They load on first use and are in the offline copy. Store key `pdfPaper`.
+- **Listen** (1.8.0): in Therapist view, reads the page or its script aloud. The player is the shared [isabella-voice](https://github.com/isaymotion/isabella-voice) one; `js/listen.js` only turns this app's content into text. English uses the device voice. Without the player the app works as before, with no Listen buttons.
+- **Tagalog voice** (1.8.0): Tagalog plays recorded clips (Blessica) from Usap Tayo's audio pack and needs the internet; offline, a device voice reads instead. **After changing Tagalog wording on a page or script**, run `python3 tools/voice_lines.py <isabella-voice repo> > <Tagalog repo>/tools/extra-texts/cbt3.txt` and push that file: Usap Tayo's "Build Tagalog audio pack" job records the new lines.
 - **Worked examples in Present mode** (1.5.0): `#/present/<n>/example`, one tap-to-open card per line; lines written for the therapist are left out.
 - **Content check against the chart** (1.5.0): scripts, examples, quiz and glossary.
 - **Six more practice sets** (1.3.0) that apply the skills to a condition: worry, procrastination, OCD, PTSD, anger and insomnia (18 sets in all).
